@@ -2,7 +2,7 @@
 
 This document says what RouteReady for Android tests, where each test lives, and how to run it.
 Its behavior table keeps the iOS IDs B1 to B19 and never claims evidence that does not exist yet.
-Block 0a contains only the infrastructure checks and the manifest contract test; product tests arrive in the named later blocks.
+Blocks 0a and 0b contain only infrastructure checks, the manifest contract test, and a one-screen launch smoke; product tests arrive in the named later blocks.
 
 ## 1. Test layers
 
@@ -104,6 +104,10 @@ The Android debug reader accepts those fixtures from Base64 `routeready.flow` an
 - Use explicit conditions for waits; no fixed sleeps.
 - Pair an unavailable action with the input that enables it and a rejected value with an accepted one.
 
+Block 0b has exactly one instrumented test: `AppLaunchSmokeTest.appLaunchesToSmokeScreen`.
+It launches `MainActivity` and asserts the temporary `RouteReady` smoke text.
+It is launch infrastructure, not product behavior, and it is replaced by real screen tests in Block 4.
+
 ## 5. Maestro smoke
 
 Block 5 adds a pinned Maestro CLI, YAML flows, and `scripts/smoke.sh`.
@@ -125,15 +129,18 @@ This repository owns only the contract it consumes:
 
 The external suite is discussed in `routeready-mobile-e2e`; no Appium, TestNG, Cucumber, or Allure dependency enters this Gradle build.
 
-## 7. Current Block 0a evidence
+## 7. Current infrastructure evidence
 
 The current checks are infrastructure, not product-behavior coverage.
 
 - `ManifestContractTest` has three JUnit tests for no INTERNET permission, allowBackup=false, and launcher-only export.
+- `AppLaunchSmokeTest` has one JUnit 4 Compose smoke test that launches `MainActivity` and checks the visible temporary smoke text.
 - `scripts/test-hooks.mjs` passes 27 checks.
 - `scripts/check-boundaries.mjs --self-test` detects all five rule classes and accepts a clean tree.
 - The real boundary check passes for the source files that currently exist.
 - `scripts/verify.sh` runs ktlint, Android Lint with warnings as errors, the JVM test tasks, and debug and release builds offline.
+- `scripts/instrumented.sh` runs the connected debug test offline and captures a screenshot and logcat on failure.
+- The CI emulator job runs `scripts/instrumented.sh` on API 36.1 Google APIs x86_64 after the fast gate.
 
 No product behavior row above is yet green.
 The behavior evidence is added with the block that implements it.

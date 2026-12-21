@@ -19,4 +19,4 @@ node scripts/check-boundaries.mjs
 echo "Running ktlint, Android Lint, JVM tests, and debug and release builds"
 ./gradlew --offline --console=plain ktlintCheck lint test assembleDebug assembleRelease
 
-echo "Block 0a fast gate passed"
+echo "Fast gate passed"

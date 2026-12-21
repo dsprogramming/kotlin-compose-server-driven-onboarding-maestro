@@ -95,8 +95,9 @@ try {
     JSON.stringify(sandbox.filesystem?.allowWrite),
   );
   expect(
-    'no command is excluded from the sandbox',
-    JSON.stringify(sandbox.excludedCommands) === JSON.stringify([]),
+    'only the emulator script is excluded from the sandbox',
+    JSON.stringify(sandbox.excludedCommands) === JSON.stringify(['scripts/instrumented.sh *']),
+    JSON.stringify(sandbox.excludedCommands),
   );
   expect(
     'local.properties reads are denied',

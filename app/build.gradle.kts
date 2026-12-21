@@ -8,6 +8,7 @@ android {
 
     defaultConfig {
         applicationId = "io.routeready.android"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = 1
         versionName = "0.0.2"
     }

@@ -36,6 +36,7 @@ Depends only on `:composition` among project modules.
 
 The only concrete assembly point.
 Wires domain, data, feature, and navigation implementations and owns the configuration override port.
+Block 0b temporarily exposes the one-screen `RouteReadyRoot` smoke surface here; Block 4 replaces it with the real product composition.
 
 ### `:feature:onboarding`
 

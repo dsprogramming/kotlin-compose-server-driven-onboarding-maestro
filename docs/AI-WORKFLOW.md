@@ -80,7 +80,7 @@ The shared Claude settings use:
 - sandbox `enabled: true`;
 - `allowUnsandboxedCommands: false`;
 - `failIfUnavailable: true`;
-- empty `excludedCommands`;
+- `scripts/instrumented.sh *` in `excludedCommands`, because the local emulator and adb need local ports and long-running processes outside the sandbox;
 - strict network allow list: `dl.google.com`, `maven.google.com`, `repo.maven.apache.org`, `plugins.gradle.org`, `services.gradle.org`, and `registry.npmjs.org`.
 
 The only additional writable root is `~/.gradle`, because Gradle needs its cache under workspace-write.
@@ -91,8 +91,8 @@ The DeepSeek Harness session has its own permission policy, separate from `.clau
 That profile also adds the user's Gradle cache directory to `additionalWritableRoots` and retains `workspace-write` and approval `ask`.
 The DSH user confirmed that change in the active desktop profile.
 
-At Block 0a no script is excluded from the sandbox.
-Once the emulator scripts exist, `scripts/instrumented.sh` and `scripts/smoke.sh` will require local ports and long-running processes; record their exact sandbox exceptions before running them.
+Block 0b excludes `scripts/instrumented.sh *` from the Claude sandbox for that reason, while `scripts/verify.sh` remains inside it.
+`scripts/smoke.sh`, when Block 5 adds it, needs its own recorded exception before use.
 
 ## 6. Scripts
 

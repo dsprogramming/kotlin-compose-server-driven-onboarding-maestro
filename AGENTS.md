@@ -175,7 +175,7 @@ The scripts are the shared gate for every agent.
 | `node scripts/check-boundaries.mjs --self-test` | Prove the boundary guard detects every rule class. |
 | `node scripts/check-boundaries.mjs` | Check the real module boundaries. |
 | `scripts/verify.sh` | Fast gate: hooks, boundaries, Android Lint, ktlint, JVM tests, debug and release builds. |
-| `scripts/instrumented.sh` | Compose and instrumented tests on a running emulator, once Block 3 adds it. |
+| `scripts/instrumented.sh` | The current launch smoke and later Compose/instrumented tests on a running emulator. |
 | `scripts/smoke.sh` | Pinned Maestro smoke flows on the debug APK, once Block 5 adds it. |
 
 After the first successful dependency sync, `scripts/verify.sh` runs Gradle with `--offline`.

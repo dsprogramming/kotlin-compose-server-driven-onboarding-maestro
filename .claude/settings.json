@@ -89,7 +89,7 @@
     "filesystem": {
       "allowWrite": ["~/.gradle"]
     },
-    "excludedCommands": []
+    "excludedCommands": ["scripts/instrumented.sh *"]
   },
   "hooks": {
     "PreToolUse": [

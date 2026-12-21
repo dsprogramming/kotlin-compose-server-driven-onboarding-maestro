@@ -20,12 +20,13 @@ Decision D13 and `docs/DELIVERY.md` are authoritative.
 ## Action policy
 
 Pin every action by full commit SHA with a version comment.
-The current pins are `actions/checkout` v7, `actions/setup-node` v6, and `actions/upload-artifact` v7.
+The current pins are `actions/checkout` v7, `actions/setup-node` v6, `actions/upload-artifact` v7, `actions/cache` v6.1.0, and `ReactiveCircus/android-emulator-runner` v2.38.0.
+Their commit SHAs were checked against the official tags on 2026-12-21.
 Resolve and record any new pin from its official release before adding it.
 
 ## Later blocks
 
-- Block 0b adds the API 36.1 Google APIs x86_64 emulator job, the one-screen instrumented test, and prototype deletion.
+- Block 0b adds the API 36.1 Google APIs x86_64 emulator job with KVM and a cached AVD, the one-screen instrumented test, and prototype deletion.
 - Block 5 adds pinned Maestro CLI, flows, `scripts/smoke.sh`, and JUnit output.
 - Block 8 adds the tag release, debug APK asset, provenance attestation, and Dependabot.
 

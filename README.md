@@ -6,8 +6,8 @@ The web port is the worked example of how the porting process is recorded.
 
 ## Status
 
-Block 0a is implemented and its fast gate passed in GitHub Actions.
-The GitHub Actions run verified the same offline gate that passes locally.
+Block 0a is complete and its fast gate passed in GitHub Actions.
+Block 0b adds the one-screen launch smoke, emulator CI job, and prototype removal; its emulator run must still be proven green in GitHub Actions.
 Product behavior is not implemented yet, and no product-behavior test is counted as current.
 
 The repository foundation now contains:
@@ -17,10 +17,12 @@ The repository foundation now contains:
 - the boundary guard with its self-test;
 - tested Claude Code hooks for commits, secrets, network approvals, Kotlin lint, and module boundaries;
 - the manifest hardening contract test;
+- one-screen Compose smoke root and one JUnit 4 instrumented launch test;
+- the API 36.1 x86_64 emulator job with a cached AVD and KVM;
 - reconciled decisions, architecture, configuration, type ownership, testing, workflow, and delivery documents;
-- the GitHub Actions fast gate.
+- the GitHub Actions fast gate and emulator smoke job.
 
-The earlier single-module prototype is archived outside the Gradle build and is deleted in Block 0b.
+The earlier single-module prototype has been removed.
 
 ## Product constraints
 
@@ -82,7 +84,7 @@ Android writes no native end-to-end journeys.
 The 15 shared journeys and the Android-only rows are recorded in [docs/TESTING.md](docs/TESTING.md), with shared-suite coverage explicitly marked as planned for roadmap milestone M2.
 B19 claims Accessibility Test Framework coverage plus the B15 font-scale and display-size tests; truncation inspection and TalkBack are manual checks.
 
-The Block 0a gate has three manifest contract tests plus the hook and boundary tests.
+The gate has three manifest contract tests, one instrumented launch smoke test, and the hook and boundary tests.
 No product-behavior tests exist yet.
 
 ## Commands
@@ -132,7 +134,6 @@ The local `PORTING-BRIEF.md` is ignored and never committed.
 
 - Product domain, data, navigation, screens, and composition code.
 - Ported unit tests and Compose/instrumented tests.
-- The Block 0b emulator job and one-screen smoke test.
 - The pinned Maestro foundation from Block 5.
 - Accessibility and resilience work from Block 7.
 - Release workflow, provenance attestation, threat model, changelog, and review backlog from Blocks 8 and 9.

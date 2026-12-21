@@ -28,4 +28,5 @@ They cover screen-level behavior and stop at the screen; they are not a native e
 
 Do not claim visual truncation coverage from semantics; record truncation and TalkBack as manual.
 Use explicit conditions and no fixed sleeps.
-Run the narrowest instrumented test while editing and `scripts/instrumented.sh` when it exists.
+Run the narrowest instrumented test while editing and `scripts/instrumented.sh` on a running emulator.
+Block 0b has only the one-screen `AppLaunchSmokeTest`; product screen tests arrive later.

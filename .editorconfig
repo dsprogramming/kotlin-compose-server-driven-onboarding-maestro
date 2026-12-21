@@ -9,6 +9,7 @@ trim_trailing_whitespace = true
 [*.{kt,kts}]
 indent_style = space
 indent_size = 4
+ktlint_function_naming_ignore_when_annotated_with = Composable
 
 [*.{json,yml,yaml,toml,xml}]
 indent_style = space

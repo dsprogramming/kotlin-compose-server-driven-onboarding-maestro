@@ -2,8 +2,8 @@
 
 ## Current scope
 
-Block 0a provides the fast gate only.
-The emulator job, one-screen smoke test, and prototype deletion belong to Block 0b.
+Block 0a provides the fast gate.
+Block 0b adds the emulator smoke job, the one-screen instrumented smoke test, and prototype deletion.
 The emulator job is not claimed until a real GitHub Actions run is green.
 
 The GitHub repository is public and named `kotlin-compose-server-driven-onboarding-maestro`.
@@ -31,15 +31,25 @@ The workflow calls the repository script, so the local and CI definitions of gre
 The workflow selects the JDK 17 supplied by the `ubuntu-latest` runner image.
 If the runner image removes that variable, the job fails clearly instead of running on another JDK.
 
+## Emulator smoke job
+
+The `emulator-smoke` job needs the fast gate and runs on `ubuntu-latest` with a 60-minute timeout.
+It selects JDK 17 and Node, enables KVM, and builds the debug and `androidTest` APKs from the approved Gradle repositories.
+`actions/cache` v6.1.0 caches the AVD files; the first run creates and snapshots the AVD, and later runs reuse it.
+`ReactiveCircus/android-emulator-runner` v2.38.0 starts API 36.1 with the `google_apis` target and `x86_64` architecture.
+The job runs `./scripts/instrumented.sh` on the running emulator, which executes the connected debug test offline.
+It uploads `app/build/reports/androidTests`, `app/build/outputs/androidTest-results`, and any failure screenshot/logcat from `build/emulator-artifacts` as `emulator-smoke-reports` whatever the result.
+The action pins are verified against their official release tags in [PLAN.md](PLAN.md).
+
 ## CI artifact
 
 The `block-0a-reports` artifact keeps `app/build/reports` and `app/build/test-results` for 14 days.
 It contains JUnit XML, lint reports, and ktlint reports.
 It does not contain an emulator result, Maestro result, or Allure report.
+Emulator results use the separate `emulator-smoke-reports` artifact.
 
 ## Later delivery
 
-Block 0b adds the API 36.1 Google APIs x86_64 emulator CI job, the one-screen instrumented smoke test, and deletion of the prototype archive.
 API 37.0 is added as a second target after that job is green.
 Block 5 adds the pinned Maestro CLI, `scripts/smoke.sh`, and the CI smoke step with JUnit output.
 Block 8 adds the release workflow: tag-gated APK release, debug APK asset for the shared suite, provenance attestation, and Dependabot.
@@ -53,4 +63,4 @@ The Android repository does not install Appium, TestNG, Cucumber, or Allure.
 Run `scripts/verify.sh` for the fast gate.
 The first dependency sync is a separate online Gradle invocation with the same tasks; after it succeeds, the script always runs Gradle with `--offline`.
 The development machine uses JDK 17 and Node 24.24.0.
-The local Android SDK has `adb` and `emulator` installed but not on `PATH`; they are not needed for Block 0a.
+The local Android SDK has `adb` and `emulator` installed but not on `PATH`; `scripts/instrumented.sh` finds `adb` through the SDK environment or its macOS fallback.
