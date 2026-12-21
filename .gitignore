@@ -1,0 +1,62 @@
+# Local kickoff material.
+PORTING-BRIEF.md
+
+# Local SDK and secret material.
+local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*.key
+
+# Gradle and Kotlin local state.
+.gradle/
+.kotlin/
+build/
+gradle/gradle-daemon-jvm.properties
+
+# IDE metadata; shared run configurations may still be added deliberately.
+.idea/*
+!.idea/runConfigurations/
+!.idea/runConfigurations/**
+*.iml
+
+# Android and JVM generated output.
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Temporary prototype archive.
+prototype/
+
+# Local Claude overrides.
+.claude/settings.local.json
+
+# Tool and report output.
+node_modules/
+**/node_modules/
+allure-results/
+allure-report/
+**/allure-results/
+**/allure-report/
+**/appium-results/
+**/appium-report/
+**/maestro-output/
+**/maestro-results/
+.maestro/
+.appium/
+*.log
+
+# Operating-system metadata.
+.DS_Store
+Thumbs.db
