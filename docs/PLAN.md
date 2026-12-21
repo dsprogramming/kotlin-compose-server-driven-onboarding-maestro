@@ -103,7 +103,8 @@ The 15 shared-suite journeys are marked as planned for roadmap milestone M2 and 
 
 Use GitHub Actions.
 The Block 0a fast gate runs `scripts/verify.sh` on push to `main`, pull requests, and manual dispatch.
-The emulator job is added in Block 0b and is not working until a real run is green.
+Block 0b adds an emulator smoke job on API 36.1 x86_64 after the fast gate, with a cached AVD.
+The emulator job is not working until a real run is green.
 The first Android release is `v0.0.2`, described as "against the iOS 0.0.2 specification".
 The public repository is `kotlin-compose-server-driven-onboarding-maestro`.
 One branch and one pull request per block are preferred; every GitHub command is printed for the person to run.
@@ -121,7 +122,7 @@ The hook and boundary guard are tested programs, not only written rules.
 ### D15 - Emulator image
 
 Use API 36.1 as the first Linux/KVM CI baseline.
-CI downloads the `android-36.1;google_apis;x86_64` system image from the official Android SDK repository in Block 0b.
+The emulator job downloads the `android-36.1;google_apis;x86_64` system image from the official Android SDK repository.
 The locally installed API 36.1 and 37.0 AVDs are arm64 Google Play images and cannot serve as the Linux KVM image.
 API 37.0 becomes a second CI target after the Block 0b gate is green.
 
@@ -182,6 +183,7 @@ The Gradle build then verified the selected set together.
 | ktlint Gradle plugin | 15.0.1 | Gradle Plugin Portal metadata latest. |
 | Android SDK / JDK / Node used locally | SDK 37.2, JDK 17.0.18, Node 24.24.0 | Local toolchain checks; `.nvmrc` pins Node and the JDK toolchain is 17. |
 | GitHub Actions pins | checkout v7, setup-node v6, upload-artifact v7 | GitHub API tag-to-commit lookups on 2026-12-21 matched the pinned commit SHAs. |
+| Emulator job actions | cache v6.1.0, android-emulator-runner v2.38.0 | GitHub API tag-to-commit lookups on 2026-12-21 gave `55cc8345863c7cc4c66a329aec7e433d2d1c52a9` and `a421e43855164a8197daf9d8d40fe71c6996bb0d`; the action declares the API-level, target, arch, cache, and script inputs used. |
 
 The Google Maven metadata base is `https://dl.google.com/dl/android/maven2/`; Maven Central metadata is at `https://repo.maven.apache.org/maven2/`; plugin metadata is at `https://plugins.gradle.org/m2/`.
 The lockstep compatibility was proved by a successful local `scripts/verify.sh` run with Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, and the selected Compose and JUnit set.
@@ -191,7 +193,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | Block | Scope | Status |
 |---|---|---|
 | 0a | Repository, toolchain, module skeleton, guard, hooks, reconciled docs, CI fast gate | Implemented; fast gate green in CI |
-| 0b | One-screen smoke instrumented test, emulator CI job, prototype removal | Not started |
+| 0b | One-screen smoke instrumented test, emulator CI job, prototype removal | Implemented; emulator smoke green in CI |
 | 1 | Domain: flow, validation, session, BigDecimal estimate, weekly-hours parsing | Not started |
 | 2 | Data: iOS fixtures, lossless JSON, mapping, fallback, debug intent-extras reader | Not started |
 | 3 | Navigation seam, back-stack adapter, coordinator, stale callbacks, completion | Not started |

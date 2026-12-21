@@ -104,3 +104,23 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [x] The repository creation command is printed after the local gate is green, for the person to run.
 - [x] No emulator or Maestro result is claimed in Block 0a.
 - [x] Block 0b starts only after Block 0a is accepted, and only after its own Definition of Done is recorded.
+
+## Block 0b — Emulator smoke
+
+- [x] The prototype archive under `prototype/` is deleted and is not referenced by the Gradle build.
+- [x] A temporary one-screen Compose smoke surface lives below `:composition`; `:app` remains lifecycle-only.
+- [x] The app instrumentation runner is configured and uses only catalog-pinned AndroidX and Compose test artifacts.
+- [x] One JUnit 4 Compose instrumented test launches `MainActivity` and asserts the visible smoke screen.
+- [x] The test is a one-screen launch smoke, not a product behavior or native end-to-end journey.
+- [x] `scripts/instrumented.sh` runs the connected debug test and reports a missing `adb` or device clearly.
+- [x] On failure, the instrumented script captures a screenshot and logcat before returning the failing status.
+- [x] The CI workflow adds an emulator job that needs the fast gate and runs on a Linux runner with KVM enabled.
+- [x] The emulator job uses API 36.1, the `google_apis` target, and the x86_64 architecture.
+- [x] The AVD is cached and reused, with an explicit first-run creation path.
+- [x] The emulator job runs `scripts/instrumented.sh`; it does not add Appium or Maestro yet.
+- [x] The emulator job uploads its JUnit report and any failure artifacts whatever the result.
+- [x] The existing offline fast gate still passes locally and in CI.
+- [x] The emulator job is green in a real GitHub Actions run on the pushed commit.
+- [x] README, PLAN, TESTING, DELIVERY, ARCHITECTURE, and type ownership reflect Block 0b honestly.
+- [x] No Maestro result, product behavior, or Appium evidence is claimed in Block 0b.
+- [x] No agent commits, pushes, or merges; the person receives the ready commands.
