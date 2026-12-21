@@ -181,6 +181,7 @@ The Gradle build then verified the selected set together.
 | ktlint CLI | 1.8.0 | Maven Central metadata latest. |
 | ktlint Gradle plugin | 15.0.1 | Gradle Plugin Portal metadata latest. |
 | Android SDK / JDK / Node used locally | SDK 37.2, JDK 17.0.18, Node 24.24.0 | Local toolchain checks; `.nvmrc` pins Node and the JDK toolchain is 17. |
+| GitHub Actions pins | checkout v7, setup-node v6, upload-artifact v7 | GitHub API tag-to-commit lookups on 2026-12-21 matched the pinned commit SHAs. |
 
 The Google Maven metadata base is `https://dl.google.com/dl/android/maven2/`; Maven Central metadata is at `https://repo.maven.apache.org/maven2/`; plugin metadata is at `https://plugins.gradle.org/m2/`.
 The lockstep compatibility was proved by a successful local `scripts/verify.sh` run with Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, and the selected Compose and JUnit set.
@@ -189,7 +190,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 
 | Block | Scope | Status |
 |---|---|---|
-| 0a | Repository, toolchain, module skeleton, guard, hooks, reconciled docs, CI fast gate | Implemented locally; awaiting real CI run |
+| 0a | Repository, toolchain, module skeleton, guard, hooks, reconciled docs, CI fast gate | Implemented; fast gate green in CI |
 | 0b | One-screen smoke instrumented test, emulator CI job, prototype removal | Not started |
 | 1 | Domain: flow, validation, session, BigDecimal estimate, weekly-hours parsing | Not started |
 | 2 | Data: iOS fixtures, lossless JSON, mapping, fallback, debug intent-extras reader | Not started |

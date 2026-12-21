@@ -6,8 +6,8 @@ The web port is the worked example of how the porting process is recorded.
 
 ## Status
 
-Block 0a is implemented and passes the local fast gate.
-Its GitHub Actions fast gate is configured and awaits its first real run.
+Block 0a is implemented and its fast gate passed in GitHub Actions.
+The GitHub Actions run verified the same offline gate that passes locally.
 Product behavior is not implemented yet, and no product-behavior test is counted as current.
 
 The repository foundation now contains:
