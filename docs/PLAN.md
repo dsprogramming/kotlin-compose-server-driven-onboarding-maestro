@@ -194,7 +194,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 |---|---|---|
 | 0a | Repository, toolchain, module skeleton, guard, hooks, reconciled docs, CI fast gate | Implemented; fast gate green in CI |
 | 0b | One-screen smoke instrumented test, emulator CI job, prototype removal | Implemented; emulator smoke green in CI |
-| 1 | Domain: flow, validation, session, BigDecimal estimate, weekly-hours parsing | Not started |
+| 1 | Domain: flow, validation, session, BigDecimal estimate, weekly-hours parsing | Implemented locally; awaiting CI |
 | 2 | Data: iOS fixtures, lossless JSON, mapping, fallback, debug intent-extras reader | Not started |
 | 3 | Navigation seam, back-stack adapter, coordinator, stale callbacks, completion | Not started |
 | 4 | Design system, screens, loading and completion screens, view models, composition, test tags | Not started |
