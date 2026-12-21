@@ -4,7 +4,7 @@
 
 Block 0a provides the fast gate.
 Block 0b adds the emulator smoke job, the one-screen instrumented smoke test, and prototype deletion.
-The emulator job is not claimed until a real GitHub Actions run is green.
+The emulator job is green in GitHub Actions run `50767504249`: the fast gate and emulator smoke both passed.
 
 The GitHub repository is public and named `kotlin-compose-server-driven-onboarding-maestro`.
 No GitHub write is performed by an agent.

@@ -141,6 +141,7 @@ The current checks are infrastructure, not product-behavior coverage.
 - `scripts/verify.sh` runs ktlint, Android Lint with warnings as errors, the JVM test tasks, and debug and release builds offline.
 - `scripts/instrumented.sh` runs the connected debug test and captures a screenshot and logcat on failure.
 - The CI emulator job runs `scripts/instrumented.sh` on API 36.1 Google APIs x86_64 after the fast gate.
+- GitHub Actions run `50767504249` passed both jobs, and its JUnit XML records one smoke test, zero failures, zero errors, and zero skipped tests.
 
 No product behavior row above is yet green.
 The behavior evidence is added with the block that implements it.

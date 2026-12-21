@@ -7,7 +7,7 @@ The web port is the worked example of how the porting process is recorded.
 ## Status
 
 Block 0a is complete and its fast gate passed in GitHub Actions.
-Block 0b adds the one-screen launch smoke, emulator CI job, and prototype removal; its emulator run must still be proven green in GitHub Actions.
+Block 0b is complete: its one-screen launch smoke passed on the API 36.1 emulator in GitHub Actions.
 Product behavior is not implemented yet, and no product-behavior test is counted as current.
 
 The repository foundation now contains:
