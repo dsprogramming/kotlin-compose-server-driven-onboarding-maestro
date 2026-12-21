@@ -35,10 +35,11 @@ If the runner image removes that variable, the job fails clearly instead of runn
 
 The `emulator-smoke` job needs the fast gate and runs on `ubuntu-latest` with a 60-minute timeout.
 It selects JDK 17 and Node, enables KVM, and builds the debug and `androidTest` APKs from the approved Gradle repositories.
-It also resolves the `unified-test-platform-gradle-work-action` configuration online so the later connected-test command can run offline.
 `actions/cache` v6.1.0 caches the AVD files; the first run creates and snapshots the AVD, and later runs reuse it.
 `ReactiveCircus/android-emulator-runner` v2.38.0 starts API 36.1 with the `google_apis` target and `x86_64` architecture.
-The job runs `./scripts/instrumented.sh` on the running emulator, which executes the connected debug test offline.
+The job runs `./scripts/instrumented.sh` on the running emulator, which executes the connected debug test.
+The connected test uses normal Gradle resolution because AGP's connected-test work-action jars are not part of the offline fast-gate configuration.
+Only `scripts/verify.sh` is forced to run Gradle with `--offline`.
 It uploads `app/build/reports/androidTests`, `app/build/outputs/androidTest-results`, and any failure screenshot/logcat from `build/emulator-artifacts` as `emulator-smoke-reports` whatever the result.
 The action pins are verified against their official release tags in [PLAN.md](PLAN.md).
 

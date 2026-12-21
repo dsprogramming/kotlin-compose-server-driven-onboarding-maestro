@@ -112,7 +112,7 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [ ] The app instrumentation runner is configured and uses only catalog-pinned AndroidX and Compose test artifacts.
 - [ ] One JUnit 4 Compose instrumented test launches `MainActivity` and asserts the visible smoke screen.
 - [ ] The test is a one-screen launch smoke, not a product behavior or native end-to-end journey.
-- [ ] `scripts/instrumented.sh` runs the connected debug test offline and reports a missing `adb` or device clearly.
+- [ ] `scripts/instrumented.sh` runs the connected debug test and reports a missing `adb` or device clearly.
 - [ ] On failure, the instrumented script captures a screenshot and logcat before returning the failing status.
 - [ ] The CI workflow adds an emulator job that needs the fast gate and runs on a Linux runner with KVM enabled.
 - [ ] The emulator job uses API 36.1, the `google_apis` target, and the x86_64 architecture.

@@ -78,10 +78,8 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Build APKs and sync connected-test dependencies
-        run: |
-          ./gradlew --console=plain :app:assembleDebug :app:assembleDebugAndroidTest
-          ./gradlew --console=plain :app:dependencies --configuration unified-test-platform-gradle-work-action > /dev/null
+      - name: Build debug and instrumented-test APKs
+        run: ./gradlew --console=plain :app:assembleDebug :app:assembleDebugAndroidTest
 
       - name: Cache AVD
         id: avd-cache

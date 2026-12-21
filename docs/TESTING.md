@@ -139,7 +139,7 @@ The current checks are infrastructure, not product-behavior coverage.
 - `scripts/check-boundaries.mjs --self-test` detects all five rule classes and accepts a clean tree.
 - The real boundary check passes for the source files that currently exist.
 - `scripts/verify.sh` runs ktlint, Android Lint with warnings as errors, the JVM test tasks, and debug and release builds offline.
-- `scripts/instrumented.sh` runs the connected debug test offline and captures a screenshot and logcat on failure.
+- `scripts/instrumented.sh` runs the connected debug test and captures a screenshot and logcat on failure.
 - The CI emulator job runs `scripts/instrumented.sh` on API 36.1 Google APIs x86_64 after the fast gate.
 
 No product behavior row above is yet green.

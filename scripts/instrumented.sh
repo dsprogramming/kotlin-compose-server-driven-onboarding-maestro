@@ -1,6 +1,5 @@
 #!/bin/bash
 # Runs the connected debug smoke test on an already-running emulator.
-# The Gradle call is offline after the dependency sync.
 
 set -uo pipefail
 
@@ -28,7 +27,7 @@ fi
 
 "$ADB" wait-for-device
 
-./gradlew --offline --console=plain :app:connectedDebugAndroidTest
+./gradlew --console=plain :app:connectedDebugAndroidTest
 status=$?
 
 if [ "$status" -ne 0 ]; then
