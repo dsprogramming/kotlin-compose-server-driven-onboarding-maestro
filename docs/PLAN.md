@@ -1,0 +1,229 @@
+# Plan and recorded decisions
+
+This document records the current design so future changes do not silently replace earlier trade-offs.
+The behavioral specification is the iOS repository at tag `v0.0.2`, commit `928daea36764587d212706dd91d17451ac7dbf2e`.
+The planned `routeready-spec` 1.0.0 has identical content and replaces that reference when it is tagged.
+The web port and the platform roadmap are references, not product specifications.
+
+## 1. Decisions
+
+### D1 - Specification and scope
+
+Implement RouteReady iOS `v0.0.2` behavior B1 to B19 in Kotlin and Jetpack Compose.
+Copy, rules, the configuration contract, the estimate, and test identifiers match the specification.
+Android-specific behavior is recorded below and in the testing table, not described as product invention.
+Until `routeready-spec` 1.0.0 is tagged, implement the iOS tag directly and defer the spec lock, machine behavior coverage, identifier parity check, and fixture checksums.
+The trigger for those artifacts is the existence of a tagged `routeready-spec` 1.0.0.
+
+### D2 - Toolchain and presentation
+
+Use Kotlin, Jetpack Compose, Material 3, and a JDK 17 toolchain.
+Pin AGP 9.5.3, Gradle 9.9.4, Kotlin 2.5.0, Compose BOM 2026.12.00, compileSdk 37.2, targetSdk 37, and minSdk 26.
+The verified source and date for each version is in section 3.
+Material 3 owns the visual style; the layout hierarchy and spacing follow the iOS screen structure without imitating UIKit controls.
+
+### D3 - Module ownership
+
+Mirror the iOS package boundaries as Gradle modules: `:app`, `:composition`, `:core:domain`, `:core:data`, `:core:designsystem`, `:core:navigation`, `:core:testtags`, and `:feature:onboarding`.
+`:core:domain` and `:core:testtags` are pure Kotlin/JVM modules.
+`:feature:onboarding` never depends on `:core:data` or `:composition`.
+`:app` is lifecycle-only and depends only on `:composition` among project modules.
+There is no `:appium-tests` module.
+Gradle enforces the module graph, and `scripts/check-boundaries.mjs` enforces the rules a dependency declaration cannot express.
+
+### D4 - Dependency injection
+
+Use manual composition in `:composition`.
+Hilt and KSP are not dependencies of this repository.
+This mirrors the iOS composition root and avoids a code-generation framework for a small graph.
+
+### D5 - Navigation
+
+Use Navigation 3 1.2.2 behind the `:core:navigation` seam.
+The version is the latest stable `navigation3-runtime` and `navigation3-ui` release in Google Maven on 2026-12-21.
+Its published 1.2.2 UI sources contain gesture-back tracking (`InProgress` progress, `inPredictiveBack`, and completed/cancelled seeking), which satisfies the predictive-back requirement.
+The coordinator still owns flow and screen identity; the router seam exposes replace, push, pop-to-index, and the top-screen-index callback.
+This decision is the navigation-library decision from brief section 12.
+
+### D6 - Kotlin linter
+
+Use ktlint 1.8.0 through the third-party Gradle plugin 15.0.1.
+Both versions were verified from their official repositories on 2026-12-21.
+The plugin is an approved build-time-only dependency; it never enters the APK.
+Android Lint runs with warnings as errors and retains the Android-specific checks.
+
+### D7 - Testing layers
+
+Use JUnit 6.1.3 (the current stable JUnit Jupiter line) on the JVM for unit tests.
+Use AndroidX Test and Compose UI Test with JUnit 4 on an emulator for screen-level and platform behavior.
+Use Maestro only for a few smoke flows on the built debug APK, beginning in Block 5.
+The full black-box Appium regression suite is Java 25 in the separate `routeready-mobile-e2e` repository and begins after the first Android release at roadmap milestone M2.
+Android writes no native end-to-end journeys.
+The shared suite consumes the same identifier strings and intent-extras fixture contract; it has no Gradle dependency on this repository.
+
+### D8 - Completion, state, and platform behavior
+
+A configuration change keeps the current step and answers in a ViewModel.
+Process death deliberately loses state and returns to Welcome because nothing is persisted.
+Back and predictive back rewind to the displayed step and keep answers.
+Finish setup replaces the stack with the completion screen; system Back there leaves the app.
+Plan another week resets the session and returns to Welcome.
+Start over keeps the answers for review.
+
+### D9 - Manifest and security
+
+Set `allowBackup="false"` and export only the launcher activity.
+Declare no `INTERNET` permission in the current scope.
+A JVM manifest-contract test proves the no-permission rule, the backup rule, and the launcher-only export rule in Block 0a.
+The debug configuration override is the only automation hook and is compiled out of release.
+
+### D10 - Runtime and test dependency policy
+
+Runtime dependencies may come only from AndroidX, Compose, Kotlin, and kotlinx.
+Every direct dependency is pinned in `gradle/libs.versions.toml`.
+Third-party libraries are allowed only in test or build tooling with a recorded decision and approval.
+Appium, TestNG, Cucumber, and Allure are not dependencies of this repository.
+
+### D11 - Configuration override
+
+The debug source-set reader in `:composition` accepts standard Base64-encoded JSON in the `routeready.flow` and `routeready.config` launch intent extras.
+The decoded text goes through the real decode, map, validate, and atomic fallback pipeline.
+The release source-set reader returns nothing.
+The three iOS fixtures are copied byte for byte when data work starts, and are later vendored from `routeready-spec` with checksum verification.
+The rejected alternative is a debug content provider or pushed file unless intent extras are proven insufficient.
+
+### D12 - Accessibility and honest coverage
+
+B19 claims Accessibility Test Framework checks plus the B15 font-scale and display-size tests.
+It does not claim the same audit machinery or taxonomy as iOS XCUITest.
+Truncation inspection and TalkBack spoken output remain manual checks.
+The 15 shared-suite journeys are marked as planned for roadmap milestone M2 and never as current evidence.
+
+### D13 - CI and delivery
+
+Use GitHub Actions.
+The Block 0a fast gate runs `scripts/verify.sh` on push to `main`, pull requests, and manual dispatch.
+The emulator job is added in Block 0b and is not working until a real run is green.
+The first Android release is `v0.0.2`, described as "against the iOS 0.0.2 specification".
+The public repository is `kotlin-compose-server-driven-onboarding-maestro`.
+One branch and one pull request per block are preferred; every GitHub command is printed for the person to run.
+
+### D14 - Agent workspace and guardrails
+
+`AGENTS.md` is the single instruction file and `CLAUDE.md` imports it.
+The workspace has six skills, three reporting agents, three writing agents, and eight commands.
+The Appium skill and test-writer agent are replaced by Maestro equivalents.
+Hooks refuse commits, pushes, history rewrites, secret reads, network clients, and GitHub writes.
+The Bash guard asks before Gradle commands without `--offline`, `--refresh-dependencies`, `sdkmanager`, `avdmanager`, and npm installs or registry queries.
+After the first successful dependency sync, `scripts/verify.sh` invokes Gradle with `--offline`.
+The hook and boundary guard are tested programs, not only written rules.
+
+### D15 - Emulator image
+
+Use API 36.1 as the first Linux/KVM CI baseline.
+CI downloads the `android-36.1;google_apis;x86_64` system image from the official Android SDK repository in Block 0b.
+The locally installed API 36.1 and 37.0 AVDs are arm64 Google Play images and cannot serve as the Linux KVM image.
+API 37.0 becomes a second CI target after the Block 0b gate is green.
+
+## 2. Contradiction resolution register
+
+Every contradiction accepted during the kickoff review is resolved here, consistent with brief section 16.
+
+- Draft `v0.0.1` and B1 to B18 references become iOS `v0.0.2` and B1 to B19.
+- Draft Hilt acceptance becomes manual composition in `:composition`, with no Hilt or KSP dependency.
+- The open fixture-injection shape becomes debug-only Base64 intent extras feeding the real pipeline.
+- "Browser-equivalent Android behavior" and "no Android behavior invented" are replaced by the recorded Android platform differences in D8 and section 16.
+- The draft block table is replaced by the brief blocks 0a, 0b, and 1 to 9, with Blocks 5, 6, and 8 changed by section 16.4.
+- Missing Android-only rows, threat model, review backlog, scripts, and AI workspace are tracked as later work rather than claimed as present.
+- The prototype targetSdk 36 and inline versions are replaced by targetSdk 37 and the pinned catalog.
+- The absent `.gitignore` and untracked local state are replaced by the ignore policy and the staged four-document first commit.
+- The draft DoD's fixed 5 to 60 hours becomes configured weekly-hour bounds, matching iOS and `config-narrow-hours.json`.
+- The draft statement that Appium is a local layer becomes the external shared suite with only Maestro smoke in this repository.
+- The draft `:appium-tests` module and TestNG/Cucumber/Allure dependencies are removed from this repository.
+- The local Appium skill and test-writer agent are replaced by the Maestro equivalents and the shared-suite contract in `docs/TESTING.md`.
+- Section 11's Appium workspace references are superseded by section 16.2 and this decision record.
+- The brief's old "16 Appium journeys" wording is resolved as 15 shared-suite journeys plus the native B19 audit.
+- Allure reporting, TestNG, Cucumber, and shared-suite logs belong to `routeready-mobile-e2e`; this repository publishes native JUnit XML and the debug APK.
+- The draft's "network other than loading bundled configuration" wording is removed; there is no runtime network call.
+- The B19 ATF claim is limited to ATF plus the B15 native tests; truncation and TalkBack are manual.
+- `compileSdk 37` and draft `compileSdk 37.2` become the explicit `compileSdk 37.2`, `targetSdk 37`, `minSdk 26` setting.
+- The `gradle/gradle-daemon-jvm.properties` file requesting JDK 25 is removed; the daemon and Gradle toolchain use JDK 17.
+- The prototype's hard-coded flow, ` :)` title, `allowBackup="true"`, missing test tags, manual `BackHandler`, and `remember`-owned state are not ported.
+- The approved `prototype/` move keeps the throwaway source outside Gradle until Block 0b deletes it.
+- The missing `routeready-spec` is a deferred trigger, not a Block 0a artifact.
+- The web port's B1 to B18 wording and its D21 axe exemption do not override the Android B1 to B19 contract.
+
+## 3. Version verification
+
+All checks below were performed on 2026-12-21 against official repositories or the installed toolchain.
+No candidate version was called current from a local cache alone.
+The Gradle build then verified the selected set together.
+
+| Dependency or tool | Selected | Official source checked on 2026-12-21 |
+|---|---|---|
+| Gradle | 9.9.4 | <https://services.gradle.org/versions/current> reports 9.9.4, built 2026-12-10; the wrapper ran it successfully. |
+| Android Gradle Plugin | 9.5.3 | Google Maven metadata listed 9.5.3 as the latest stable, above 9.6 alphas. |
+| Kotlin JVM, Compose, and serialization plugins | 2.5.0 | Gradle Plugin Portal metadata for each marker reported 2.5.0 as the latest stable. |
+| Compose BOM | 2026.12.00 | Google Maven metadata reports it as latest; its POM maps UI to 1.13.1 and Material 3 to 1.5.0. |
+| Activity Compose | 1.13.1 | Google Maven metadata latest stable. |
+| Core KTX | 1.20.0 | Google Maven metadata latest stable. |
+| Lifecycle | 2.11.1 | Google Maven metadata latest stable, excluding 2.12 release candidates. |
+| Navigation 3 | 1.2.2 | Google Maven metadata latest stable; source JAR at that coordinate contains gesture-back progress and cancel handling. |
+| kotlinx.serialization-json | 1.13.0 | Maven Central metadata latest. |
+| kotlinx.coroutines | 1.11.0 | Maven Central metadata latest stable, excluding 1.12 release candidates. |
+| JUnit Jupiter and Platform Launcher | 6.1.3 | Maven Central metadata latest stable, excluding 6.2.0-M1; therefore this is JUnit 6, not JUnit 5. |
+| AndroidX Test core/core-ktx | 1.7.0 | Google Maven metadata latest stable, excluding 1.8 alphas. |
+| AndroidX Test ext-junit | 1.3.0 | Google Maven metadata latest stable, excluding 1.4 alphas. |
+| AndroidX Test runner | 1.7.0 | Google Maven metadata latest stable, excluding 1.8 alphas. |
+| Espresso core | 3.7.0 | Google Maven metadata latest stable, excluding 3.8 alphas. |
+| JUnit 4 | 4.13.2 | Maven Central metadata latest. |
+| Accessibility Test Framework | 4.1.1 | Google Maven metadata latest. |
+| ktlint CLI | 1.8.0 | Maven Central metadata latest. |
+| ktlint Gradle plugin | 15.0.1 | Gradle Plugin Portal metadata latest. |
+| Android SDK / JDK / Node used locally | SDK 37.2, JDK 17.0.18, Node 24.24.0 | Local toolchain checks; `.nvmrc` pins Node and the JDK toolchain is 17. |
+| GitHub Actions pins | checkout v7, setup-node v6, upload-artifact v7 | GitHub API tag-to-commit lookups on 2026-12-21 matched the pinned commit SHAs. |
+
+The Google Maven metadata base is `https://dl.google.com/dl/android/maven2/`; Maven Central metadata is at `https://repo.maven.apache.org/maven2/`; plugin metadata is at `https://plugins.gradle.org/m2/`.
+The lockstep compatibility was proved by a successful local `scripts/verify.sh` run with Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, and the selected Compose and JUnit set.
+
+## 4. Work blocks
+
+| Block | Scope | Status |
+|---|---|---|
+| 0a | Repository, toolchain, module skeleton, guard, hooks, reconciled docs, CI fast gate | Implemented; fast gate green in CI |
+| 0b | One-screen smoke instrumented test, emulator CI job, prototype removal | Not started |
+| 1 | Domain: flow, validation, session, BigDecimal estimate, weekly-hours parsing | Not started |
+| 2 | Data: iOS fixtures, lossless JSON, mapping, fallback, debug intent-extras reader | Not started |
+| 3 | Navigation seam, back-stack adapter, coordinator, stale callbacks, completion | Not started |
+| 4 | Design system, screens, loading and completion screens, view models, composition, test tags | Not started |
+| 5 | Maestro foundation: pinned CLI, flows, `scripts/smoke.sh`, CI smoke step, JUnit output | Not started |
+| 6 | Remaining unit and Compose coverage, Android-only rows, Maestro fixture flow | Not started |
+| 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Not started |
+| 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Not started |
+| 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Not started |
+
+## 5. Deferred work and triggers
+
+| ID | Deferred item | Revisit trigger |
+|---|---|---|
+| TD1 | HTTP configuration source | A versioned server endpoint and ownership policy exist. |
+| TD2 | Caching and offline expiry | Remote configuration is introduced. |
+| TD3 | Localization | A second supported locale or copy-management workflow exists. |
+| TD4 | Analytics | Events, consent, and data-retention requirements are defined. |
+| TD6 | Production forecasting | Historical operational data and an accuracy target exist. |
+| Spec parity | `spec.lock`, `docs/behavior-coverage.json`, identifier parity check, fixture checksums | `routeready-spec` 1.0.0 is tagged. |
+| Shared Appium regression | Java 25, Appium java-client 11, JUnit 6-compatible platform, Allure in `routeready-mobile-e2e` | After the first Android release, roadmap milestone M2. |
+| Maestro | Pinned CLI and smoke flows | Block 5. |
+
+TD5, end-to-end UI automation, was implemented on iOS and is represented here by external shared Appium coverage plus local Maestro smoke.
+IDs are not reused.
+
+## 6. Product assumptions
+
+| ID | Working assumption |
+|---|---|
+| P1 | Weekly availability means actively accepting and completing deliveries, not total logged-in time. |
+| P2 | A stop is one completed pickup or drop-off location used only for planning. |
+| P3 | Every configured equipment item must be confirmed before continuing. |
+| P4 | The service-area choice represents the expected majority of weekly work. |
+| P5 | The capacity estimate is informative and does not promise available orders or earnings. |

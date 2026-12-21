@@ -1,0 +1,149 @@
+# Testing
+
+This document says what RouteReady for Android tests, where each test lives, and how to run it.
+Its behavior table keeps the iOS IDs B1 to B19 and never claims evidence that does not exist yet.
+Block 0a contains only the infrastructure checks and the manifest contract test; product tests arrive in the named later blocks.
+
+## 1. Test layers
+
+| Layer | Tool | Where | Job |
+|---|---|---|---|
+| Unit | JUnit Jupiter 6.1.3 on the JVM | Module unit source sets | Every product rule at the lowest useful boundary. |
+| Compose UI and instrumented | AndroidX Test, Compose UI Test, JUnit 4 | Emulator, primarily `:feature:onboarding` and `:core:navigation` | Screen behavior, back-stack adapter, B15, B19, configuration change. |
+| Maestro smoke | Pinned Maestro CLI | Built debug APK, from Block 5 | Launch, identifier contract, happy path, one configuration fixture in every pull request. |
+| Shared Appium regression | Java 25, Appium java-client 11, JUnit, Allure | Separate `routeready-mobile-e2e` repository | The 15 shared journeys against released artifacts after the first Android release. |
+
+Android writes no native end-to-end journeys.
+Screen-level tests stop at the screen.
+Full journeys belong to Maestro smoke and the external shared Appium suite.
+The shared suite starts at roadmap milestone M2; its rows below are planned, not current.
+
+## 2. Behavior coverage
+
+Each row names planned native evidence or a planned shared-suite row.
+Until the named block is complete, the status is planned.
+The shared-suite column never claims a run that has not happened.
+
+| ID | Behavior | Planned native evidence | Shared suite or status |
+|---|---|---|---|
+| B1 | A loading screen shows at once; the loaded flow then starts at Welcome. | Unit coordinator and configuration-loading tests, Blocks 1 to 3; Compose loading test, Block 4. | Every planned journey starts here; milestone M2. |
+| B2 | Configuration may reorder the middle steps. | Unit flow and mapping tests, Blocks 1 and 2; Compose scenario, Block 6. | `testAConfigurationCanReorderTheMiddleSteps`; planned M2. |
+| B3 | A flow that breaks the contract is rejected: Welcome first, summary last, equipment after transport, one step of every kind, unique IDs. | Unit validator tests for empty, count, duplicates, lifecycle, and prerequisites, Block 1. | Covered through B4; planned M2. |
+| B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition. | Unit lossless loading, mapping, and atomic fallback tests, Block 2; Compose fixture test, Block 6. | `testAnUnsupportedFlowDiscardsTheWholeConfiguration`; planned M2. |
+| B5 | Unknown options are ignored, a selection step left with none is dropped with a warning, and an unknown equipment item fails mapping. | Unit flow and wire mapping tests, Blocks 1 and 2. | Not applicable to a journey. |
+| B6 | A choice step offers Continue only once something is selected. | Unit choice view-model tests, Block 4; Compose transport and service-area gating tests, Block 6. | The two withholding scenarios; planned M2. |
+| B7 | Every equipment item configured for the transport must be confirmed. | Unit equipment configuration, readiness, and view-model tests, Blocks 1 and 4; Compose test, Block 6. | `testEquipmentWithholdsContinueUntilEveryItemIsConfirmed`; planned M2. |
+| B8 | Changing transport clears equipment readiness. | Unit flow transport-change test, Block 1; Compose test, Block 6. | `testChangingTransportClearsEquipmentReadiness`; planned M2. |
+| B9 | Weekly hours accept a point or a comma and must be within configured bounds. | Unit bounds, parser, message, and view-model tests, Blocks 1 and 4; Compose tests, Block 6. | Below-minimum, above-maximum, fractional, and configured-bound scenarios; planned M2. |
+| B10 | The estimate is hours x base stops per hour x transport x area, computed with BigDecimal and rounded down once. | Unit capacity and decimal tests including the floating-point trap, Block 1; Compose assertions with arithmetic comments, Block 6. | Exact estimates in happy-path, weekly-hours, and configuration scenarios; planned M2. |
+| B11 | Back, system or requested, rewinds to the visible step and keeps every answer; Start over moves to the top with answers kept. | Unit flow and coordinator tests, Blocks 1 and 3; Compose Back and Start over tests, Block 6. | `testSystemBackKeepsAnEarlierAnswerAvailable` and `testStartingOverKeepsEarlierAnswersForReview`; planned M2. |
+| B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate. | JVM coordinator stale-callback tests over a fake router, Blocks 3 and 4. | Not applicable to a journey. |
+| B13 | Finishing the summary replaces the whole stack with completion, which states the estimate, offers no way back, and reports completion once. | JVM completion tests, Block 3; Compose completion test, Block 4; Back-from-completion and shared journey evidence is planned. | `testFinishingSetupShowsTheCompletedPlan` and Back from completion; planned M2. |
+| B14 | Planning another week starts at Welcome with no answers, once per tap, and not after the coordinator stops. | JVM flow restart and coordinator tests, Blocks 1 and 3; Compose test, Block 4. | `testPlanningAnotherWeekStartsWithNoAnswers`; planned M2. |
+| B15 | Every screen scrolls instead of compressing and keeps its action reachable at accessibility text sizes. | Instrumented font-scale 200 percent and largest-display-size walk, Blocks 4 and 7. | `testEveryStepStaysUsableAtAccessibilityTextSizes`; planned M2. |
+| B16 | Counted copy uses the singular for exactly one. | JVM counted-copy tests, Block 4. | Not applicable to a journey. |
+| B17 | The navigation adapter replaces, pushes, and pops the stack and reports the index on top. | JVM router seam tests, Block 3; instrumented adapter tests, Block 3. | Exercised by every planned journey; M2. |
+| B18 | Only a debug build lets automation replace a configuration section, and the replacement goes through the same validation. | Unit debug/decode/fallback tests and release-reader absence check, Block 2; instrumented release-APK check, Block 6. | Every fixture scenario passes the real pipeline in the shared suite; M2. |
+| B19 | Every screen passes the platform accessibility audit. | Accessibility Test Framework checks on every screen plus the B15 font-scale/display-size tests, Block 7. | Native only; manual truncation and TalkBack checks are recorded below. |
+
+### Android-only rows
+
+| ID | Behavior | Evidence |
+|---|---|---|
+| A1 | A configuration change keeps the current step and every answer. | Compose/instrumented recreation test, Blocks 3 and 7; shared rotation scenario planned M2. |
+| A2 | Process death restarts at Welcome with no answers. | ViewModel/state test, Block 4; shared relaunch-after-kill scenario planned M2. |
+| A3 | Predictive back previews the previous step, and cancelling leaves the flow unchanged. | Instrumented navigation adapter/UI test, Blocks 3 and 7. |
+| A4 | The manifest declares no INTERNET permission, sets allowBackup=false, and exports only the launcher activity. | `ManifestContractTest`, Block 0a; all three checks are current. |
+| A5 | A dark-theme walkthrough reaches completion. | Compose/instrumented theme walk, Block 7; shared dark-theme walkthrough planned M2. |
+
+The system Back from the completion screen leaves the app and relaunch starts at Welcome with empty answers.
+That is the Android adaptation of B13 and is planned in the shared suite at M2.
+
+### Planned shared-suite journeys at M2
+
+These names are the Android shared-suite targets, not files in this repository.
+They are listed once here to fix the parity scope and are not counted as current tests.
+
+- `testBuildsAPlanFromWelcomeToSummary`
+- `testFinishingSetupShowsTheCompletedPlan`
+- `testPlanningAnotherWeekStartsWithNoAnswers`
+- `testAChoiceStepWithholdsContinueUntilSomethingIsSelected`
+- `testServiceAreaWithholdsContinueUntilSomethingIsSelected`
+- `testEquipmentWithholdsContinueUntilEveryItemIsConfirmed`
+- `testChangingTransportClearsEquipmentReadiness`
+- `testWeeklyHoursBelowTheMinimumKeepTheCourierOnTheStep`
+- `testWeeklyHoursAboveTheMaximumAreRejectedAndFractionsAccepted`
+- `testSystemBackKeepsAnEarlierAnswerAvailable`
+- `testStartingOverKeepsEarlierAnswersForReview`
+- `testAConfigurationCanReorderTheMiddleSteps`
+- `testAnUnsupportedFlowDiscardsTheWholeConfiguration`
+- `testConfiguredHourBoundsApplyToTheWeeklyHoursStep`
+- `testEveryStepStaysUsableAtAccessibilityTextSizes`
+
+The B19 accessibility audit stays native and is not a shared-suite journey.
+The three fixtures are `flow-area-first.json`, `flow-unsupported-version.json`, and `config-narrow-hours.json`.
+The shared suite uses the same `testTag` strings through `AppiumBy.id` and enables `disableIdLocatorAutocompletion` in its Android session.
+The Android debug reader accepts those fixtures from Base64 `routeready.flow` and `routeready.config` intent extras.
+
+## 3. Unit tests
+
+- Use JUnit Jupiter 6.1.3 with the JUnit Platform launcher on the JVM.
+- Use fakes for the router and resource source.
+- Port iOS package tests rule for rule: flow validation, mapping, fallback, lossless numbers, weekly-hours parsing, capacity, coordinator staleness, completion, restart, counted copy, and composition.
+- Include the floating-point trap: binary `0.29 * 100` is `28.999999999999996`, while the `BigDecimal` path yields `29`.
+- Keep fakes with the module that consumes them.
+- Do not unit-test Compose rendering; that belongs to Compose UI tests.
+
+## 4. Compose UI and instrumented tests
+
+- Use AndroidX Test and Compose UI Test with JUnit 4.
+- Find elements by shared tag and semantics, not copy where a tag exists.
+- Cover screen gating, copy, identifiers, back-stack adapter, B15, B19, and configuration change.
+- Test the largest display size and font scale 200 percent explicitly.
+- Run Accessibility Test Framework checks on every screen.
+- Use explicit conditions for waits; no fixed sleeps.
+- Pair an unavailable action with the input that enables it and a rejected value with an accepted one.
+
+## 5. Maestro smoke
+
+Block 5 adds a pinned Maestro CLI, YAML flows, and `scripts/smoke.sh`.
+The flows launch the built debug APK, verify the identifier contract, complete the happy path, and exercise one configuration fixture.
+Maestro emits JUnit output for CI.
+No Maestro result is claimed in Block 0a.
+
+## 6. Shared Appium contract
+
+The external suite lives in `routeready-mobile-e2e` and starts at milestone M2.
+This repository owns only the contract it consumes:
+
+- the root Compose semantics sets `testTagsAsResourceId = true`;
+- every needed element has a tag from `:core:testtags`;
+- tag strings equal the iOS identifiers exactly;
+- the debug-only intent-extras reader accepts the three fixtures through the real pipeline;
+- debug APKs are published as CI artifacts and release assets;
+- the release APK contains no debug reader.
+
+The external suite is discussed in `routeready-mobile-e2e`; no Appium, TestNG, Cucumber, or Allure dependency enters this Gradle build.
+
+## 7. Current Block 0a evidence
+
+The current checks are infrastructure, not product-behavior coverage.
+
+- `ManifestContractTest` has three JUnit tests for no INTERNET permission, allowBackup=false, and launcher-only export.
+- `scripts/test-hooks.mjs` passes 27 checks.
+- `scripts/check-boundaries.mjs --self-test` detects all five rule classes and accepts a clean tree.
+- The real boundary check passes for the source files that currently exist.
+- `scripts/verify.sh` runs ktlint, Android Lint with warnings as errors, the JVM test tasks, and debug and release builds offline.
+
+No product behavior row above is yet green.
+The behavior evidence is added with the block that implements it.
+
+## 8. Not automated
+
+| What | Why | How it is checked instead |
+|---|---|---|
+| Truncated labels at large text sizes | Semantics can report the full label while drawing it clipped. | Manual inspection in the release check and the B15 tests. |
+| TalkBack spoken output | A Compose test cannot listen reliably. | Manual TalkBack review in the release check. |
+| Real-device behavior | The CI emulator is the shared environment. | Shared Appium and Maestro runs on emulator artifacts; a release check may use a device. |
+| Visual regressions | A snapshot stack is not approved. | Visual check in the release check; structural layout assertions in tests. |
+| Coverage percentage | Not a target. | The behavior table and documented gaps. |

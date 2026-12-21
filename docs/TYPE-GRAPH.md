@@ -1,0 +1,82 @@
+# Type graph and ownership
+
+This map identifies the module that owns each important type.
+The types are introduced by the blocks named in `docs/PLAN.md`; this document records ownership before implementation.
+
+## `:core:domain`
+
+| Group | Types and responsibility |
+|---|---|
+| Options | `TransportMode`, `ServiceArea`, and `EquipmentItem` are closed domain values. |
+| Equipment | `EquipmentConfiguration` validates requirement coverage and uniqueness; `EquipmentReadiness` proves every configured item is confirmed. |
+| Availability | `WeeklyHoursBounds`, `WeeklyHours`, `WeeklyHoursParser`, and `WeeklyHoursError` validate configured input. |
+| Capacity | `CapacityConfiguration`, `CapacityInput`, `DeliveryCapacity`, and `CalculateDeliveryCapacityUseCase` calculate the exact weekly-stops estimate. |
+| Flow contract | `OnboardingStepID`, `OnboardingStep`, `SessionKey`, `StepOutput`, `FlowWarning`, `FlowValidationError`, `ValidatedFlow`, and `OnboardingFlowValidator` define and validate the flow. |
+| Runtime state | `OnboardingSession` and `OnboardingFlow` own answers and cursor; rewind keeps answers and restart discards them. |
+| Loading port | `OnboardingDefinition`, `OnboardingDefinitionProviding`, and `LoadOnboardingUseCase` expose a definition without transport details. |
+
+## `:core:data`
+
+| Group | Types and responsibility |
+|---|---|
+| Resource loading | `OnboardingResource`, `OnboardingResourceLoading`, `BundledOnboardingResourceLoader`, and the debug override loader read resource bytes. |
+| Decoding and mapping | DTOs and mappers decode the version 1 documents, preserve number tokens, and translate wire identifiers into domain values. |
+| Repository | `OnboardingDefinitionRepository` loads both sections, validates them, and returns one definition or one complete fallback. |
+| Fallback | `BuiltInDefinition` is compiled data, never itself read from a resource. |
+
+## `:core:navigation`
+
+| Type | Responsibility |
+|---|---|
+| `NavigationRouter` | Replace, push, pop-to-index, and top-screen-index reporting seam. |
+| `NavigationScreen` | Opaque screen handle carried by the stack. |
+| Navigation 3 adapter | Implements the seam over the app-owned back stack without leaking Navigation 3 types into the feature. |
+
+## `:core:designsystem`
+
+| Type | Responsibility |
+|---|---|
+| `RouteReadyTheme` | Material 3 light and dark color schemes and typography. |
+| `Spacing` | Shared spacing tokens. |
+| Shared controls | `PrimaryAction`, `SecondaryAction`, choice and checklist primitives, and a labeled field. |
+
+## `:core:testtags`
+
+| Type | Responsibility |
+|---|---|
+| `OnboardingTestTags` | String constants equal to the iOS accessibility identifiers, including the seven screen identifiers, action IDs, estimate ID, and option prefix. |
+| `option(index)` | Builds the positional option identifier. |
+
+## `:feature:onboarding`
+
+| Group | Types and responsibility |
+|---|---|
+| View models | `ChoiceViewModel`, `EquipmentReadinessViewModel`, and `WeeklyHoursViewModel` own screen state and completion callbacks. |
+| Views | Welcome, transport, equipment, service area, weekly hours, summary, loading, and completion screens own presentation copy and tags. |
+| Shared layout | One scaffold owns scrollable content, footer reachability, and the screen test tag. |
+| Presentation | Title mappings for options and equipment, counted nouns, and weekly-hours error copy. |
+| Coordination | `OnboardingCoordinator` owns flow state, screen identities, navigation requests, completion, and Plan another week. |
+
+## `:composition`
+
+| Type | Responsibility |
+|---|---|
+| `AppComposition` | Creates the concrete resource loader, use cases, screen factory, and coordinator. |
+| Fixture reader | The debug source-set implementation decodes `routeready.flow` and `routeready.config`; release has no such reader. |
+
+## `:app`
+
+`MainActivity` contains lifecycle integration only.
+It receives the assembled entry point from `:composition` and contains no feature types.
+
+## Deliberately absent
+
+- Hilt, KSP, or a service locator.
+- An HTTP stack, remote configuration client, or retry policy.
+- Room, DataStore, persistence, or state restoration across process death.
+- An analytics pipeline or event bus.
+- A generic reducer or effect framework.
+- An `:appium-tests` module.
+- A native end-to-end journey layer or a shared test-support module.
+- Roborazzi or a screenshot baseline stack.
+- `spec.lock`, `docs/behavior-coverage.json`, and parity artifacts until `routeready-spec` 1.0.0 is tagged.

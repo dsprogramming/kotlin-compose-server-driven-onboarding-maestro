@@ -84,8 +84,7 @@ It has no backend, accounts, analytics, persistence, or network calls.
 - Use a JDK 17 toolchain.
 - Use compileSdk 37.2, targetSdk 37, and minSdk 26.
 - Use manual composition in `:composition`; Hilt and KSP are not dependencies of this repository.
-- Use Navigation 3 behind `:core:navigation` only if a stable release and predictive-back support are verified from official sources, and record that decision with its source and date.
-- Otherwise use the hand-written back stack behind `:core:navigation`, driven by system Back and `PredictiveBackHandler`.
+- Use Navigation 3 1.2.2 behind `:core:navigation`; its stable published UI sources include predictive-back gesture tracking, verified from Google Maven on 2026-12-21.
 - Use coroutines for loading; flow progression remains synchronous and platform-independent.
 - Load the iOS `flow.json` and `config.json` from assets as a `JsonElement` tree, keep number tokens lossless, and convert them to `BigDecimal`.
 - Runtime dependencies may come only from AndroidX, Compose, Kotlin, and kotlinx.
@@ -135,7 +134,7 @@ Gradle makes the module graph compiler-visible.
 
 ## Test architecture
 
-- JUnit 5 on the JVM covers every product rule at the lowest useful boundary.
+- JUnit Jupiter 6.1.3 on the JVM covers every product rule at the lowest useful boundary.
 - AndroidX Test and Compose UI Test on an emulator cover screen behavior, the back-stack adapter (B17), font scale and display size (B15), Accessibility Test Framework checks (B19), and configuration change.
 - Maestro runs a few YAML flows on the built debug APK in every pull request: launch, the identifier contract, the happy path to completion, and one configuration fixture.
 - Android writes no native end-to-end journeys.
