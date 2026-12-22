@@ -196,7 +196,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 0b | One-screen smoke instrumented test, emulator CI job, prototype removal | Implemented; emulator smoke green in CI |
 | 1 | Domain: flow, validation, session, BigDecimal estimate, weekly-hours parsing | Implemented locally; awaiting CI |
 | 2 | Data: iOS fixtures, lossless JSON, mapping, fallback, debug intent-extras reader | Implemented locally; awaiting CI |
-| 3 | Navigation seam, back-stack adapter, coordinator, stale callbacks, completion | Not started |
+| 3 | Navigation seam, back-stack adapter, coordinator, stale callbacks, completion | Implemented locally; awaiting CI |
 | 4 | Design system, screens, loading and completion screens, view models, composition, test tags | Not started |
 | 5 | Maestro foundation: pinned CLI, flows, `scripts/smoke.sh`, CI smoke step, JUnit output | Not started |
 | 6 | Remaining unit and Compose coverage, Android-only rows, Maestro fixture flow | Not started |

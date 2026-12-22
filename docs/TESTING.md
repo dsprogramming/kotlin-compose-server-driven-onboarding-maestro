@@ -26,7 +26,7 @@ The shared-suite column never claims a run that has not happened.
 
 | ID | Behavior | Native evidence | Shared suite or status |
 |---|---|---|---|
-| B1 | A loading screen shows at once; the loaded flow then starts at Welcome. | Configuration-loading unit test is current in Block 2; coordinator and Compose loading tests are planned. | Every planned journey starts here; milestone M2. |
+| B1 | A loading screen shows at once; the loaded flow then starts at Welcome. | Configuration-loading and coordinator-loading unit tests are current in Blocks 2 and 3; the Compose loading test is planned. | Every planned journey starts here; milestone M2. |
 | B2 | Configuration may reorder the middle steps. | Flow validator and flow-mapping unit tests are current in Blocks 1 and 2; the Compose scenario is planned. | `testAConfigurationCanReorderTheMiddleSteps`; planned M2. |
 | B3 | A flow that breaks the contract is rejected: Welcome first, summary last, equipment after transport, one step of every kind, unique IDs. | Unit validator tests for empty, count, duplicates, lifecycle, and prerequisites are current in Block 1. | Covered through B4; planned M2. |
 | B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition. | Lossless loading, mapping, and atomic fallback unit tests are current in Block 2; the Compose fixture test is planned. | `testAnUnsupportedFlowDiscardsTheWholeConfiguration`; planned M2. |
@@ -36,13 +36,13 @@ The shared-suite column never claims a run that has not happened.
 | B8 | Changing transport clears equipment readiness. | Flow transport-change unit test is current in Block 1; Compose test is planned. | `testChangingTransportClearsEquipmentReadiness`; planned M2. |
 | B9 | Weekly hours accept a point or a comma and must be within configured bounds. | Bounds and parser unit tests are current in Block 1; message, view-model, and Compose tests are planned. | Below-minimum, above-maximum, fractional, and configured-bound scenarios; planned M2. |
 | B10 | The estimate is hours x base stops per hour x transport x area, computed with BigDecimal and rounded down once. | Capacity and decimal unit tests including the floating-point trap are current in Block 1; Compose assertions are planned. | Exact estimates in happy-path, weekly-hours, and configuration scenarios; planned M2. |
-| B11 | Back, system or requested, rewinds to the visible step and keeps every answer; Start over moves to the top with answers kept. | Flow rewind unit tests are current in Block 1; coordinator and Compose tests are planned. | `testSystemBackKeepsAnEarlierAnswerAvailable` and `testStartingOverKeepsEarlierAnswersForReview`; planned M2. |
-| B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate. | JVM coordinator stale-callback tests over a fake router, Blocks 3 and 4. | Not applicable to a journey. |
-| B13 | Finishing the summary replaces the whole stack with completion, which states the estimate, offers no way back, and reports completion once. | JVM completion tests, Block 3; Compose completion test, Block 4; Back-from-completion and shared journey evidence is planned. | `testFinishingSetupShowsTheCompletedPlan` and Back from completion; planned M2. |
-| B14 | Planning another week starts at Welcome with no answers, once per tap, and not after the coordinator stops. | Flow restart unit test is current in Block 1; coordinator and Compose tests are planned. | `testPlanningAnotherWeekStartsWithNoAnswers`; planned M2. |
+| B11 | Back, system or requested, rewinds to the visible step and keeps every answer; Start over moves to the top with answers kept. | Flow rewind and coordinator navigation tests are current in Blocks 1 and 3; Compose tests are planned. | `testSystemBackKeepsAnEarlierAnswerAvailable` and `testStartingOverKeepsEarlierAnswersForReview`; planned M2. |
+| B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate. | Coordinator stale-callback tests over a fake router are current in Block 3. | Not applicable to a journey. |
+| B13 | Finishing the summary replaces the whole stack with completion, which states the estimate, offers no way back, and reports completion once. | Coordinator completion tests are current in Block 3; Compose and shared journey evidence is planned. | `testFinishingSetupShowsTheCompletedPlan` and Back from completion; planned M2. |
+| B14 | Planning another week starts at Welcome with no answers, once per tap, and not after the coordinator stops. | Flow restart and coordinator plan-again tests are current in Blocks 1 and 3; Compose tests are planned. | `testPlanningAnotherWeekStartsWithNoAnswers`; planned M2. |
 | B15 | Every screen scrolls instead of compressing and keeps its action reachable at accessibility text sizes. | Instrumented font-scale 200 percent and largest-display-size walk, Blocks 4 and 7. | `testEveryStepStaysUsableAtAccessibilityTextSizes`; planned M2. |
 | B16 | Counted copy uses the singular for exactly one. | JVM counted-copy tests, Block 4. | Not applicable to a journey. |
-| B17 | The navigation adapter replaces, pushes, and pops the stack and reports the index on top. | JVM router seam tests, Block 3; instrumented adapter tests, Block 3. | Exercised by every planned journey; M2. |
+| B17 | The navigation adapter replaces, pushes, and pops the stack and reports the index on top. | Router-seam JVM tests are current in Block 3; the Navigation 3 adapter instrumented test is added and awaits CI. | Exercised by every planned journey; M2. |
 | B18 | Only a debug build lets automation replace a configuration section, and the replacement goes through the same validation. | Debug-override unit tests and the release-APK key check are current in Block 2; the instrumented fixture test is planned. | Every fixture scenario passes the real pipeline in the shared suite; M2. |
 | B19 | Every screen passes the platform accessibility audit. | Accessibility Test Framework checks on every screen plus the B15 font-scale/display-size tests, Block 7. | Native only; manual truncation and TalkBack checks are recorded below. |
 
@@ -137,6 +137,8 @@ The current checks are infrastructure, not product-behavior coverage.
 - `AppLaunchSmokeTest` has one JUnit 4 Compose smoke test that launches `MainActivity` and checks the visible temporary smoke text.
 - Block 1 adds 47 JUnit Jupiter unit tests across `OnboardingFlowTest`, `WeeklyHoursParserTest`, `DeliveryCapacityTest`, and `ProductConfigurationTest`.
 - Those tests cover the current domain parts of B2, B3, B7, B8, B9, B10, B11, and B14 plus equipment readiness, flow order, session transitions, and the floating-point trap.
+- Block 3 adds 16 coordinator/completion tests and 4 router-seam tests.
+- Those tests cover loading, stale loads and callbacks, requested and system Back, rewind, completion, Plan another week, and stop behavior.
 - `scripts/test-hooks.mjs` passes 27 checks.
 - `scripts/check-boundaries.mjs --self-test` detects all five rule classes and accepts a clean tree.
 - The real boundary check passes for the source files that currently exist.
