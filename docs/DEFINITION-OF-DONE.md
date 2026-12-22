@@ -186,3 +186,26 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [ ] ktlint, Android Lint, boundary checks, all JVM tests, override check, and both builds pass locally.
 - [ ] The relevant fast gate and emulator job are green in CI before Block 3 is called complete.
 - [ ] No screen UI, view-model, Maestro, or Appium evidence is claimed in Block 3.
+
+## Block 4 — Screens and composition
+
+- [ ] The real app no longer shows the temporary smoke root; loading leads to the loaded flow's first step.
+- [ ] `:core:testtags` owns the exact iOS screen, action, estimate, and option identifiers.
+- [ ] `:core:designsystem` owns the Material 3 theme, spacing, action buttons, form field, and selection mark.
+- [ ] All six flow screens port the iOS titles, subtitles, body copy, summary labels, and action labels.
+- [ ] Welcome, transport, equipment, service area, weekly hours, summary, completion, and loading screen composables exist.
+- [ ] Every screen uses one scrollable scaffold so actions stay reachable rather than compressing content.
+- [ ] Choice selection, equipment confirmation, and weekly-hours validation are view-model state with Continue gating.
+- [ ] Equipment prefill applies only when it belongs to the current transport.
+- [ ] Weekly-hours errors carry the exact iOS messages and clear when the input changes.
+- [ ] The step factory maps every step kind to a real screen with session prefill and callbacks.
+- [ ] The step factory computes the summary and completion estimates once from the loaded configuration.
+- [ ] A configuration-surviving view model owns a composition runtime that wires the loader, coordinator, router, and factory.
+- [ ] The view model references no coordinator, flow, session, router, or repository, satisfying boundary rule BOUND-4.
+- [ ] Application lifecycle cancels the runtime through `onCleared`, and the app still has no answer persistence.
+- [ ] The launch test waits for the real Welcome screen instead of the removed smoke text.
+- [ ] Seven view-model and copy unit tests pass locally.
+- [ ] Four screen-level Compose tests and one full six-screen journey are added, including completion and Plan another week.
+- [ ] ktlint, Android Lint, boundary checks, all JVM tests, override check, and both builds pass locally.
+- [ ] The fast gate and emulator job are green in CI before Block 4 is called complete.
+- [ ] No Maestro, configuration-change, accessibility-matrix, or shared Appium evidence is claimed in Block 4.
