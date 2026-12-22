@@ -177,8 +177,8 @@ jobs:
         with:
           name: emulator-smoke-reports
           path: |
-            app/build/reports/androidTests
-            app/build/outputs/androidTest-results
+            **/build/reports/androidTests
+            **/build/outputs/androidTest-results
             build/emulator-artifacts
             build/maestro-results
           if-no-files-found: ignore
