@@ -163,7 +163,7 @@ Gradle makes the module graph compiler-visible.
 - Kotlin, AGP, Gradle, compile SDK, and library versions are verified as one compatible set before pinning.
 - Manual composition is the DI approach; do not add Hilt, KSP, or a service locator.
 - Do not add Appium java-client, TestNG, Cucumber, or Allure dependencies to this repository.
-- Do not install or pin Maestro until Block 5.
+- Maestro is pinned by version and SHA-256 in `maestro/cli.env`; change both together.
 
 ## Canonical commands
 
@@ -175,8 +175,8 @@ The scripts are the shared gate for every agent.
 | `node scripts/check-boundaries.mjs --self-test` | Prove the boundary guard detects every rule class. |
 | `node scripts/check-boundaries.mjs` | Check the real module boundaries. |
 | `scripts/verify.sh` | Fast gate: hooks, boundaries, Android Lint, ktlint, JVM tests, debug and release builds. |
-| `scripts/instrumented.sh` | The current launch smoke and later Compose/instrumented tests on a running emulator. |
-| `scripts/smoke.sh` | Pinned Maestro smoke flows on the debug APK, once Block 5 adds it. |
+| `scripts/instrumented.sh` | Compose and device tests of every module on a running emulator. |
+| `scripts/smoke.sh` | Pinned Maestro smoke flows on the debug APK. |
 
 After the first successful dependency sync, `scripts/verify.sh` runs Gradle with `--offline`.
 Run the narrowest relevant check while editing and the full fast gate before calling a block done.
@@ -220,10 +220,13 @@ Run the narrowest relevant check while editing and the full fast gate before cal
 | [docs/DEFINITION-OF-DONE.md](docs/DEFINITION-OF-DONE.md) | Global and per-block acceptance criteria. |
 | [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | Instructions, skills, agents, commands, hooks, permissions, sandbox, and scripts. |
 | [docs/DELIVERY.md](docs/DELIVERY.md) | CI, emulator, reports, releases, and troubleshooting. |
+| [docs/RELEASE-CHECK.md](docs/RELEASE-CHECK.md) | Manual checks before a version tag. |
+| [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) | Assets, trust boundaries, mitigations, and residual risks. |
+| [docs/REVIEW-TODO.md](docs/REVIEW-TODO.md) | Open review items. |
 
 ## Reviewing this repository
 
-1. Run `scripts/verify.sh`, then the relevant emulator and Maestro commands once they exist.
+1. Run `scripts/verify.sh`, then `scripts/instrumented.sh` and `scripts/smoke.sh` on an emulator.
 2. Compare every count and status in `README.md` and `docs/TESTING.md` with the actual run output.
 3. Pick behaviors from the B1 to B19 table and confirm that each named current test proves it.
 4. Confirm that shared-suite rows marked M2 have no claimed local or external evidence yet.

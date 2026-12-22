@@ -190,19 +190,21 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 
 ## 4. Work blocks
 
+"Green in CI" refers to [run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) of 2026-12-22, which tested blocks 0a to 9 together.
+
 | Block | Scope | Status |
 |---|---|---|
 | 0a | Repository, toolchain, module skeleton, guard, hooks, reconciled docs, CI fast gate | Implemented; fast gate green in CI |
 | 0b | One-screen smoke instrumented test, emulator CI job, prototype removal | Implemented; emulator smoke green in CI |
-| 1 | Domain: flow, validation, session, BigDecimal estimate, weekly-hours parsing | Implemented locally; awaiting CI |
-| 2 | Data: iOS fixtures, lossless JSON, mapping, fallback, debug intent-extras reader | Implemented locally; awaiting CI |
-| 3 | Navigation seam, back-stack adapter, coordinator, stale callbacks, completion | Implemented locally; awaiting CI |
-| 4 | Design system, screens, loading and completion screens, view models, composition, test tags | Implemented locally; awaiting CI |
-| 5 | Maestro foundation: pinned CLI, flows, `scripts/smoke.sh`, CI smoke step, JUnit output | Implemented locally; awaiting CI |
-| 6 | Remaining unit and Compose coverage, Android-only rows, Maestro fixture flow | In progress |
-| 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | In progress |
-| 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented locally; awaiting CI |
-| 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | In progress |
+| 1 | Domain: flow, validation, session, BigDecimal estimate, weekly-hours parsing | Implemented; green in CI |
+| 2 | Data: iOS fixtures, lossless JSON, mapping, fallback, debug intent-extras reader | Implemented; green in CI |
+| 3 | Navigation seam, back-stack adapter, coordinator, stale callbacks, completion | Implemented; green in CI |
+| 4 | Design system, screens, loading and completion screens, view models, composition, test tags | Implemented; green in CI |
+| 5 | Maestro foundation: pinned CLI, flows, `scripts/smoke.sh`, CI smoke step, JUnit output | Implemented; green in CI |
+| 6 | Remaining unit and Compose coverage, Android-only rows, Maestro fixture flow | Implemented; green in CI |
+| 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
+| 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
+| 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
 
 ## 5. Deferred work and triggers
 
@@ -215,7 +217,6 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | TD6 | Production forecasting | Historical operational data and an accuracy target exist. |
 | Spec parity | `spec.lock`, `docs/behavior-coverage.json`, identifier parity check, fixture checksums | `routeready-spec` 1.0.0 is tagged. |
 | Shared Appium regression | Java 25, Appium java-client 11, JUnit 6-compatible platform, Allure in `routeready-mobile-e2e` | After the first Android release, roadmap milestone M2. |
-| Maestro | Pinned CLI and smoke flows | Block 5. |
 
 TD5, end-to-end UI automation, was implemented on iOS and is represented here by external shared Appium coverage plus local Maestro smoke.
 IDs are not reused.

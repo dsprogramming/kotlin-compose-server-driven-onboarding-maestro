@@ -12,3 +12,5 @@ The format follows Keep a Changelog, and versions follow the iOS-derived release
 - Navigation 3 coordinator, Compose screens, design system, and stable test identifiers.
 - JVM, Compose instrumented, Accessibility Test Framework, and Maestro coverage.
 - Tag-gated release packaging with provenance attestations.
+- Readable text in the dark theme, with a contrast test for every screen in both themes.
+- Edge-to-edge screens without the platform action bar, with status bar icons that follow the theme.

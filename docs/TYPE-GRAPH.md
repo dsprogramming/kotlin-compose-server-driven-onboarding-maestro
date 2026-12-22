@@ -36,7 +36,7 @@ The types are introduced by the blocks named in `docs/PLAN.md`; this document re
 
 | Type | Responsibility |
 |---|---|
-| `RouteReadyTheme` | Material 3 light and dark color schemes and typography. |
+| `RouteReadyTheme` | Material 3 light and dark color schemes and typography, and the default text color for screens that have no `Surface`. |
 | `Spacing` | Shared spacing tokens. |
 | Shared controls | `PrimaryAction`, `SecondaryAction`, choice and checklist primitives, and a labeled field. |
 

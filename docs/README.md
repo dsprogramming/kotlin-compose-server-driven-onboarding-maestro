@@ -1,11 +1,17 @@
 # Documentation
 
-RouteReady for Android is built from the iOS `v0.0.2` specification in numbered, testable blocks.
-These documents record decisions before implementation and keep claims tied to real evidence.
+These documents explain how RouteReady for Android works, why it is built this way, and what proves it.
+
+**Where to start:**
+
+- To run the app: the [quick start](../README.md#quick-start).
+- To run or write a test: [TESTING.md](TESTING.md).
+- To change code: [ARCHITECTURE.md](ARCHITECTURE.md), then the relevant decision in [PLAN.md](PLAN.md).
+- When CI is red: [DELIVERY.md](DELIVERY.md#when-ci-fails).
 
 | Document | Answers |
 |---|---|
-| [../README.md](../README.md) | What this project is, current status, stack, commands, and known gaps. |
+| [../README.md](../README.md) | What this project is, how to run it, results, and known gaps. |
 | [PLAN.md](PLAN.md) | Decisions, contradiction resolutions, version sources, work blocks, deferrals, and assumptions. |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Module ownership, dependency direction, navigation, and engineering constitution. |
 | [CONFIGURATION.md](CONFIGURATION.md) | Shared configuration contract, loading, fallback, and debug override. |
@@ -22,5 +28,4 @@ The specification is RouteReady iOS at tag `v0.0.2`.
 The planned `routeready-spec` 1.0.0 will replace that reference when it exists.
 The web port and platform roadmap are references and never modified from this repository.
 
-The prototype has been deleted.
-Current behavior claims are limited to tests and CI results named in [TESTING.md](TESTING.md).
+Claims about behavior are limited to the tests and CI results named in [TESTING.md](TESTING.md).

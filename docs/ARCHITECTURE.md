@@ -36,7 +36,7 @@ Depends only on `:composition` among project modules.
 
 The only concrete assembly point.
 Wires domain, data, feature, and navigation implementations and owns the configuration override port.
-Block 0b temporarily exposes the one-screen `RouteReadyRoot` smoke surface here; Block 4 replaces it with the real product composition.
+`RouteReadyRoot` renders the navigation stack, and `OnboardingRuntime` connects the loader, coordinator, router, and screen factory.
 
 ### `:feature:onboarding`
 
@@ -110,7 +110,7 @@ The release source-set reader always returns nothing, and a release-APK check pr
 
 - JUnit 6.1.3 on the JVM covers every product rule.
 - AndroidX Test and Compose UI Test on an emulator cover screen behavior, the back-stack adapter, B15, B19, and configuration change.
-- Maestro runs a few YAML smoke flows on the debug APK in Block 5 and later.
+- Maestro runs six YAML smoke flows on the debug APK.
 - Android writes no native end-to-end journeys.
 - The external shared Appium suite covers the 15 shared journeys later at milestone M2.
 - B19 claims ATF plus the B15 tests; truncation inspection and TalkBack are manual.
