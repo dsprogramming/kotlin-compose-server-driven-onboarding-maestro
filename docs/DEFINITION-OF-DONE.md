@@ -144,3 +144,25 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [ ] `scripts/check-boundaries.mjs`, `scripts/verify.sh`, ktlint, Android Lint, JVM tests, and both builds are green locally.
 - [ ] The relevant fast gate is green in CI before Block 1 is called complete.
 - [ ] No Maestro, Appium, data, UI, or product screen evidence is claimed in Block 1.
+
+## Block 2 — Data
+
+- [ ] The bundled `flow.json` and `config.json` are byte-for-byte copies of the iOS `v0.0.2` resources.
+- [ ] The three iOS fixture files are vendored byte for byte into test resources.
+- [ ] JSON documents are decoded from a `JsonElement` tree and number tokens are read directly as `BigDecimal`.
+- [ ] DTOs cover flow steps, config bounds, equipment requirements, and capacity maps.
+- [ ] Flow mapping validates the contract version, drops unknown step types with warnings, ignores unknown options, deduplicates recognized options, and drops empty selection steps with warnings.
+- [ ] Config mapping validates the contract version, bounds, equipment identifiers, equipment coverage, and capacity coverage.
+- [ ] Unknown equipment identifiers fail mapping and never silently shorten requirements.
+- [ ] Duplicate wire keys that collapse onto one domain key fail instead of overwriting.
+- [ ] The built-in definition matches the bundled default definition and includes every default requirement and coefficient.
+- [ ] The repository loads flow and config concurrently and returns the complete built-in definition on any failure.
+- [ ] Cancellation is not swallowed by the repository fallback.
+- [ ] A debug source-set reader accepts standard Base64 text from `routeready.flow` and `routeready.config` intent extras and feeds the real repository.
+- [ ] Missing extras continue to the bundled source, malformed overrides fall back atomically, and invalid Base64 is rejected.
+- [ ] The release source set returns the bundled loader only and contains no debug override key.
+- [ ] The release APK check fails if `routeready.flow` is in the release DEX and proves it is present in the debug DEX.
+- [ ] All iOS data mapping, loading, wire-mapping, and override rules are ported to JVM tests and pass.
+- [ ] ktlint, Android Lint, boundary checks, all JVM tests, the debug override check, and both builds pass locally.
+- [ ] The relevant fast gate is green in CI before Block 2 is called complete.
+- [ ] No API, UI, coordinator, Maestro, or Appium evidence is claimed in Block 2.

@@ -19,4 +19,20 @@ node scripts/check-boundaries.mjs
 echo "Running ktlint, Android Lint, JVM tests, and debug and release builds"
 ./gradlew --offline --console=plain ktlintCheck lint test assembleDebug assembleRelease
 
+echo "Checking the debug override reader is absent from the release APK"
+RELEASE_APK="$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)"
+DEBUG_APK="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
+if [ -z "$RELEASE_APK" ] || [ -z "$DEBUG_APK" ]; then
+	echo "Missing an APK for the override check." >&2
+	exit 1
+fi
+if unzip -p "$RELEASE_APK" 'classes*.dex' | grep -a -q 'routeready.flow'; then
+	echo "The release APK contains the debug override key routeready.flow." >&2
+	exit 1
+fi
+if ! unzip -p "$DEBUG_APK" 'classes*.dex' | grep -a -q 'routeready.flow'; then
+	echo "The debug APK is missing the debug override key routeready.flow." >&2
+	exit 1
+fi
+
 echo "Fast gate passed"
