@@ -98,6 +98,7 @@ B19 claims Accessibility Test Framework coverage plus the B15 font-scale and dis
 The JVM gate has 106 tests: 3 manifest contract, 47 domain, 23 data, 6 debug-override, 23 feature unit, and 4 router-seam tests.
 The Android test sources contain 10 instrumented tests, and six Maestro flows cover the debug APK.
 Shared Appium evidence and the predictive-back preview test remain planned.
+See [docs/TESTING.md](docs/TESTING.md) for the beginner-friendly runbook for terminal and Android Studio use.
 
 ## Commands
 
