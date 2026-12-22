@@ -225,3 +225,15 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [ ] The pinned CLI's `check-syntax` reports zero errors for all flows.
 - [ ] Maestro has actually run on the emulator and its JUnit output is green before Block 5 is complete.
 - [ ] No Appium, shared-suite, or Accessibility Test Framework evidence is claimed in Block 5.
+
+## Block 6 — Remaining coverage and platform behavior
+
+- [ ] Instrumented test methods that need DEX on minSdk 26 have space-free JVM names.
+- [ ] The fast gate builds every debug AndroidTest APK before the emulator job runs.
+- [ ] The release and debug override checks count matches without a `grep -q` SIGPIPE false negative.
+- [ ] A Compose journey proves a reordered configuration changes the middle-step order.
+- [ ] Maestro proves the area-first fixture order and the unsupported-flow fallback.
+- [ ] An activity-recreation test keeps the current step, transport selection, and equipment confirmations.
+- [ ] Remaining platform rows are filled: font scale, largest display size, ATF, dark theme, predictive back, and process death.
+- [ ] Every behavior-table row names current evidence rather than a planned placeholder.
+- [ ] The fast gate and emulator job with Maestro are green before Block 6 is complete.

@@ -1,0 +1,22 @@
+appId: io.routeready.android
+name: Unsupported flow falls back to the bundled flow
+tags:
+  - smoke
+  - configuration
+---
+- launchApp:
+    clearState: true
+    arguments:
+      routeready.flow: "${ROUTEREADY_UNSUPPORTED_FLOW}"
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.welcome
+    timeout: 20000
+- assertVisible:
+    id: onboarding.primaryAction
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.transportMode
+    timeout: 20000

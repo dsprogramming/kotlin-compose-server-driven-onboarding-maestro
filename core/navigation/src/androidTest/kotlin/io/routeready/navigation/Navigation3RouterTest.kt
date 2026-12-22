@@ -14,7 +14,7 @@ class Navigation3RouterTest {
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun `the Navigation 3 router pushes, reports the top index, and pops on system Back`() {
+    fun theNavigation3RouterPushesReportsTopIndexAndPopsOnSystemBack() {
         val router = Navigation3Router()
         val reported = mutableListOf<Int>()
         router.onTopScreenChanged = { reported.add(it) }

@@ -27,9 +27,9 @@ The shared-suite column never claims a run that has not happened.
 | ID | Behavior | Native evidence | Shared suite or status |
 |---|---|---|---|
 | B1 | A loading screen shows at once; the loaded flow then starts at Welcome. | Configuration-loading and coordinator-loading unit tests are current in Blocks 2 and 3; the Maestro launch flow is added and awaits CI. | Every planned journey starts here; milestone M2. |
-| B2 | Configuration may reorder the middle steps. | Flow validator and flow-mapping unit tests are current in Blocks 1 and 2; the Compose scenario is planned. | `testAConfigurationCanReorderTheMiddleSteps`; planned M2. |
+| B2 | Configuration may reorder the middle steps. | Flow validator and flow-mapping unit tests are current in Blocks 1 and 2; the Compose and Maestro reorder scenarios are added and await CI. | `testAConfigurationCanReorderTheMiddleSteps`; planned M2. |
 | B3 | A flow that breaks the contract is rejected: Welcome first, summary last, equipment after transport, one step of every kind, unique IDs. | Unit validator tests for empty, count, duplicates, lifecycle, and prerequisites are current in Block 1. | Covered through B4; planned M2. |
-| B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition. | Lossless loading, mapping, and atomic fallback unit tests are current in Block 2; the Compose fixture test is planned. | `testAnUnsupportedFlowDiscardsTheWholeConfiguration`; planned M2. |
+| B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition. | Lossless loading, mapping, and atomic fallback unit tests are current in Block 2; the Maestro unsupported-flow scenario is added and awaits CI. | `testAnUnsupportedFlowDiscardsTheWholeConfiguration`; planned M2. |
 | B5 | Unknown options are ignored, a selection step left with none is dropped with a warning, and an unknown equipment item fails mapping. | Flow and wire-mapping unit tests are current in Block 2. | Not applicable to a journey. |
 | B6 | A choice step offers Continue only once something is selected. | Choice view-model tests are current locally in Block 4; the Compose transport gating test is added and awaits the emulator. | The two withholding scenarios; planned M2. |
 | B7 | Every equipment item configured for the transport must be confirmed. | Equipment readiness and view-model unit tests are current in Blocks 1 and 4; the Compose screen test is added and awaits the emulator. | `testEquipmentWithholdsContinueUntilEveryItemIsConfirmed`; planned M2. |
@@ -50,7 +50,7 @@ The shared-suite column never claims a run that has not happened.
 
 | ID | Behavior | Evidence |
 |---|---|---|
-| A1 | A configuration change keeps the current step and every answer. | Compose/instrumented recreation test, Blocks 3 and 7; shared rotation scenario planned M2. |
+| A1 | A configuration change keeps the current step and every answer. | An Activity recreation test is added and awaits CI; shared rotation scenario planned M2. |
 | A2 | Process death restarts at Welcome with no answers. | ViewModel/state test, Block 4; shared relaunch-after-kill scenario planned M2. |
 | A3 | Predictive back previews the previous step, and cancelling leaves the flow unchanged. | Instrumented navigation adapter/UI test, Blocks 3 and 7. |
 | A4 | The manifest declares no INTERNET permission, sets allowBackup=false, and exports only the launcher activity. | `ManifestContractTest`, Block 0a; all three checks are current. |

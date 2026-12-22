@@ -59,6 +59,8 @@ export MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true
 export JAVA_TOOL_OPTIONS="-Duser.home=$MAESTRO_USER_HOME${JAVA_TOOL_OPTIONS:+ $JAVA_TOOL_OPTIONS}"
 
 CONFIG_OVERRIDE="$(base64 <"$ROOT/core/data/src/test/resources/fixtures/config-narrow-hours.json" | tr -d '\r\n')"
+AREA_FIRST_FLOW="$(base64 <"$ROOT/core/data/src/test/resources/fixtures/flow-area-first.json" | tr -d '\r\n')"
+UNSUPPORTED_FLOW="$(base64 <"$ROOT/core/data/src/test/resources/fixtures/flow-unsupported-version.json" | tr -d '\r\n')"
 "$MAESTRO" test \
 	--platform android \
 	--no-ansi \
@@ -67,6 +69,8 @@ CONFIG_OVERRIDE="$(base64 <"$ROOT/core/data/src/test/resources/fixtures/config-n
 	--test-output-dir "$RESULT_DIR/artifacts" \
 	--debug-output "$RESULT_DIR/debug" \
 	-e "ROUTEREADY_CONFIG=$CONFIG_OVERRIDE" \
+	-e "ROUTEREADY_AREA_FIRST=$AREA_FIRST_FLOW" \
+	-e "ROUTEREADY_UNSUPPORTED_FLOW=$UNSUPPORTED_FLOW" \
 	"$ROOT/maestro/flows"
 status=$?
 
