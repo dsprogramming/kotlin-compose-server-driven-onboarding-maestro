@@ -40,21 +40,21 @@ The shared-suite column never claims a run that has not happened.
 | B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate. | Coordinator stale-callback tests over a fake router are current in Block 3. | Not applicable to a journey. |
 | B13 | Finishing the summary replaces the whole stack with completion, which states the estimate, offers no way back, and reports completion once. | Coordinator completion tests are current in Block 3; the Compose journey and Maestro happy path are added and await the emulator. | `testFinishingSetupShowsTheCompletedPlan` and Back from completion; planned M2. |
 | B14 | Planning another week starts at Welcome with no answers, once per tap, and not after the coordinator stops. | Flow restart and coordinator plan-again tests are current in Blocks 1 and 3; the Compose journey and Maestro happy path are added and await the emulator. | `testPlanningAnotherWeekStartsWithNoAnswers`; planned M2. |
-| B15 | Every screen scrolls instead of compressing and keeps its action reachable at accessibility text sizes. | Instrumented font-scale 200 percent and largest-display-size walk, Blocks 4 and 7. | `testEveryStepStaysUsableAtAccessibilityTextSizes`; planned M2. |
+| B15 | Every screen scrolls instead of compressing and keeps its action reachable at accessibility text sizes. | A 200 percent font-scale and compact-window summary test is added and awaits CI; the full-screen walk remains planned. | `testEveryStepStaysUsableAtAccessibilityTextSizes`; planned M2. |
 | B16 | Counted copy uses the singular for exactly one. | JVM counted-copy tests are current locally in Block 4. | Not applicable to a journey. |
 | B17 | The navigation adapter replaces, pushes, and pops the stack and reports the index on top. | Router-seam JVM tests are current in Block 3; the Navigation 3 adapter instrumented test is added and awaits CI. | Exercised by every planned journey; M2. |
 | B18 | Only a debug build lets automation replace a configuration section, and the replacement goes through the same validation. | Debug-override unit tests and the release-APK key check are current in Block 2; the Maestro narrow-hours flow is added and awaits CI. | Every fixture scenario passes the real pipeline in the shared suite; M2. |
-| B19 | Every screen passes the platform accessibility audit. | Accessibility Test Framework checks on every screen plus the B15 font-scale/display-size tests, Block 7. | Native only; manual truncation and TalkBack checks are recorded below. |
+| B19 | Every screen passes the platform accessibility audit. | Accessibility Test Framework checks are enabled on the screen and journey Compose tests and await CI; manual truncation and TalkBack remain. | Native only; manual truncation and TalkBack checks are recorded below. |
 
 ### Android-only rows
 
 | ID | Behavior | Evidence |
 |---|---|---|
 | A1 | A configuration change keeps the current step and every answer. | An Activity recreation test is added and awaits CI; shared rotation scenario planned M2. |
-| A2 | Process death restarts at Welcome with no answers. | ViewModel/state test, Block 4; shared relaunch-after-kill scenario planned M2. |
+| A2 | Process death restarts at Welcome with no answers. | The Maestro process-death flow is added and awaits CI; shared relaunch-after-kill scenario planned M2. |
 | A3 | Predictive back previews the previous step, and cancelling leaves the flow unchanged. | Instrumented navigation adapter/UI test, Blocks 3 and 7. |
 | A4 | The manifest declares no INTERNET permission, sets allowBackup=false, and exports only the launcher activity. | `ManifestContractTest`, Block 0a; all three checks are current. |
-| A5 | A dark-theme walkthrough reaches completion. | Compose/instrumented theme walk, Block 7; shared dark-theme walkthrough planned M2. |
+| A5 | A dark-theme walkthrough reaches completion. | The Compose journey now runs in dark mode and awaits CI; shared dark-theme walkthrough planned M2. |
 
 The system Back from the completion screen leaves the app and relaunch starts at Welcome with empty answers.
 That is the Android adaptation of B13 and is planned in the shared suite at M2.

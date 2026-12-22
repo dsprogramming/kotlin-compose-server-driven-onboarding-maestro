@@ -14,7 +14,8 @@ Block 3 adds the navigation seam, Navigation 3 adapter, coordinator, and 20 JVM 
 Block 4 adds the real loading and six-step Compose flow, completion, view models, app composition, 7 view-model tests, and 5 Compose tests; CI awaits.
 Block 5 adds the pinned Maestro CLI, three smoke flows, the smoke runner, and CI JUnit output; CI awaits.
 Block 6 is in progress with coverage for configuration reorder, unsupported-flow fallback, and configuration change.
-The app now boots into the real onboarding flow; accessibility-matrix, predictive-back, and shared end-to-end evidence remain planned.
+Block 7 is in progress with accessibility checks, dark-mode, large-text, and process-death coverage.
+The app now boots into the real onboarding flow; predictive-back and shared end-to-end evidence remain planned.
 
 The repository foundation now contains:
 

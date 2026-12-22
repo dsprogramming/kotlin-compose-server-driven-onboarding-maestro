@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -25,6 +26,7 @@ import io.routeready.domain.WeeklyHoursParser
 import io.routeready.testtags.OnboardingTestTags
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import java.math.BigDecimal
@@ -33,6 +35,11 @@ import java.util.Locale
 class OnboardingScreenTest {
     @get:Rule
     val composeRule = createComposeRule()
+
+    @Before
+    fun enableAccessibilityChecks() {
+        composeRule.enableAccessibilityChecks()
+    }
 
     @Test
     fun choiceScreensKeepContinueDisabledUntilAnOptionIsSelected() {

@@ -237,3 +237,13 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [ ] Remaining platform rows are filled: font scale, largest display size, ATF, dark theme, predictive back, and process death.
 - [ ] Every behavior-table row names current evidence rather than a planned placeholder.
 - [ ] The fast gate and emulator job with Maestro are green before Block 6 is complete.
+
+## Block 7 — Accessibility and resilience
+
+- [ ] Accessibility Test Framework checks are enabled on the screen and journey Compose tests.
+- [ ] The full journey runs in dark mode with the same visible screen tags and capacity estimate.
+- [ ] The summary keeps both actions reachable at 200 percent font scale and a compact window.
+- [ ] A Maestro process-death flow stops the app mid-flow, relaunches without clearing data, and returns to Welcome.
+- [ ] Predictive-back preview and cancellation are covered by an instrumented test.
+- [ ] Every B and A row in the behavior table names current evidence rather than a planned placeholder.
+- [ ] The relevant fast gate and emulator jobs are green before Block 7 is complete.
