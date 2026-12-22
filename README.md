@@ -8,17 +8,12 @@ The web port is the worked example of how the porting process is recorded.
 
 Block 0a is complete and its fast gate passed in GitHub Actions.
 Block 0b is complete: its one-screen launch smoke passed on the API 36.1 emulator in GitHub Actions.
-Block 1 adds the pure domain layer and 47 JVM tests; its fast-gate result is pending.
-Block 2 adds the bundled data pipeline, compiled fallback, 23 data tests, and 6 debug-override tests; its CI result is pending.
-Block 3 adds the navigation seam, Navigation 3 adapter, coordinator, and 20 JVM tests; the adapter instrumented test awaits CI.
-Block 4 adds the real loading and six-step Compose flow, completion, view models, app composition, 7 view-model tests, and 5 Compose tests; CI awaits.
-Block 5 adds the pinned Maestro CLI, three smoke flows, the smoke runner, and CI JUnit output; CI awaits.
-Block 6 is in progress with coverage for configuration reorder, unsupported-flow fallback, and configuration change.
-Block 7 is in progress with accessibility checks, dark-mode, large-text, and process-death coverage.
-Block 8 adds the tag-gated release workflow, APK artifacts, provenance attestation, Dependabot, and threat model.
-The app now boots into the real onboarding flow; predictive-back and shared end-to-end evidence remain planned.
+Blocks 1–8 are implemented in stacked pull requests.
+Block 2's fast gate and emulator smoke are green in GitHub Actions.
+The remaining stack is still being cleared through CI.
+Block 9 is the documentation and release-readiness pass; the first version tag has not been created.
 
-The repository foundation now contains:
+The repository now contains:
 
 - Gradle 9.9.4 with AGP 9.5.3 and Kotlin 2.5.0;
 - a version catalog, `build-logic` convention plugins, and the empty module graph;
@@ -32,6 +27,9 @@ The repository foundation now contains:
 - the Block 3 navigation seam, Navigation 3 adapter, coordinator, and completion lifecycle;
 - the Block 4 design system, screen factory, view models, real composition, and application boot;
 - the Block 5 Maestro CLI pin, launch, happy-path, and narrow-hours smoke flows;
+- the Block 6 configuration reorder/fallback flows and configuration-change test;
+- the Block 7 accessibility checks, dark-mode journey, large-text check, and process-death flow;
+- the Block 8 tag-gated release workflow, attestation, Dependabot configuration, threat model, and review backlog;
 - reconciled decisions, architecture, configuration, type ownership, testing, workflow, and delivery documents;
 - the GitHub Actions fast gate and emulator smoke job.
 
@@ -97,8 +95,9 @@ Android writes no native end-to-end journeys.
 The 15 shared journeys and the Android-only rows are recorded in [docs/TESTING.md](docs/TESTING.md), with shared-suite coverage explicitly marked as planned for roadmap milestone M2.
 B19 claims Accessibility Test Framework coverage plus the B15 font-scale and display-size tests; truncation inspection and TalkBack are manual checks.
 
-The gate has three manifest contract tests, 47 domain tests, 23 data tests, 6 debug-override tests, 23 feature unit tests, 4 router-seam tests, seven instrumented tests, and the hook and boundary tests.
-Later UI, mapping, coordinator, and platform tests remain planned.
+The JVM gate has 106 tests: 3 manifest contract, 47 domain, 23 data, 6 debug-override, 23 feature unit, and 4 router-seam tests.
+The Android test sources contain 10 instrumented tests, and six Maestro flows cover the debug APK.
+Shared Appium evidence and the predictive-back preview test remain planned.
 
 ## Commands
 
@@ -118,7 +117,7 @@ node scripts/check-boundaries.mjs
 
 After the first successful dependency sync, `scripts/verify.sh` runs Gradle with `--offline`.
 The first sync is the same Gradle task set without `--offline` and needs approval for its repository downloads.
-`scripts/instrumented.sh` and `scripts/smoke.sh` arrive with their later blocks.
+`scripts/instrumented.sh` runs the connected tests and `scripts/smoke.sh` runs the pinned Maestro flows.
 
 ## Source of truth
 
@@ -139,15 +138,17 @@ The local `PORTING-BRIEF.md` is ignored and never committed.
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Shared configuration contract and debug override. |
 | [docs/TYPE-GRAPH.md](docs/TYPE-GRAPH.md) | Type ownership by module. |
 | [docs/TESTING.md](docs/TESTING.md) | Layers, B1 to B19, Android-only rows, fixtures, and commands. |
-| [docs/DEFINITION-OF-DONE.md](docs/DEFINITION-OF-DONE.md) | Global and Block 0a acceptance criteria. |
+| [docs/DEFINITION-OF-DONE.md](docs/DEFINITION-OF-DONE.md) | Global and per-block acceptance criteria. |
 | [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | Instructions, skills, agents, commands, hooks, permissions, and scripts. |
-| [docs/DELIVERY.md](docs/DELIVERY.md) | Fast gate, future emulator and release work, and local operation. |
+| [docs/DELIVERY.md](docs/DELIVERY.md) | Fast gate, emulator, releases, reports, and local operation. |
+| [docs/RELEASE-CHECK.md](docs/RELEASE-CHECK.md) | The manual first-release and tag-readiness checklist. |
+| [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) | Assets, trust boundaries, mitigations, and residual risks. |
+| [docs/REVIEW-TODO.md](docs/REVIEW-TODO.md) | Open review items before a production release. |
 
 ## What is missing
 
-- Screens and real composition wiring.
-- Remaining unit tests and Compose/instrumented tests.
-- The pinned Maestro foundation from Block 5.
-- Accessibility and resilience work from Block 7.
-- Release workflow, provenance attestation, threat model, changelog, and review backlog from Blocks 8 and 9.
+- A green CI pass for every stacked PR and a real first tag/release.
+- The predictive-back preview and cancellation test.
+- Full font-scale/display-size coverage of every screen, plus every B and A row's final evidence link.
+- Shared Appium regression evidence; that suite starts after the first release at milestone M2.
 - `spec.lock`, machine behavior coverage, identifier parity, and fixture checksums until `routeready-spec` 1.0.0 exists.
