@@ -1,0 +1,69 @@
+appId: io.routeready.android
+name: Narrow-hours configuration override
+tags:
+  - smoke
+  - configuration
+---
+- launchApp:
+    clearState: true
+    arguments:
+      routeready.config: "${ROUTEREADY_CONFIG}"
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.welcome
+    timeout: 20000
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.transportMode
+    timeout: 20000
+- tapOn:
+    id: onboarding.option.0
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.equipmentReadiness
+    timeout: 20000
+- assertVisible:
+    id: onboarding.option.0
+- assertNotVisible:
+    id: onboarding.option.1
+- tapOn:
+    id: onboarding.option.0
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.serviceArea
+    timeout: 20000
+- tapOn:
+    id: onboarding.option.0
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.weeklyHours
+    timeout: 20000
+- tapOn: "For example, 20"
+- inputText: "8"
+- hideKeyboard
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.capacitySummary
+    timeout: 20000
+- assertVisible:
+    id: onboarding.capacityEstimate
+    text: "16 stops"
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.setupComplete
+    timeout: 20000
+- assertVisible:
+    id: onboarding.capacityEstimate
+    text: "16 stops"

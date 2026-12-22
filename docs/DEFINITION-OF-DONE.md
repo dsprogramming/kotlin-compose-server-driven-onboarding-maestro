@@ -209,3 +209,19 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [ ] ktlint, Android Lint, boundary checks, all JVM tests, override check, and both builds pass locally.
 - [ ] The fast gate and emulator job are green in CI before Block 4 is called complete.
 - [ ] No Maestro, configuration-change, accessibility-matrix, or shared Appium evidence is claimed in Block 4.
+
+## Block 5 — Maestro foundation
+
+- [ ] Maestro CLI 2.14.0 is pinned by version, release URL, release date, and SHA-256.
+- [ ] The official Maestro source and retrieval date are recorded in `maestro/README.md`.
+- [ ] The launch flow launches the debug APK and asserts the Welcome screen and primary-action tags.
+- [ ] The happy-path flow completes every screen using shared tags, asserts `48 stops`, finishes, and starts another week.
+- [ ] The narrow-hours flow passes the byte-identical fixture as a Base64 launch argument, verifies the reduced equipment list and `16 stops`, and reaches completion.
+- [ ] No flow uses copy or coordinates where a shared identifier exists.
+- [ ] `scripts/smoke.sh` installs the built debug APK, downloads the pinned CLI, verifies its checksum, isolates CLI home state, and runs all flows.
+- [ ] The smoke runner writes JUnit XML and Maestro debug artifacts under `build/maestro-results`.
+- [ ] The CI emulator job runs the Maestro flows after connected tests and uploads the Maestro artifacts.
+- [ ] The CI emulator job caches the pinned Maestro CLI.
+- [ ] The pinned CLI's `check-syntax` reports zero errors for all flows.
+- [ ] Maestro has actually run on the emulator and its JUnit output is green before Block 5 is complete.
+- [ ] No Appium, shared-suite, or Accessibility Test Framework evidence is claimed in Block 5.

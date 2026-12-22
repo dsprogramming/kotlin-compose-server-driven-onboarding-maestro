@@ -53,7 +53,7 @@ Emulator results use the separate `emulator-smoke-reports` artifact.
 ## Later delivery
 
 API 37.0 is added as a second target after that job is green.
-Block 5 adds the pinned Maestro CLI, `scripts/smoke.sh`, and the CI smoke step with JUnit output.
+Block 5 adds the pinned Maestro CLI, `scripts/smoke.sh`, and the CI Maestro step with JUnit output beside the connected tests.
 Block 8 adds the release workflow: tag-gated APK release, debug APK asset for the shared suite, provenance attestation, and Dependabot.
 All action references remain pinned by full commit SHA when those workflows are added.
 
