@@ -54,8 +54,13 @@ Emulator results use the separate `emulator-smoke-reports` artifact.
 
 API 37.0 is added as a second target after that job is green.
 Block 5 adds the pinned Maestro CLI, `scripts/smoke.sh`, and the CI Maestro step with JUnit output beside the connected tests.
-Block 8 adds the release workflow: tag-gated APK release, debug APK asset for the shared suite, provenance attestation, and Dependabot.
-All action references remain pinned by full commit SHA when those workflows are added.
+Block 8 adds a tag-triggered `release` job that needs both CI jobs.
+The fast gate publishes the debug APK and debug-signed release APK as artifacts for 14 days.
+The release job downloads both APKs, attests their build provenance, verifies the attestation, and publishes both assets in a GitHub release.
+Release notes come from the matching `CHANGELOG.md` section through `scripts/release-notes.sh`.
+The release APK uses the debug signing key and is a demo artifact, not a production-signed distribution.
+Dependabot checks `github-actions` and `gradle` weekly.
+All action references remain pinned by full commit SHA.
 
 Allure reporting stays in `routeready-mobile-e2e`.
 The Android repository does not install Appium, TestNG, Cucumber, or Allure.

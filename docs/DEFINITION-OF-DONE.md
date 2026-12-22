@@ -247,3 +247,17 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [ ] Predictive-back preview and cancellation are covered by an instrumented test.
 - [ ] Every B and A row in the behavior table names current evidence rather than a planned placeholder.
 - [ ] The relevant fast gate and emulator jobs are green before Block 7 is complete.
+
+## Block 8 — Release and supply chain
+
+- [ ] A version tag runs the fast gate, emulator smoke, and release job.
+- [ ] The release job needs both CI jobs and therefore publishes only after they pass.
+- [ ] The fast gate uploads a debug APK and a debug-signed release APK as artifacts.
+- [ ] The release job downloads both APKs, attests build provenance, and verifies the attestation.
+- [ ] The GitHub release contains the debug and release APK assets and notes from the tag's changelog section.
+- [ ] Release notes come from `CHANGELOG.md` through `scripts/release-notes.sh`.
+- [ ] Dependabot watches GitHub Actions and Gradle dependencies weekly.
+- [ ] The threat model records assets, trust boundaries, mitigations, and residual risks.
+- [ ] The review backlog records signing, permissions, accessibility, and release checks.
+- [ ] A real version tag produces a green release before Block 8 is complete.
+- [ ] No production signing key is read, printed, or committed.
