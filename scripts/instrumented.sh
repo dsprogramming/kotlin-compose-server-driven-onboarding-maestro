@@ -27,6 +27,7 @@ fi
 
 "$ADB" wait-for-device
 
+# Keep this invocation online: UTP's Android-test runtime is not part of the offline gate's cache.
 ./gradlew --console=plain connectedDebugAndroidTest
 status=$?
 
