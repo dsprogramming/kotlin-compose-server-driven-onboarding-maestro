@@ -171,6 +171,15 @@ A scene is drawn on one canvas from the vector parts, so it fills any area witho
 `SceneGeometry` calculates every position as a pure function, and JVM tests check it without a device.
 In a right-to-left layout the sun and the subject behind a title move to the other side, as the design follows the reading direction.
 
+### D21 - Screen plan
+
+`ScreenLayout` in `:core:designsystem` picks one of four arrangements from the size of the window and the text size, never from the device or the orientation.
+`ScreenPlan` in `:feature:onboarding` adds what a step shows and the measured heights, and decides the picture, the title, and the buttons in one place.
+Both are pure, so JVM tests pin every limit, and the same window with the same content always gives the same screen.
+A window is regular from 600 dp of width and 480 dp of height, so a phone on its side stays in one short column.
+The upper inset of a plan covers the Back control too, because on Android the screen draws it, while on iOS it belongs to the system bar.
+The iOS plan also has a state before the first measurement; Android measures and places a screen in one pass, so its plan always knows the heights.
+
 ## 2. Contradiction resolution register
 
 Every contradiction accepted during the kickoff review is resolved here, consistent with brief section 16.
@@ -252,7 +261,8 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
-| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens, the artwork, the components, and the scenes are implemented |
+| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens, the artwork, the components, the scenes, and the screen plan are implemented |
+| 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Planned after Block 10 |
 
 ## 5. Deferred work and triggers
 

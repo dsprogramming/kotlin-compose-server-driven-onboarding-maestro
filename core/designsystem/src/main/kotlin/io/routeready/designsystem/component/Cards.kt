@@ -69,7 +69,7 @@ fun HighlightCard(
                 .background(colors.highlight),
         contentAlignment = Alignment.CenterStart,
     ) {
-        if (!TextSize.isAboveDefault) {
+        if (!TextSize.current.isAboveDefault) {
             // The artwork stands on the lower edge of the card, so the empty strip under its wheels is cut off.
             IllustrationImage(
                 illustration = illustration,

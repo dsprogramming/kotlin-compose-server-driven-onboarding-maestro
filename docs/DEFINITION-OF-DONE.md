@@ -281,13 +281,26 @@ The source is D16, and each step is one commit.
 - [x] Every icon and illustration is a vector drawable, and a test finds each file in light and dark.
 - [x] Every component has a preview of each state in light, dark, and large text.
 - [x] Six scene subjects look right in a wide, a tall, and a low area.
-- [ ] The screen plan is a pure function, and JVM tests cover the four arrangements, the limits of every picture, and the fold.
+- [x] The screen plan is a pure function, and JVM tests cover the four arrangements, the limits of every picture, and the fold.
 - [ ] The scaffold measures and places a screen in one layout pass, without writing a measured size to state.
 - [ ] A device test proves that a window that changes size keeps the step, the text, and the focus.
 - [ ] No screen states a raw color, size, or distance, and the boundary guard detects one that does.
 - [ ] The behavior tests keep their assertions, inputs, and identifiers; only the scroll helper changes.
 - [ ] A visible Back control sends the existing previous-step request, and a journey goes back and sees its answers.
-- [ ] The seven screens and the loading screen are compared with the design in every arrangement, in light, dark, and large text.
+- [ ] The seven screens and the loading screen work and match the design on one phone, in light and dark; Block 11 checks the rest.
 - [ ] The app icon and the launch screen show in light and dark, before and after Android 12.
 - [ ] `docs/TESTING.md`, `docs/TYPE-GRAPH.md`, the README screenshots, and the changelog describe the new design.
 - [ ] The fast gate, the device tests, and the Maestro flows are green before Block 10 is complete.
+
+## Block 11 — Polish
+
+This block starts when Block 10 works from the first screen to the last.
+
+- [ ] The seven screens and the loading screen are compared with the design in every arrangement, in light, dark, and large text.
+- [ ] The four arrangements are checked on a small phone, a phone on its side, a folding phone, and a tablet.
+- [ ] A partly folded device keeps every control clear of the fold.
+- [ ] Every option and every button can be reached at 130 and 200 percent text.
+- [ ] TalkBack reads every screen in a sensible order, and nothing announces a picture.
+- [ ] A right-to-left layout mirrors the scenes, the cards, and the Back control.
+- [ ] Resizing, turning, and changing the theme keep the step, the answers, and the text being typed.
+- [ ] Every difference from the pictures is either fixed or recorded with its reason.

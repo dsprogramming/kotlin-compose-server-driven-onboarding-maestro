@@ -33,7 +33,7 @@ fun FeatureRow(
     horizontalArrangement = Arrangement.spacedBy(Spacing.iconToLabel),
     verticalAlignment = Alignment.CenterVertically,
 ) {
-    if (!TextSize.isAccessibilitySize) IconCircle(icon, IconCircleSize.MEDIUM)
+    if (!TextSize.current.isAccessibilitySize) IconCircle(icon, IconCircleSize.MEDIUM)
     Text(
         text = title,
         modifier = Modifier.weight(1f),
@@ -67,7 +67,7 @@ fun SummaryRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.iconToLabelCompact),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (!TextSize.isAccessibilitySize) IconCircle(icon, IconCircleSize.SMALL)
+        if (!TextSize.current.isAccessibilitySize) IconCircle(icon, IconCircleSize.SMALL)
         LabelAndValue(Spacing.iconToLabelCompact, Modifier.weight(1f)) {
             Text(label, color = colors.textSecondary, style = RouteReadyTheme.typography.rowLabel)
             Text(value, color = colors.textPrimary, style = RouteReadyTheme.typography.rowValue)

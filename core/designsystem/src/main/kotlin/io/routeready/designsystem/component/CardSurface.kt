@@ -61,7 +61,7 @@ internal fun OutlinedCard(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // The icon repeats the label, so at accessibility sizes the words get its room.
-        if (!TextSize.isAccessibilitySize) {
+        if (!TextSize.current.isAccessibilitySize) {
             IconCircle(icon, IconCircleSize.LARGE, isSelected = isHighlighted)
         }
         content()

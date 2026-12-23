@@ -38,7 +38,7 @@ internal fun ShrinkingText(
         ShrinkToFit(
             fontSize = style.fontSize,
             smallestScale = smallestScale,
-            lines = if (TextSize.isAccessibilitySize) Int.MAX_VALUE else lines,
+            lines = if (TextSize.current.isAccessibilitySize) Int.MAX_VALUE else lines,
         ),
 )
 
