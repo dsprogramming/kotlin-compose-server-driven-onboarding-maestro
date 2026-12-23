@@ -1,20 +1,24 @@
 # Delivery
 
-## Current scope
+## Overview
 
-Block 0a provides the fast gate.
-Block 0b adds the emulator smoke job, the one-screen instrumented smoke test, and prototype deletion.
-The emulator job is green in GitHub Actions run `50767504249`: the fast gate and emulator smoke both passed.
+One workflow, [`ci.yml`](../.github/workflows/ci.yml), has three jobs that run in this order:
 
-The GitHub repository is public and named `kotlin-compose-server-driven-onboarding-maestro`.
+| Job | Runs on | Proves |
+|---|---|---|
+| Fast gate | Every pull request, every push to `main`, manual run, version tag | Hooks, boundaries, lint, JVM tests, and all builds |
+| Emulator smoke | The same events, after the fast gate | Device tests and Maestro flows on an API 36.1 emulator |
+| Release | A version tag only, after both jobs | Attested APKs and a GitHub release |
+
+The first two jobs passed in [run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) on 2026-12-22.
+The release job has never run, because no version tag exists yet.
+
 No GitHub write is performed by an agent.
-The repository creation command is printed for the person after the local gate is green.
 The preferred history is one branch and one pull request per block.
 
 ## Fast gate
 
-`.github/workflows/ci.yml` runs on every push to `main`, every pull request, and manual dispatch.
-It has one job, `fast-gate`, on `ubuntu-latest` with a 45-minute timeout.
+The `fast-gate` job runs on `ubuntu-latest` with a 45-minute timeout.
 Its steps are:
 
 1. checkout with a full-SHA-pinned `actions/checkout`;
@@ -37,37 +41,45 @@ The `emulator-smoke` job needs the fast gate and runs on `ubuntu-latest` with a 
 It selects JDK 17 and Node, enables KVM, and builds the debug and `androidTest` APKs from the approved Gradle repositories.
 `actions/cache` v6.1.0 caches the AVD files; the first run creates and snapshots the AVD, and later runs reuse it.
 `ReactiveCircus/android-emulator-runner` v2.38.0 starts API 36.1 with the `google_apis` target and `x86_64` architecture.
-The job runs `./scripts/instrumented.sh` on the running emulator, which executes the connected debug test.
+The job runs `./scripts/instrumented.sh` on the running emulator, then `./scripts/smoke.sh` if the device tests pass.
 The connected test uses normal Gradle resolution because AGP's connected-test work-action jars are not part of the offline fast-gate configuration.
 Only `scripts/verify.sh` is forced to run Gradle with `--offline`.
-It uploads `app/build/reports/androidTests`, `app/build/outputs/androidTest-results`, and any failure screenshot/logcat from `build/emulator-artifacts` as `emulator-smoke-reports` whatever the result.
+It uploads every module's Android test reports and results, `build/maestro-results`, and any failure screenshot or logcat as `emulator-smoke-reports`, whatever the result.
 The action pins are verified against their official release tags in [PLAN.md](PLAN.md).
 
-## CI artifact
+## CI artifacts
 
-The `block-0a-reports` artifact keeps `app/build/reports` and `app/build/test-results` for 14 days.
-It contains JUnit XML, lint reports, and ktlint reports.
-It does not contain an emulator result, Maestro result, or Allure report.
-Emulator results use the separate `emulator-smoke-reports` artifact.
+| Artifact | Contents |
+|---|---|
+| `block-0a-reports` | JVM test results, lint, and ktlint reports of the `:app` module only |
+| `emulator-smoke-reports` | Device test reports of every module, Maestro JUnit and debug output, and failure screenshots and logs |
+| `routeready-debug-apk` | The debug APK |
+| `routeready-release-apk` | The release APK, signed with the debug key |
 
-## Later delivery
+The other modules' JVM reports are not uploaded, so read a failed domain or data test in the job log.
 
-API 37.0 is added as a second target after that job is green.
-Block 5 adds the pinned Maestro CLI, `scripts/smoke.sh`, and the CI Maestro step with JUnit output beside the connected tests.
-Block 8 adds a tag-triggered `release` job that needs both CI jobs.
-The fast gate publishes the debug APK and debug-signed release APK as artifacts for 14 days.
+## When CI fails
+
+1. Open the failed step with `gh run view <run-id> --log-failed`.
+2. If the emulator job failed, download its reports with `gh run download <run-id> -n emulator-smoke-reports` and look at the Maestro screenshots or `build/emulator-artifacts`.
+3. If the log says that a dependency could not be downloaded, for example `429 Too Many Requests`, the tests never started; run the failed jobs again with `gh run rerun <run-id> --failed`.
+4. Otherwise reproduce the failure with the same script: `./scripts/verify.sh`, `./scripts/instrumented.sh`, or `./scripts/smoke.sh`.
+
+## Release
+
+A pushed version tag, such as `v0.0.2`, starts the `release` job after both other jobs pass.
 The release job downloads both APKs, attests their build provenance, verifies the attestation, and publishes both assets in a GitHub release.
 Release notes come from the matching `CHANGELOG.md` section through `scripts/release-notes.sh`.
 The release APK uses the debug signing key and is a demo artifact, not a production-signed distribution.
+The steps for a person are in [RELEASE-CHECK.md](RELEASE-CHECK.md).
 Dependabot checks `github-actions` and `gradle` weekly.
 All action references remain pinned by full commit SHA.
 
-Allure reporting stays in `routeready-mobile-e2e`.
-The Android repository does not install Appium, TestNG, Cucumber, or Allure.
+A second emulator target, API 37.0, is planned.
+Appium and Allure belong to the planned shared suite, `routeready-mobile-e2e`, and are not installed here.
 
 ## Local operation
 
 Run `scripts/verify.sh` for the fast gate.
-The first dependency sync is a separate online Gradle invocation with the same tasks; after it succeeds, the script always runs Gradle with `--offline`.
-The development machine uses JDK 17 and Node 24.24.0.
-The local Android SDK has `adb` and `emulator` installed but not on `PATH`; `scripts/instrumented.sh` finds `adb` through the SDK environment or its macOS fallback.
+The first dependency sync is a separate online Gradle command; [first-time setup](TESTING.md#first-time-setup-without-android-studio) has it.
+The scripts find `adb` on `PATH`, through `ANDROID_HOME`, or in the default macOS SDK folder.

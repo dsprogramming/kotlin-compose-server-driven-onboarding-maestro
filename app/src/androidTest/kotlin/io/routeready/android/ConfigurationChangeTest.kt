@@ -1,6 +1,7 @@
 package io.routeready.android
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -37,7 +38,7 @@ class ConfigurationChangeTest {
             activity.onBackPressedDispatcher.onBackPressed()
         }
         waitForTag("onboarding.screen.equipmentReadiness")
-        composeRule.onNodeWithTag("onboarding.option.0").assertIsSelected()
+        composeRule.onNodeWithTag("onboarding.option.0").assertIsOn()
         composeRule.activityRule.scenario.onActivity { activity ->
             activity.onBackPressedDispatcher.onBackPressed()
         }

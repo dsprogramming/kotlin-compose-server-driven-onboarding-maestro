@@ -1,5 +1,8 @@
 # Review backlog
 
+- Upload the JVM test reports of every module in CI, and rename the `block-0a-reports` artifact.
+- Choose a license.
+- Go through the open checkboxes of blocks 1 to 9 in [DEFINITION-OF-DONE.md](DEFINITION-OF-DONE.md) and tick only what has evidence.
 - Review debug-signed demo-release policy before any production distribution.
 - Review release workflow permissions (`contents`, `id-token`, `attestations`) and artifact paths.
 - Review the Dependabot update cadence and handle major dependency changes explicitly.

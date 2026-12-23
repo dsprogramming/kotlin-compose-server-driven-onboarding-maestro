@@ -48,7 +48,7 @@ tags:
     visible:
       id: onboarding.screen.weeklyHours
     timeout: 20000
-- tapOn: "For example, 20"
+- tapOn: "Hours per week"
 - inputText: "20"
 - hideKeyboard
 - tapOn:

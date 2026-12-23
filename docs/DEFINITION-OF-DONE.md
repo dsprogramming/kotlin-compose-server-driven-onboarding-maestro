@@ -261,3 +261,12 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [ ] The review backlog records signing, permissions, accessibility, and release checks.
 - [ ] A real version tag produces a green release before Block 8 is complete.
 - [ ] No production signing key is read, printed, or committed.
+
+## Block 9 — Documentation and release
+
+- [ ] The README reflects implemented features, real test counts, current CI state, and remaining gaps.
+- [ ] The documentation index links every record, including the release check, threat model, and review backlog.
+- [ ] The changelog has a section for the intended first version.
+- [ ] The release check names the local gate, emulator checks, tag, release assets, attestation, and installation.
+- [ ] The first release is tagged after the gate passes, and its APK installs and completes the flow.
+- [ ] Every remaining gap is recorded plainly rather than described as complete.

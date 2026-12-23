@@ -16,7 +16,7 @@ Six skills under `.claude/skills/` are loaded when relevant:
 | `gradle-modules` | Editing build files, adding modules, or changing convention plugins. |
 | `kotlin-testing-style` | Writing JVM unit tests. |
 | `compose-ui-testing` | Writing Compose or instrumented tests and test tags. |
-| `maestro-testing` | Writing Maestro smoke flows from Block 5 onward. |
+| `maestro-testing` | Writing Maestro smoke flows. |
 | `ci-delivery` | Changing workflows, reports, or release delivery. |
 
 Appium is not a local skill.
@@ -91,8 +91,8 @@ The DeepSeek Harness session has its own permission policy, separate from `.clau
 That profile also adds the user's Gradle cache directory to `additionalWritableRoots` and retains `workspace-write` and approval `ask`.
 The DSH user confirmed that change in the active desktop profile.
 
-Block 0b excludes `scripts/instrumented.sh *` from the Claude sandbox for that reason, while `scripts/verify.sh` remains inside it.
-`scripts/smoke.sh`, when Block 5 adds it, needs its own recorded exception before use.
+`scripts/verify.sh` stays inside the sandbox.
+`scripts/smoke.sh` has no exception, so a person or CI runs it.
 
 ## 6. Scripts
 
@@ -102,11 +102,12 @@ Block 0b excludes `scripts/instrumented.sh *` from the Claude sandbox for that r
 | `node scripts/check-boundaries.mjs --self-test` | Prove every boundary rule class is detected. |
 | `node scripts/check-boundaries.mjs` | Check the real module source. |
 | `scripts/verify.sh` | Offline fast gate: hooks, boundaries, ktlint, Android Lint, JVM tests, debug and release builds. |
+| `scripts/instrumented.sh` | Device tests of every module on a running emulator. |
+| `scripts/smoke.sh` | Maestro flows on the debug APK, with the pinned CLI. |
+| `scripts/release-notes.sh <tag>` | Print the changelog section for a release. |
 
 `scripts/verify.sh` runs Gradle with `--offline` after the first successful dependency sync.
 The local first sync was performed on 2026-12-21 with explicit approval for the approved repositories.
 CI has an explicit online dependency sync before calling the offline gate.
 
-`scripts/instrumented.sh` arrives with the emulator adapter block.
-`scripts/smoke.sh` arrives in Block 5 with the pinned Maestro CLI.
 There is no `scripts/e2e.sh`; the shared Appium repository owns its runner.

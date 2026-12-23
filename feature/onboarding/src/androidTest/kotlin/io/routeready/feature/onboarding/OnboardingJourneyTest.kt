@@ -85,7 +85,7 @@ class OnboardingJourneyTest {
 
         waitForScreen(OnboardingTestTags.SCREEN_SETUP_COMPLETE)
         composeRule.onNodeWithTag(OnboardingTestTags.CAPACITY_ESTIMATE).assertTextEquals("40 stops")
-        assertEquals(40, finished?.weeklyHours?.value?.toInt())
+        assertEquals(20, finished?.weeklyHours?.value?.toInt())
         clickPrimary()
 
         waitForScreen(OnboardingTestTags.SCREEN_WELCOME)

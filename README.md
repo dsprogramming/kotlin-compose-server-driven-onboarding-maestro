@@ -1,153 +1,281 @@
+<div align="center">
+
 # RouteReady for Android
 
-RouteReady is a six-step, configuration-driven delivery-week planner for independent couriers, followed by a completion screen that estimates weekly delivery stops.
-This repository is its Kotlin and Jetpack Compose port of RouteReady iOS at tag [`v0.0.2`](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2).
-The web port is the worked example of how the porting process is recorded.
+### A documentation-driven Kotlin and Jetpack Compose port, tested at three levels and built with a governed AI agent
 
-## Status
+RouteReady helps an independent courier plan a delivery week: six short steps, then an estimate of weekly stops.<br/>
+This repository ports the [iOS app](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2) at tag `v0.0.2` to native Android.<br/>
+Same rules, same copy, same test identifiers, same configuration files.
 
-Block 0a is complete and its fast gate passed in GitHub Actions.
-Block 0b is complete: its one-screen launch smoke passed on the API 36.1 emulator in GitHub Actions.
-Block 1 adds the pure domain layer and 47 JVM tests; its fast-gate result is pending.
-Block 2 adds the bundled data pipeline, compiled fallback, 23 data tests, and 6 debug-override tests; its CI result is pending.
-Block 3 adds the navigation seam, Navigation 3 adapter, coordinator, and 20 JVM tests; the adapter instrumented test awaits CI.
-Block 4 adds the real loading and six-step Compose flow, completion, view models, app composition, 7 view-model tests, and 5 Compose tests; CI awaits.
-Block 5 adds the pinned Maestro CLI, three smoke flows, the smoke runner, and CI JUnit output; CI awaits.
-Block 6 is in progress with coverage for configuration reorder, unsupported-flow fallback, and configuration change.
-Block 7 is in progress with accessibility checks, dark-mode, large-text, and process-death coverage.
-Block 8 adds the tag-gated release workflow, APK artifacts, provenance attestation, Dependabot, and threat model.
-The app now boots into the real onboarding flow; predictive-back and shared end-to-end evidence remain planned.
+**[Quick start](#quick-start)** ·
+**[Architecture](#architecture)** ·
+**[Behavior → test map](docs/TESTING.md#2-behavior-coverage)** ·
+**[AI workflow](#ai-assisted-engineering)** ·
+**[Known gaps](#known-gaps)**
 
-The repository foundation now contains:
+[![CI](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/workflows/ci.yml/badge.svg)](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/workflows/ci.yml)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)](gradle/libs.versions.toml)
+[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](#stack)
+[![Android](https://img.shields.io/badge/Android-8.0%2B%20%28API%2026%29-34A853?logo=android&logoColor=white)](#stack)
+[![Tests](https://img.shields.io/badge/tests-106%20JVM%20%C2%B7%2012%20device%20%C2%B7%206%20Maestro-2EA44F)](#results)
+[![iOS specification](https://img.shields.io/badge/iOS%20spec-v0.0.2-blue?logo=apple)](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-agent%20config%20in%20Git-D97757)](#ai-assisted-engineering)
 
-- Gradle 9.9.4 with AGP 9.5.3 and Kotlin 2.5.0;
-- a version catalog, `build-logic` convention plugins, and the empty module graph;
-- the boundary guard with its self-test;
-- tested Claude Code hooks for commits, secrets, network approvals, Kotlin lint, and module boundaries;
-- the manifest hardening contract test;
-- the Compose onboarding flow and a JUnit 4 instrumented launch test;
-- the API 36.1 x86_64 emulator job with a cached AVD and KVM;
-- the Block 1 domain layer with flow validation, session transitions, weekly-hours parsing, and exact `BigDecimal` capacity;
-- the Block 2 data layer with byte-identical iOS assets, lossless JSON mapping, atomic fallback, and a debug-only Base64 extras reader;
-- the Block 3 navigation seam, Navigation 3 adapter, coordinator, and completion lifecycle;
-- the Block 4 design system, screen factory, view models, real composition, and application boot;
-- the Block 5 Maestro CLI pin, launch, happy-path, and narrow-hours smoke flows;
-- reconciled decisions, architecture, configuration, type ownership, testing, workflow, and delivery documents;
-- the GitHub Actions fast gate and emulator smoke job.
+</div>
 
-The earlier single-module prototype has been removed.
+| Transport | Equipment | Weekly hours | The plan |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/transport.png" width="190" alt="Transport step with Bicycle selected and Continue enabled"> | <img src="docs/images/equipment.png" width="190" alt="Equipment step with all four bicycle items confirmed"> | <img src="docs/images/weekly-hours.png" width="190" alt="Weekly availability step with 20 hours entered"> | <img src="docs/images/summary.png" width="190" alt="Delivery plan showing an estimate of 48 stops for a bicycle in the city center"> |
 
-## Product constraints
+## At a glance
 
-- Six steps: Welcome, transport, equipment, service area, weekly hours, and summary.
-- A completion screen follows the summary and has no in-flow way back.
-- Copy is word for word, including singular and plural forms.
-- Continue is withheld until the step is valid.
-- Every configured equipment item must be confirmed, and changing transport clears readiness.
-- Weekly hours accept a point or a comma within configured bounds.
-- The weekly-stops estimate uses `BigDecimal` and rounds down once.
-- Configuration loads from bundled `flow.json` and `config.json`; any failure replaces both with the built-in definition.
-- Back and Start over keep answers; Plan another week discards them.
-- No account, backend, persistence, analytics, or runtime network call exists.
+- **One written specification.** Every behavior, B1 to B19, comes from the iOS documentation and [names the Android tests that prove it](docs/TESTING.md#2-behavior-coverage).
+- **Configuration-driven.** Two bundled JSON files decide the step order, the limits and the coefficients; if either is broken, both are replaced by a built-in definition.
+- **Exact arithmetic.** The estimate uses `BigDecimal` and rounds down once, never binary floating point.
+- **Tests at the cheapest level that can prove the point.** Product rules run on the JVM, screens in Compose tests, and only six flows in Maestro.
+- **Enforced boundaries.** Eight Gradle modules, plus a guard that proves it still catches every rule class.
+- **AI under guardrails.** The agent's rules, permissions and hooks live in Git, and the hooks have their own tests.
 
-## Verified stack
+This is a portfolio and learning project, not a product: it has no backend, account, analytics or stored data, and it does not ask for the `INTERNET` permission.
 
-| Area | Version |
-|---|---|
-| Language | Kotlin 2.5.0, JDK 17 toolchain |
-| UI | Compose BOM 2026.12.00, Material 3 1.5.0 |
-| Build | Gradle 9.9.4, AGP 9.5.3, version catalog, convention plugins |
-| Android SDK | compileSdk 37.2, targetSdk 37, minSdk 26 |
-| DI | Manual composition; no Hilt or KSP |
-| Navigation | Navigation 3 1.2.2 behind `:core:navigation` |
-| Configuration | kotlinx.serialization JSON tree, lossless number tokens, `BigDecimal` |
-| Unit tests | JUnit Jupiter 6.1.3 on the JVM |
-| UI and instrumented tests | AndroidX Test and Compose UI Test, JUnit 4 |
-| Smoke | Maestro, added in Block 5 |
-| Shared regression | External Java 25 Appium repository, starting at milestone M2 |
-| Static checks | Android Lint with warnings as errors, ktlint 1.8.0 |
+## Contents
 
-Exact official sources and verification dates are recorded in [docs/PLAN.md](docs/PLAN.md).
+- [Quick start](#quick-start)
+- [What the app does](#what-the-app-does)
+- [One specification, three platforms](#one-specification-three-platforms)
+- [Architecture](#architecture)
+- [Testing](#testing)
+- [AI-assisted engineering](#ai-assisted-engineering)
+- [Results](#results)
+- [Documentation](#documentation)
+- [Known gaps](#known-gaps)
+- [Author](#author)
+- [License](#license)
+
+## Quick start
+
+### What you need
+
+| Tool | Version | Needed for |
+|---|---|---|
+| JDK | 17 | Every build; Gradle does not download one for you |
+| Android SDK | Platform 37.2 | Every build; [Android Studio](https://developer.android.com/studio) installs it |
+| Emulator or device | Android 8.0 or later; CI uses API 36.1 | Running the app, the device tests and Maestro |
+| Node.js | The version in [`.nvmrc`](.nvmrc) | Only `scripts/verify.sh`, for the hook and boundary checks |
+
+Gradle itself comes with the repository through `./gradlew`.
+
+### Run the app
+
+```bash
+git clone https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro.git
+```
+
+```bash
+cd kotlin-compose-server-driven-onboarding-maestro
+```
+
+**In Android Studio:** open this folder, wait for the Gradle sync, set the Gradle JDK to 17, choose a device and press Run.
+
+**In a terminal:** set `ANDROID_HOME` to your SDK folder, start an emulator, then install and open the app.
+
+```bash
+./gradlew :app:installDebug
+```
+
+```bash
+adb shell am start -n io.routeready.android/.MainActivity
+```
+
+### Run the checks
+
+On a new clone, download the dependencies once.
+The fast gate runs Gradle offline, so it fails before this step.
+
+```bash
+./gradlew test lint ktlintCheck assembleDebug assembleDebugAndroidTest assembleRelease
+```
+
+| Command | Emulator | What it proves |
+|---|:---:|---|
+| `./scripts/verify.sh` | No | The fast gate: hooks, module boundaries, ktlint, Android Lint, JVM tests, all builds, and no debug override in the release APK |
+| `./scripts/instrumented.sh` | Yes | Compose screens, navigation, accessibility checks and activity recreation |
+| `./scripts/smoke.sh` | Yes | Six Maestro flows on the debug APK, including the whole journey; the first run downloads the pinned Maestro CLI and checks its SHA-256 |
+
+Run `verify.sh` first: it builds the debug APK that `smoke.sh` installs.
+If something fails, start with [Common problems](docs/TESTING.md#common-problems).
+
+## What the app does
+
+The courier goes through Welcome, transport, equipment, service area, weekly hours and a summary, then reaches a completion screen.
+The estimate is one multiplication, rounded down once:
+
+| Weekly hours | Stops per hour | Bicycle | City center | Exact | Shown |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 20 | × 2.4 | × 0.85 | × 1.2 | 48.96 | **48 stops** |
+
+The rules that make it more than a form:
+
+- Continue stays disabled until the step is valid.
+- Every equipment item for the chosen transport must be confirmed, and changing the transport clears those confirmations.
+- Hours accept a point or a comma and must be within the configured limits.
+- Back and Start over keep the answers; Plan another week clears them.
+- Rotation keeps the plan; when the system ends the process, the app starts again at Welcome, because nothing is stored.
+
+The steps, limits and coefficients come from [`flow.json`](core/data/src/main/assets/flow.json) and [`config.json`](core/data/src/main/assets/config.json).
+"Server-driven" describes that contract: today the files ship inside the app, and an HTTP source is [deferred work](docs/PLAN.md#5-deferred-work-and-triggers).
+
+## One specification, three platforms
+
+| | iOS | Web | Android |
+|---|---|---|---|
+| Repository | [Swift, SwiftUI and UIKit](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code) | [TypeScript](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright) | This one: Kotlin, Compose |
+| Role | The specification, at `v0.0.2` | Port | Port |
+| Whole-journey tests | XCUITest | Playwright | Maestro |
+
+The Android copies of `flow.json` and `config.json` are byte-for-byte the iOS files, and the Compose test tags are the iOS accessibility identifiers.
+Android adds only what the platform requires: activity recreation, process death, system Back and a hardened manifest.
+Every such difference is a [recorded decision](docs/PLAN.md#1-decisions), not a silent choice.
 
 ## Architecture
 
-The project mirrors the iOS package ownership:
-
-```text
-:app -> :composition -> :feature:onboarding -> :core:domain <- :core:data
-                         |-> :core:designsystem
-                         |-> :core:navigation
-                         |-> :core:testtags
+```mermaid
+flowchart TD
+    app[":app<br/>lifecycle only"] --> composition[":composition<br/>the only place that wires concrete types"]
+    composition --> feature[":feature:onboarding<br/>screens, view models, coordinator"]
+    composition --> data[":core:data<br/>JSON, mapping, fallback"]
+    composition --> navigation[":core:navigation<br/>router seam, Navigation 3"]
+    composition --> domain[":core:domain<br/>pure Kotlin rules"]
+    feature --> domain
+    feature --> navigation
+    feature --> design[":core:designsystem<br/>theme and controls"]
+    feature --> tags[":core:testtags<br/>shared identifiers"]
+    data --> domain
 ```
 
-`:app` is lifecycle-only, `:core:domain` and `:core:testtags` are pure Kotlin/JVM, and `:feature:onboarding` never depends on data or composition.
-There is no `:appium-tests` module.
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for ownership and [docs/TYPE-GRAPH.md](docs/TYPE-GRAPH.md) for type placement.
+Four decisions carry the design:
+
+1. **The domain is plain Kotlin.** It has no Android, Compose or I/O, so its rules are tested in milliseconds.
+2. **Screens do not navigate.** They report a result, and one coordinator decides what happens; a late callback from a screen the courier has left is ignored.
+3. **Configuration is accepted whole or not at all.** The app never runs on half of a valid configuration.
+4. **Automation has no back door in production.** Tests can replace the configuration only in a debug build, through the same validation, and `verify.sh` checks that the release APK does not contain that code.
+
+Gradle enforces the module graph, and [`check-boundaries.mjs`](scripts/check-boundaries.mjs) enforces what Gradle cannot see, such as a view model that starts to own navigation.
+Details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### Stack
+
+| Area | Choice |
+|---|---|
+| Language | Kotlin 2.5.0, JDK 17 |
+| UI | Jetpack Compose (BOM 2026.12.00), Material 3 |
+| Navigation | Navigation 3 1.2.2 behind an own interface |
+| Configuration | kotlinx.serialization 1.13.0, numbers read as `BigDecimal` |
+| Dependency injection | Manual, in `:composition` |
+| Android | `minSdk` 26, `targetSdk` 37, `compileSdk` 37.2 |
+| Build | Gradle 9.9.4, AGP 9.5.3, version catalog, convention plugins |
+| Tests | JUnit 6.1.3, Compose UI Test, Accessibility Test Framework 4.1.1, Maestro 2.14.0 |
+| Static checks | ktlint 1.8.0, Android Lint with warnings as errors |
+
+Runtime dependencies come only from AndroidX, Compose, Kotlin and kotlinx.
+The source and the check date of every version are in [docs/PLAN.md](docs/PLAN.md#3-version-verification).
 
 ## Testing
 
-This repository has:
+| Level | Where | Proves |
+|---|---|---|
+| JVM unit tests | `src/test` in each module | Every product rule: validation, mapping, fallback, arithmetic, navigation decisions |
+| Compose and device tests | `src/androidTest` in each module | What only Android can show: real screens, the back stack, large text, text contrast, accessibility checks |
+| Maestro | [`maestro/flows`](maestro/flows) | The built APK works from launch to completion |
 
-- JUnit Jupiter 6.1.3 tests on the JVM for every product rule, added from Block 1;
-- Compose UI and instrumented tests for screen behavior, navigation, accessibility, and configuration change;
-- Maestro smoke flows on the built debug APK from Block 5;
-- a separately hosted Appium suite for cross-platform regression after the first release.
+A Maestro flow finds elements by the shared identifiers and checks the exact number, not just that something appeared:
 
-Android writes no native end-to-end journeys.
-The 15 shared journeys and the Android-only rows are recorded in [docs/TESTING.md](docs/TESTING.md), with shared-suite coverage explicitly marked as planned for roadmap milestone M2.
-B19 claims Accessibility Test Framework coverage plus the B15 font-scale and display-size tests; truncation inspection and TalkBack are manual checks.
-
-The gate has three manifest contract tests, 47 domain tests, 23 data tests, 6 debug-override tests, 23 feature unit tests, 4 router-seam tests, seven instrumented tests, and the hook and boundary tests.
-Later UI, mapping, coordinator, and platform tests remain planned.
-
-## Commands
-
-Run the fast gate:
-
-```bash
-scripts/verify.sh
+```yaml
+- assertVisible:
+    id: onboarding.capacityEstimate
+    text: "48 stops"
 ```
 
-Run the checked-in tools individually:
+Two flows replace the configuration to prove that a different step order and narrower limits reach the screen; a third proves that an unsupported file falls back to the built-in plan.
 
-```bash
-node scripts/test-hooks.mjs
-node scripts/check-boundaries.mjs --self-test
-node scripts/check-boundaries.mjs
-```
+[docs/TESTING.md](docs/TESTING.md) is written for a first-time reader: which command to use, how to run one test in Android Studio, where the reports are and what common errors mean.
 
-After the first successful dependency sync, `scripts/verify.sh` runs Gradle with `--offline`.
-The first sync is the same Gradle task set without `--offline` and needs approval for its repository downloads.
-`scripts/instrumented.sh` and `scripts/smoke.sh` arrive with their later blocks.
+## AI-assisted engineering
 
-## Source of truth
+The repository was built with Claude Code, and the way of working is part of what it shows.
 
-- Behavioral specification: iOS `v0.0.2`, commit `928daea36764587d212706dd91d17451ac7dbf2e`.
-- Future platform-neutral specification: `routeready-spec` 1.0.0 when it is tagged.
-- Worked example: RouteReady for the web.
-- Cross-platform test architecture: the 2027 platform roadmap.
+**The person decides, the agent works inside the decisions.**
+The agent can read, edit and test, but it cannot commit, push or change GitHub; it prints the command for the person instead.
 
-The local `PORTING-BRIEF.md` is ignored and never committed.
+**Rules are programs, not reminders.**
+"Do not commit" is a written rule, a denied permission, a hook that reads the whole command line, and a test that proves the hook still refuses.
+
+**Review and repair are separate.**
+Three agents only report; three others write tests.
+
+| Piece | What it does |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | One contract for every coding agent; [`CLAUDE.md`](CLAUDE.md) imports it |
+| [6 skills](.claude/skills) | Guides loaded only for the task they fit |
+| [6 agents](.claude/agents) | Three reviewers and three test writers |
+| [8 commands](.claude/commands) | The work cycle, from `/start-block` to `/release-check` |
+| [3 hooks](.claude/hooks) | Refuse forbidden commands, lint edited Kotlin, check boundaries before finishing |
+
+The hooks run only in Claude Code; `scripts/verify.sh` and CI apply the same project checks to everyone.
+The app itself contains no AI model, SDK or key.
+The full design is in [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
+
+## Results
+
+| Check | Size | Result |
+|---|---|---|
+| JVM unit tests | 106 | Passed |
+| Compose and device tests | 12 | Passed on an emulator |
+| Maestro flows | 6 | Passed on the same emulator |
+| Boundary guard | 5 rule classes, each proven by a self-test | Passed |
+| Claude Code hooks | 27 checks | Passed |
+
+Evidence: [CI run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) on 2026-12-22, commit `6e6cc06`.
+The run has 10 of the 12 device tests: the two in `TextContrastTest` were added after it and passed on a local emulator.
+CI runs the fast gate and then the emulator job on every pull request and every push to `main`.
+Coverage percentage is not measured on purpose: the [behavior table](docs/TESTING.md#2-behavior-coverage) shows what is proven and what is not.
 
 ## Documentation
 
-| Document | Purpose |
+**New here?** Read this page, then [docs/TESTING.md](docs/TESTING.md), then [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+| Document | What it answers |
 |---|---|
-| [docs/README.md](docs/README.md) | Documentation index. |
-| [docs/PLAN.md](docs/PLAN.md) | Decisions, contradiction resolutions, version sources, blocks, deferrals, and assumptions. |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Module ownership, dependency direction, navigation, and engineering constitution. |
-| [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Shared configuration contract and debug override. |
-| [docs/TYPE-GRAPH.md](docs/TYPE-GRAPH.md) | Type ownership by module. |
-| [docs/TESTING.md](docs/TESTING.md) | Layers, B1 to B19, Android-only rows, fixtures, and commands. |
-| [docs/DEFINITION-OF-DONE.md](docs/DEFINITION-OF-DONE.md) | Global and Block 0a acceptance criteria. |
-| [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | Instructions, skills, agents, commands, hooks, permissions, and scripts. |
-| [docs/DELIVERY.md](docs/DELIVERY.md) | Fast gate, future emulator and release work, and local operation. |
+| [docs/TESTING.md](docs/TESTING.md) | How do I run each test, and which test proves which behavior? |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | What does each module own, and what may it depend on? |
+| [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | What do the JSON files mean, and what happens when they are wrong? |
+| [docs/PLAN.md](docs/PLAN.md) | Why was it done this way, and what was postponed? |
+| [docs/TYPE-GRAPH.md](docs/TYPE-GRAPH.md) | Which module owns a given type? |
+| [docs/DELIVERY.md](docs/DELIVERY.md) | What does CI run, and how is a release made? |
+| [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md) | How are the agent's instructions, hooks and permissions set up? |
+| [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md) | What could be attacked, and what protects it? |
+| [docs/DEFINITION-OF-DONE.md](docs/DEFINITION-OF-DONE.md) | When is a block of work finished? |
+| [docs/RELEASE-CHECK.md](docs/RELEASE-CHECK.md) | What must be checked before a version tag? |
+| [docs/REVIEW-TODO.md](docs/REVIEW-TODO.md) | What is still open for review? |
+| [CHANGELOG.md](CHANGELOG.md) | What does each version contain? |
 
-## What is missing
+## Known gaps
 
-- Screens and real composition wiring.
-- Remaining unit tests and Compose/instrumented tests.
-- The pinned Maestro foundation from Block 5.
-- Accessibility and resilience work from Block 7.
-- Release workflow, provenance attestation, threat model, changelog, and review backlog from Blocks 8 and 9.
-- `spec.lock`, machine behavior coverage, identifier parity, and fixture checksums until `routeready-spec` 1.0.0 exists.
+| Gap | Effect and next step |
+|---|---|
+| No release yet | There is no version tag or APK to download; [RELEASE-CHECK.md](docs/RELEASE-CHECK.md) lists what remains |
+| Predictive back is not tested | System Back is tested; the preview and cancel gestures are not |
+| Large text is tested on the summary only | The other screens share its scrolling layout but have no test of their own at 200 percent |
+| TalkBack and clipped labels are manual checks | Automated checks cannot hear speech or reliably see a cut-off label |
+| No shared Appium regression suite | It is planned as a separate repository for iOS and Android after the first release |
+| English only | Localization is [deferred](docs/PLAN.md#5-deferred-work-and-triggers) until a second language is needed |
+
+## Author
+
+Built by [@dsprogramming](https://github.com/dsprogramming), who also built the [iOS original](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code) and the [web port](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright).
+The approach behind all three is described in the [Mobile Team Handbook](https://github.com/dsprogramming/mobile-team-handbook).
+
+## License
+
+No license has been chosen yet, so all rights are reserved by default.
