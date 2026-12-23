@@ -26,11 +26,11 @@ The shared-suite column never claims a run that has not happened.
 
 | ID | Behavior | Native evidence | Shared suite or status |
 |---|---|---|---|
-| B1 | A loading screen shows at once; the loaded flow then starts at Welcome. | Unit coordinator and configuration-loading tests, Blocks 1 to 3; Compose loading test, Block 4. | Every planned journey starts here; milestone M2. |
-| B2 | Configuration may reorder the middle steps. | Flow validator unit test is current in Block 1; mapping and Compose scenario are planned. | `testAConfigurationCanReorderTheMiddleSteps`; planned M2. |
+| B1 | A loading screen shows at once; the loaded flow then starts at Welcome. | Configuration-loading unit test is current in Block 2; coordinator and Compose loading tests are planned. | Every planned journey starts here; milestone M2. |
+| B2 | Configuration may reorder the middle steps. | Flow validator and flow-mapping unit tests are current in Blocks 1 and 2; the Compose scenario is planned. | `testAConfigurationCanReorderTheMiddleSteps`; planned M2. |
 | B3 | A flow that breaks the contract is rejected: Welcome first, summary last, equipment after transport, one step of every kind, unique IDs. | Unit validator tests for empty, count, duplicates, lifecycle, and prerequisites are current in Block 1. | Covered through B4; planned M2. |
-| B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition. | Unit lossless loading, mapping, and atomic fallback tests, Block 2; Compose fixture test, Block 6. | `testAnUnsupportedFlowDiscardsTheWholeConfiguration`; planned M2. |
-| B5 | Unknown options are ignored, a selection step left with none is dropped with a warning, and an unknown equipment item fails mapping. | Unit flow and wire mapping tests, Blocks 1 and 2. | Not applicable to a journey. |
+| B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition. | Lossless loading, mapping, and atomic fallback unit tests are current in Block 2; the Compose fixture test is planned. | `testAnUnsupportedFlowDiscardsTheWholeConfiguration`; planned M2. |
+| B5 | Unknown options are ignored, a selection step left with none is dropped with a warning, and an unknown equipment item fails mapping. | Flow and wire-mapping unit tests are current in Block 2. | Not applicable to a journey. |
 | B6 | A choice step offers Continue only once something is selected. | Unit choice view-model tests, Block 4; Compose transport and service-area gating tests, Block 6. | The two withholding scenarios; planned M2. |
 | B7 | Every equipment item configured for the transport must be confirmed. | Equipment configuration and readiness unit tests are current in Block 1; view-model and Compose tests are planned. | `testEquipmentWithholdsContinueUntilEveryItemIsConfirmed`; planned M2. |
 | B8 | Changing transport clears equipment readiness. | Flow transport-change unit test is current in Block 1; Compose test is planned. | `testChangingTransportClearsEquipmentReadiness`; planned M2. |
@@ -43,7 +43,7 @@ The shared-suite column never claims a run that has not happened.
 | B15 | Every screen scrolls instead of compressing and keeps its action reachable at accessibility text sizes. | Instrumented font-scale 200 percent and largest-display-size walk, Blocks 4 and 7. | `testEveryStepStaysUsableAtAccessibilityTextSizes`; planned M2. |
 | B16 | Counted copy uses the singular for exactly one. | JVM counted-copy tests, Block 4. | Not applicable to a journey. |
 | B17 | The navigation adapter replaces, pushes, and pops the stack and reports the index on top. | JVM router seam tests, Block 3; instrumented adapter tests, Block 3. | Exercised by every planned journey; M2. |
-| B18 | Only a debug build lets automation replace a configuration section, and the replacement goes through the same validation. | Unit debug/decode/fallback tests and release-reader absence check, Block 2; instrumented release-APK check, Block 6. | Every fixture scenario passes the real pipeline in the shared suite; M2. |
+| B18 | Only a debug build lets automation replace a configuration section, and the replacement goes through the same validation. | Debug-override unit tests and the release-APK key check are current in Block 2; the instrumented fixture test is planned. | Every fixture scenario passes the real pipeline in the shared suite; M2. |
 | B19 | Every screen passes the platform accessibility audit. | Accessibility Test Framework checks on every screen plus the B15 font-scale/display-size tests, Block 7. | Native only; manual truncation and TalkBack checks are recorded below. |
 
 ### Android-only rows
@@ -145,8 +145,8 @@ The current checks are infrastructure, not product-behavior coverage.
 - The CI emulator job runs `scripts/instrumented.sh` on API 36.1 Google APIs x86_64 after the fast gate.
 - GitHub Actions run `50767504249` passed both jobs, and its JUnit XML records one smoke test, zero failures, zero errors, and zero skipped tests.
 
-No product behavior row above is yet green.
-The behavior evidence is added with the block that implements it.
+Rows name current evidence where it exists.
+Remaining layers and product behaviors are added with the block that implements them.
 
 ## 8. Not automated
 
