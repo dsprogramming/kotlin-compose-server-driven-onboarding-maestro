@@ -26,7 +26,7 @@ The shared-suite column never claims a run that has not happened.
 
 | ID | Behavior | Native evidence | Shared suite or status |
 |---|---|---|---|
-| B1 | A loading screen shows at once; the loaded flow then starts at Welcome. | Configuration-loading and coordinator-loading unit tests are current in Blocks 2 and 3; the Compose loading test is planned. | Every planned journey starts here; milestone M2. |
+| B1 | A loading screen shows at once; the loaded flow then starts at Welcome. | Configuration-loading and coordinator-loading unit tests are current in Blocks 2 and 3; the Maestro launch flow is added and awaits CI. | Every planned journey starts here; milestone M2. |
 | B2 | Configuration may reorder the middle steps. | Flow validator and flow-mapping unit tests are current in Blocks 1 and 2; the Compose scenario is planned. | `testAConfigurationCanReorderTheMiddleSteps`; planned M2. |
 | B3 | A flow that breaks the contract is rejected: Welcome first, summary last, equipment after transport, one step of every kind, unique IDs. | Unit validator tests for empty, count, duplicates, lifecycle, and prerequisites are current in Block 1. | Covered through B4; planned M2. |
 | B4 | Any loading, decoding, mapping, or validation failure replaces both sections with the built-in definition. | Lossless loading, mapping, and atomic fallback unit tests are current in Block 2; the Compose fixture test is planned. | `testAnUnsupportedFlowDiscardsTheWholeConfiguration`; planned M2. |
@@ -35,15 +35,15 @@ The shared-suite column never claims a run that has not happened.
 | B7 | Every equipment item configured for the transport must be confirmed. | Equipment readiness and view-model unit tests are current in Blocks 1 and 4; the Compose screen test is added and awaits the emulator. | `testEquipmentWithholdsContinueUntilEveryItemIsConfirmed`; planned M2. |
 | B8 | Changing transport clears equipment readiness. | Flow transport-change unit test is current in Block 1; Compose test is planned. | `testChangingTransportClearsEquipmentReadiness`; planned M2. |
 | B9 | Weekly hours accept a point or a comma and must be within configured bounds. | Bounds, parser, view-model, and copy unit tests are current in Blocks 1 and 4; Compose validation tests are added and await the emulator. | Below-minimum, above-maximum, fractional, and configured-bound scenarios; planned M2. |
-| B10 | The estimate is hours x base stops per hour x transport x area, computed with BigDecimal and rounded down once. | Capacity and decimal unit tests are current in Block 1; summary and journey Compose assertions are added and await the emulator. | Exact estimates in happy-path, weekly-hours, and configuration scenarios; planned M2. |
+| B10 | The estimate is hours x base stops per hour x transport x area, computed with BigDecimal and rounded down once. | Capacity and decimal unit tests are current in Block 1; summary and journey Compose assertions are added; Maestro asserts `48 stops` and `16 stops`, awaiting CI. | Exact estimates in happy-path, weekly-hours, and configuration scenarios; planned M2. |
 | B11 | Back, system or requested, rewinds to the visible step and keeps every answer; Start over moves to the top with answers kept. | Flow rewind and coordinator navigation tests are current in Blocks 1 and 3; Compose tests are planned. | `testSystemBackKeepsAnEarlierAnswerAvailable` and `testStartingOverKeepsEarlierAnswersForReview`; planned M2. |
 | B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate. | Coordinator stale-callback tests over a fake router are current in Block 3. | Not applicable to a journey. |
-| B13 | Finishing the summary replaces the whole stack with completion, which states the estimate, offers no way back, and reports completion once. | Coordinator completion tests are current in Block 3; the Compose journey is added and awaits the emulator; shared journey evidence is planned. | `testFinishingSetupShowsTheCompletedPlan` and Back from completion; planned M2. |
-| B14 | Planning another week starts at Welcome with no answers, once per tap, and not after the coordinator stops. | Flow restart and coordinator plan-again tests are current in Blocks 1 and 3; the Compose journey test is added and awaits the emulator. | `testPlanningAnotherWeekStartsWithNoAnswers`; planned M2. |
+| B13 | Finishing the summary replaces the whole stack with completion, which states the estimate, offers no way back, and reports completion once. | Coordinator completion tests are current in Block 3; the Compose journey and Maestro happy path are added and await the emulator. | `testFinishingSetupShowsTheCompletedPlan` and Back from completion; planned M2. |
+| B14 | Planning another week starts at Welcome with no answers, once per tap, and not after the coordinator stops. | Flow restart and coordinator plan-again tests are current in Blocks 1 and 3; the Compose journey and Maestro happy path are added and await the emulator. | `testPlanningAnotherWeekStartsWithNoAnswers`; planned M2. |
 | B15 | Every screen scrolls instead of compressing and keeps its action reachable at accessibility text sizes. | Instrumented font-scale 200 percent and largest-display-size walk, Blocks 4 and 7. | `testEveryStepStaysUsableAtAccessibilityTextSizes`; planned M2. |
 | B16 | Counted copy uses the singular for exactly one. | JVM counted-copy tests are current locally in Block 4. | Not applicable to a journey. |
 | B17 | The navigation adapter replaces, pushes, and pops the stack and reports the index on top. | Router-seam JVM tests are current in Block 3; the Navigation 3 adapter instrumented test is added and awaits CI. | Exercised by every planned journey; M2. |
-| B18 | Only a debug build lets automation replace a configuration section, and the replacement goes through the same validation. | Debug-override unit tests and the release-APK key check are current in Block 2; the instrumented fixture test is planned. | Every fixture scenario passes the real pipeline in the shared suite; M2. |
+| B18 | Only a debug build lets automation replace a configuration section, and the replacement goes through the same validation. | Debug-override unit tests and the release-APK key check are current in Block 2; the Maestro narrow-hours flow is added and awaits CI. | Every fixture scenario passes the real pipeline in the shared suite; M2. |
 | B19 | Every screen passes the platform accessibility audit. | Accessibility Test Framework checks on every screen plus the B15 font-scale/display-size tests, Block 7. | Native only; manual truncation and TalkBack checks are recorded below. |
 
 ### Android-only rows
@@ -110,10 +110,10 @@ It is launch infrastructure, not product behavior, and it is replaced by real sc
 
 ## 5. Maestro smoke
 
-Block 5 adds a pinned Maestro CLI, YAML flows, and `scripts/smoke.sh`.
-The flows launch the built debug APK, verify the identifier contract, complete the happy path, and exercise one configuration fixture.
-Maestro emits JUnit output for CI.
-No Maestro result is claimed in Block 0a.
+Block 5 adds pinned Maestro CLI 2.14.0, YAML flows, and `scripts/smoke.sh`.
+The flows launch the built debug APK, verify the identifier contract, complete the happy path, and exercise the narrow-hours configuration fixture.
+Maestro emits JUnit output for CI under `build/maestro-results`.
+The emulator job is the only currently claimed execution path; Maestro evidence remains pending until that run is green.
 
 ## 6. Shared Appium contract
 

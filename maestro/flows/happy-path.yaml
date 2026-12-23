@@ -1,0 +1,75 @@
+appId: io.routeready.android
+name: Happy path to completion and another week
+tags:
+  - smoke
+  - happy-path
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.welcome
+    timeout: 20000
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.transportMode
+    timeout: 20000
+- tapOn:
+    id: onboarding.option.0
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.equipmentReadiness
+    timeout: 20000
+- tapOn:
+    id: onboarding.option.0
+- tapOn:
+    id: onboarding.option.1
+- tapOn:
+    id: onboarding.option.2
+- tapOn:
+    id: onboarding.option.3
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.serviceArea
+    timeout: 20000
+- tapOn:
+    id: onboarding.option.0
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.weeklyHours
+    timeout: 20000
+- tapOn: "For example, 20"
+- inputText: "20"
+- hideKeyboard
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.capacitySummary
+    timeout: 20000
+- assertVisible:
+    id: onboarding.capacityEstimate
+    text: "48 stops"
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.setupComplete
+    timeout: 20000
+- assertVisible:
+    id: onboarding.capacityEstimate
+    text: "48 stops"
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.welcome
+    timeout: 20000

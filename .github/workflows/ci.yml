@@ -123,6 +123,12 @@ jobs:
             ~/.android/adb*
           key: routeready-avd-36.1-google_apis-x86_64-v1
 
+      - name: Cache Maestro CLI
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: build/maestro/cli-2.14.0
+          key: maestro-${{ runner.os }}-cli-2.14.0-${{ hashFiles('maestro/cli.env') }}
+
       - name: Create AVD and generate snapshot for caching
         if: steps.avd-cache.outputs.cache-hit != 'true'
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
@@ -136,7 +142,7 @@ jobs:
           disable-animations: false
           script: echo "Generated AVD snapshot for caching."
 
-      - name: Run instrumented smoke test
+      - name: Run instrumented and Maestro smoke tests
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: "36.1"
@@ -146,7 +152,7 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: ./scripts/instrumented.sh
+          script: ./scripts/instrumented.sh && ./scripts/smoke.sh
 
       - name: Upload emulator test reports
         if: always()
@@ -157,5 +163,6 @@ jobs:
             app/build/reports/androidTests
             app/build/outputs/androidTest-results
             build/emulator-artifacts
+            build/maestro-results
           if-no-files-found: ignore
           retention-days: 14

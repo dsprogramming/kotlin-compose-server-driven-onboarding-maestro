@@ -12,7 +12,8 @@ Block 1 adds the pure domain layer and 47 JVM tests; its fast-gate result is pen
 Block 2 adds the bundled data pipeline, compiled fallback, 23 data tests, and 6 debug-override tests; its CI result is pending.
 Block 3 adds the navigation seam, Navigation 3 adapter, coordinator, and 20 JVM tests; the adapter instrumented test awaits CI.
 Block 4 adds the real loading and six-step Compose flow, completion, view models, app composition, 7 view-model tests, and 5 Compose tests; CI awaits.
-The app now boots into the real onboarding flow; Maestro, accessibility-matrix, configuration-change, and end-to-end evidence remain planned.
+Block 5 adds the pinned Maestro CLI, three smoke flows, the smoke runner, and CI JUnit output; CI awaits.
+The app now boots into the real onboarding flow; accessibility-matrix, configuration-change, and shared end-to-end evidence remain planned.
 
 The repository foundation now contains:
 
@@ -27,6 +28,7 @@ The repository foundation now contains:
 - the Block 2 data layer with byte-identical iOS assets, lossless JSON mapping, atomic fallback, and a debug-only Base64 extras reader;
 - the Block 3 navigation seam, Navigation 3 adapter, coordinator, and completion lifecycle;
 - the Block 4 design system, screen factory, view models, real composition, and application boot;
+- the Block 5 Maestro CLI pin, launch, happy-path, and narrow-hours smoke flows;
 - reconciled decisions, architecture, configuration, type ownership, testing, workflow, and delivery documents;
 - the GitHub Actions fast gate and emulator smoke job.
 

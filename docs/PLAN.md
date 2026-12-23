@@ -198,7 +198,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 2 | Data: iOS fixtures, lossless JSON, mapping, fallback, debug intent-extras reader | Implemented locally; awaiting CI |
 | 3 | Navigation seam, back-stack adapter, coordinator, stale callbacks, completion | Implemented locally; awaiting CI |
 | 4 | Design system, screens, loading and completion screens, view models, composition, test tags | Implemented locally; awaiting CI |
-| 5 | Maestro foundation: pinned CLI, flows, `scripts/smoke.sh`, CI smoke step, JUnit output | Not started |
+| 5 | Maestro foundation: pinned CLI, flows, `scripts/smoke.sh`, CI smoke step, JUnit output | Implemented locally; awaiting CI |
 | 6 | Remaining unit and Compose coverage, Android-only rows, Maestro fixture flow | Not started |
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Not started |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Not started |

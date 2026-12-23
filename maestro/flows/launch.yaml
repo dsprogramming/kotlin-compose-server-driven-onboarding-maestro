@@ -1,0 +1,16 @@
+appId: io.routeready.android
+name: Launch and identifier contract
+tags:
+  - smoke
+  - launch
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.welcome
+    timeout: 20000
+- assertVisible:
+    id: onboarding.screen.welcome
+- assertVisible:
+    id: onboarding.primaryAction
