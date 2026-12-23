@@ -1,0 +1,57 @@
+package io.routeready.designsystem.component
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ripple
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import io.routeready.designsystem.artwork.Icon
+import io.routeready.designsystem.theme.RouteReadyTheme
+import io.routeready.designsystem.theme.Size
+import androidx.compose.material3.Icon as MaterialIcon
+
+/** The visible Back control: the circle of the design inside the 48 dp touch area of Android. */
+@Composable
+fun BackButton(
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val interactions = remember { MutableInteractionSource() }
+    Box(
+        modifier =
+            modifier
+                .size(BackButtonTouchArea)
+                .clickable(interactions, indication = null, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .size(Size.minimumTouchTarget)
+                    .clip(CircleShape)
+                    .background(RouteReadyTheme.colors.card)
+                    .indication(interactions, ripple()),
+            contentAlignment = Alignment.Center,
+        ) {
+            MaterialIcon(painterResource(Icon.BACK.drawable), contentDescription, tint = RouteReadyTheme.colors.textPrimary)
+        }
+    }
+}
+
+private val BackButtonTouchArea = 48.dp
+
+@ComponentPreviews
+@Composable
+private fun BackButtonPreview() = PreviewSurface { BackButton("Back", onClick = {}) }

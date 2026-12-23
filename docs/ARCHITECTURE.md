@@ -58,7 +58,7 @@ Depends only on `:core:domain` among project modules.
 ### `:core:designsystem`
 
 Android library with Compose and Material 3.
-Owns the design tokens, the theme that provides them, the artwork, and shared presentation primitives.
+Owns the design tokens, the theme that provides them, the artwork, and the components of the screens.
 Does not depend on domain, data, or navigation.
 
 ### `:core:navigation`

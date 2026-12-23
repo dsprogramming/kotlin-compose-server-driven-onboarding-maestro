@@ -41,6 +41,12 @@ The types are introduced by the blocks named in `docs/PLAN.md`; this document re
 | `theme.Spacing`, `theme.Radius`, `theme.Size`, `theme.Motion` | Distances, corner radii, control sizes, and durations of design 5.0. |
 | `artwork.Icon` | The 17 interface icons, tinted by the component that shows them. |
 | `artwork.Illustration`, `artwork.IllustrationImage` | The 11 illustrations with their design sizes, and the decorative image that shows one. |
+| `theme.TextSize` | Whether the text size is above the default or an accessibility size. |
+| `component.PrimaryButton`, `component.SecondaryButton`, `component.BackButton` | The actions of a screen. |
+| `component.SelectionCard` | One option of a single choice, or one item to confirm. |
+| `component.FormField` | A labelled input with a placeholder and a validation message. |
+| `component.InfoCard`, `component.HighlightCard`, `component.NoteText` | Surfaces for information, and the small print under them. |
+| `component.FeatureRow`, `component.SummaryRow`, `component.IconTile`, `component.IconCircle` | The content of an `InfoCard`. |
 | `RouteReadyTheme`, `Spacing` in the root package | The earlier Material theme and spacing, which the screens use until they move to design 5.0. |
 | Shared controls | `PrimaryAction`, `SecondaryAction`, choice and checklist primitives, and a labeled field. |
 

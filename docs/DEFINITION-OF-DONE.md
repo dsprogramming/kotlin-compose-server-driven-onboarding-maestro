@@ -279,7 +279,7 @@ The source is D16, and each step is one commit.
 - [x] Every color, text style, distance, radius, and size has the name and value of the design, and a JVM test compares them in light and dark.
 - [x] A JVM test keeps text at 4.5:1 and graphics at 3:1 in both appearances.
 - [x] Every icon and illustration is a vector drawable, and a test finds each file in light and dark.
-- [ ] Every component has a preview of each state in light, dark, and large text.
+- [x] Every component has a preview of each state in light, dark, and large text.
 - [ ] Six scene subjects look right in a wide, a tall, and a low area.
 - [ ] The screen plan is a pure function, and JVM tests cover the four arrangements, the limits of every picture, and the fold.
 - [ ] The scaffold measures and places a screen in one layout pass, without writing a measured size to state.

@@ -156,6 +156,15 @@ The parcel declares the 124 x 124 of the design instead of the 200 x 200 of its 
 Lint advises at most 200 x 200 for vector icons, so `core/designsystem/lint.xml` lifts that limit for the illustrations only.
 Compose caches a loaded vector, so a test that compares light and dark pictures must use the system night mode and not switch `DarkMode` inside one composition.
 
+### D19 - Components
+
+The components live in the `component` package of `:core:designsystem` and wrap Material 3 or Compose foundation, so roles, focus, and touch feedback stay native.
+`SelectionCard` has two forms: `selected` announces a radio button for a single choice, and `checked` announces a checkbox for an item to confirm.
+The label, the placeholder, and the message of `FormField` belong to the field itself, so a tap on any of them focuses it.
+The Back control draws the 44 dp circle of the design inside the 48 dp touch area of Android.
+A short label shrinks as far as the design allows and then wraps, where the design would cut it off, so no word is lost.
+Text counts as large from a font scale of 1.5, the limit the design sets for Android.
+
 ## 2. Contradiction resolution register
 
 Every contradiction accepted during the kickoff review is resolved here, consistent with brief section 16.
@@ -237,7 +246,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
-| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens and the artwork are implemented |
+| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens, the artwork, and the components are implemented |
 
 ## 5. Deferred work and triggers
 
