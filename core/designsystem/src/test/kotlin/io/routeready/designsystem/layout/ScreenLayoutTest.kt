@@ -58,7 +58,13 @@ class ScreenLayoutTest {
     @Test
     fun `two buttons share a line only in a short window`() =
         forEachWindow { window, layout ->
-            assertEquals(window.arrangement == Arrangement.SHORT_COLUMN, layout.putsButtonsSideBySide, window.name)
+            assertEquals(window.arrangement == Arrangement.SHORT_COLUMN, layout.putsButtonsSideBySide(isPartlyFolded = false), window.name)
+        }
+
+    @Test
+    fun `two buttons share the line below a fold, where the content needs the height`() =
+        forEachWindow(TextSize.LARGER) { window, layout ->
+            assertEquals(window.arrangement == Arrangement.STACKED, layout.putsButtonsSideBySide(isPartlyFolded = true), window.name)
         }
 
     @Test
@@ -71,7 +77,7 @@ class ScreenLayoutTest {
     fun `larger text takes the room of the scene and a whole line for each button`() =
         forEachWindow(TextSize.LARGER) { window, layout ->
             assertFalse(layout.reservesSceneBehindTitle, window.name)
-            assertFalse(layout.putsButtonsSideBySide, window.name)
+            assertFalse(layout.putsButtonsSideBySide(isPartlyFolded = false), window.name)
             assertEquals(window.arrangement, layout.arrangement, window.name)
         }
 

@@ -203,6 +203,16 @@ Since Android 12 the system draws the launch screen from two theme attributes, w
 On older versions there is no launch screen: the window shows the plain background of the first screen while the application starts.
 The compatibility library that would show it there is TD8.
 
+### D25 - Polish
+
+These are the differences from the design that the check of every screen in every window led to.
+Over a scene the circle of Back takes `sceneBubble`, the color of the circles in the sky, because `card` is almost the color of the dark sky; the circle now has 1.85:1 and the arrow 6.6:1.
+A screen reader reads Back first, although the scrolling part starts at the same height.
+The rows of an information card keep 4 dp above and below their text, because in large text they ran into one another.
+On the capacity card the caption wraps beside the parcel, because on a phone 360 dp wide it touched the picture.
+Below a fold two buttons share a line, because in two lines they left 28 dp for the content.
+Changing the theme keeps the step, the answers, and the typed text, but not the focus of the field, because Android creates the activity again.
+
 ## 2. Contradiction resolution register
 
 Every contradiction accepted during the kickoff review is resolved here, consistent with brief section 16.
@@ -284,8 +294,8 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
-| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | Implemented; Block 11 checks the details |
-| 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Planned after Block 10 |
+| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | Implemented |
+| 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Implemented, except a partly folded device and a start on Android 11 or older, which have no device here |
 
 ## 5. Deferred work and triggers
 
@@ -316,18 +326,23 @@ IDs are not reused.
 
 ## 7. Notes for the next port of design 5.0
 
-These notes come from the Android port and are written before its polish, Block 11, so tablets, folding devices, and large text on the real screens are not checked yet.
+These notes come from the Android port and include its polish, Block 11.
+A partly folded screen was checked with a fold set by hand, not on a folding device.
 
 ### Where the design documents needed a decision
 
 The files are in `docs/design` of the iOS commit that D16 names.
-The last two rows were noticed only while writing these notes.
+The rows of Back in dark, the rows, the caption, the reading order, and the fold come from the polish.
 
 | File and section | What was unclear, incomplete, or wrong | What Android does |
 |---|---|---|
 | `DESIGN-SYSTEM.md` 5 and 6, `PORTING.md` 3 | Back is not in the component tables, and no document says where its circle stands, because on iOS it belongs to the system bar | The position was read from the pictures: the circle of 44 starts 16 from the leading safe edge and 2 below the upper one |
-| `DESIGN-SYSTEM.md` 2 and 9 | In dark, the circle of Back in `card` on `sceneSky` has a contrast of 1.01:1, so on Transport and Equipment only its arrow is visible, at 12.3:1 | The value is kept; Block 11 decides |
+| `DESIGN-SYSTEM.md` 2 and 9 | In dark, the circle of Back in `card` on `sceneSky` has a contrast of 1.01:1, so over every scene only its arrow is visible | Over a scene the circle takes `sceneBubble`, see D25 |
 | `DESIGN-SYSTEM.md` 6 | The text of a button may shrink to 75%, but nothing says what happens when it still does not fit | See D19 |
+| `DESIGN-SYSTEM.md` 6, `FeatureRow` and `SummaryRow` | The rows have a lowest height but no distance between them, so in large text they read as one paragraph; the iOS picture of large text shows it too | 4 above and below the text, see D25 |
+| `DESIGN-SYSTEM.md` 6, `HighlightCard` | In a window 360 wide the caption touches the parcel, and the narrowest width of the design is 375 | The caption wraps beside the parcel, and the card keeps its height |
+| `DESIGN-SYSTEM.md` 9 | The order in which a screen reader reads a screen is not described | Back, title, description, content, buttons |
+| `ADAPTIVE-LAYOUT.md` 6 | Below a fold two stacked buttons leave almost no room for the content | The two buttons share a line there |
 | `DESIGN-SYSTEM.md` 7 | The table gives `parcel` as 124 × 124, while its SVG file is 200 × 200 | The number of the table wins, see D18 |
 | `ADAPTIVE-LAYOUT.md` 3 | The side margins do not say whether an inset on that side is added to them | As in the iOS `ScreenLayout.swift`: the inset counts as a part of the margin, and only the rest is added |
 | `ADAPTIVE-LAYOUT.md` 5, steps 3 and 6 | The buttons always stay above the keyboard, but in a low window that leaves no room for the field | See D22 |
@@ -349,6 +364,7 @@ The last two rows were noticed only while writing these notes.
 | D22 | One plan before anything is drawn, a field that keeps its text and focus, the keyboard in a low window | Intrinsic heights, the activity that handles a resize, `androidx.window` |
 | D23 | All of it; only the script that reports a raw value differs | — |
 | D24 | — | All of it |
+| D25 | The color of Back over a scene, the reading order, the distance between rows, the caption that wraps, the buttons below a fold where the platform reports one | The focus after a change of theme |
 
 ### What cost the most time
 

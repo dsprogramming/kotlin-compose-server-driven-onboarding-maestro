@@ -296,14 +296,15 @@ The source is D16, and each step is one commit.
 
 This block starts when Block 10 works from the first screen to the last.
 
-- [ ] The seven screens and the loading screen are compared with the design in every arrangement, in light, dark, and large text.
-- [ ] The four arrangements are checked on a small phone, a phone on its side, a folding phone, and a tablet.
-- [ ] A partly folded device keeps every control clear of the fold.
-- [ ] Every option and every button can be reached at 130 and 200 percent text.
-- [ ] TalkBack reads every screen in a sensible order, and nothing announces a picture.
-- [ ] A right-to-left layout mirrors the scenes, the cards, and the Back control.
-- [ ] Resizing, turning, and changing the theme keep the step, the answers, and the text being typed.
-- [ ] The icon is checked in the launcher, round, square, and themed, and a start on Android 11 or older shows no white flash.
-- [ ] The circle of Back stands out from the dark sky behind the title.
-- [ ] All device tests and the six Maestro flows are green on the finished design.
-- [ ] Every difference from the pictures is either fixed or recorded with its reason.
+- [x] The seven screens are compared with the design in every arrangement in light, on a phone and a tablet in dark, and on a phone in large text; the loading screen has one arrangement.
+- [x] The four arrangements are checked in the windows of a small phone, a phone on its side, a folding phone, and a tablet.
+- [ ] A partly folded device keeps every control clear of the fold; the layout is checked with a fold set by hand, and a folding device is still to be tried.
+- [x] Every option and every button can be reached at 130 and 200 percent text.
+- [x] TalkBack moves through the screens in a sensible order and never stops at a picture; Service area shares its layout with Transport.
+- [x] A right-to-left layout mirrors the scenes, the cards, and the Back control.
+- [x] Resizing, turning, and changing the theme keep the step, the answers, and the text being typed.
+- [x] The icon is checked round, square, and as the single color of a themed icon.
+- [ ] A start on Android 11 or older shows no white flash.
+- [x] The circle of Back stands out from the dark sky behind the title.
+- [x] All device tests and the six Maestro flows are green on the finished design.
+- [x] Every difference from the pictures is either fixed or recorded with its reason.

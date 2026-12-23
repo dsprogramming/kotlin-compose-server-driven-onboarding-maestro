@@ -14,6 +14,10 @@ import io.routeready.designsystem.theme.Spacing
 /** The picture that shows, which is never more than one. */
 @Immutable
 internal sealed interface ShownPicture {
+    /** Whether the picture reaches the corner where the Back control stands. */
+    val isUnderBack: Boolean
+        get() = this is BesideControls || this is SceneAcrossTop || this is AcrossTop || this is BehindTitle
+
     data object None : ShownPicture
 
     /** The scene on the leading half, with the title over it. */

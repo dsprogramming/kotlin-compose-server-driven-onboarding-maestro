@@ -69,6 +69,7 @@ class ColorTokensTest {
                 "textPrimary on background" to (colors.textPrimary to colors.background),
                 "textPrimary on card" to (colors.textPrimary to colors.card),
                 "textPrimary on sceneSky" to (colors.textPrimary to colors.sceneSky),
+                "textPrimary on sceneBubble" to (colors.textPrimary to colors.sceneBubble),
                 "textSecondary on background" to (colors.textSecondary to colors.background),
                 "textSecondary on card" to (colors.textSecondary to colors.card),
                 "textSecondary on sceneSky" to (colors.textSecondary to colors.sceneSky),

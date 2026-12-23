@@ -11,7 +11,7 @@ The terms used in discussion map to the following places:
 
 | Test type | Actual location in this repository | Count | Runner |
 |---|---|---:|---|
-| Unit tests (JVM) | `app/src/test/kotlin`, `core/data/src/test/kotlin`, `core/designsystem/src/test/kotlin`, `core/domain/src/test/kotlin`, `composition/src/test/kotlin`, `core/navigation/src/test/kotlin`, `feature/onboarding/src/test/kotlin` | 156 | `./scripts/verify.sh` or Gradle `test` |
+| Unit tests (JVM) | `app/src/test/kotlin`, `core/data/src/test/kotlin`, `core/designsystem/src/test/kotlin`, `core/domain/src/test/kotlin`, `composition/src/test/kotlin`, `core/navigation/src/test/kotlin`, `feature/onboarding/src/test/kotlin` | 157 | `./scripts/verify.sh` or Gradle `test` |
 | Compose UI and Android instrumented tests | `app/src/androidTest/kotlin`, `core/navigation/src/androidTest/kotlin`, `feature/onboarding/src/androidTest/kotlin` | 17 | `./scripts/instrumented.sh` on an emulator |
 | Maestro smoke flows | `maestro/flows/*.yaml` | 6 | `./scripts/smoke.sh` on an emulator |
 | Shared Appium regression | Not in this repository; it lives in `routeready-mobile-e2e` | 15 shared journeys planned | External suite, planned for milestone M2 |
@@ -123,7 +123,7 @@ Missing green gutter triangles are a consequence of those unresolved imports, no
 | `feature:onboarding` | `OnboardingScreenTest`, `OnboardingJourneyTest`, `AccessibilityResilienceTest`, `TextContrastTest`, `OnboardingScaffoldTest` | 13 | Gating, validation, summary, completion, reordered flow, the visible Back control, dark mode, large text, text contrast, accessibility checks, and a scaffold that keeps text and focus in every window size. |
 
 That is seventeen instrumented tests in this repository.
-The JVM suites contain 156 tests, and six Maestro flows cover the built debug APK.
+The JVM suites contain 157 tests, and six Maestro flows cover the built debug APK.
 The counts include Android-only checks that are not expressed as iOS-style user journeys.
 See the behavior tables below for the mapping from behavior IDs to evidence.
 
@@ -268,15 +268,15 @@ The external suite is discussed in `routeready-mobile-e2e`; no Appium, TestNG, C
 
 [CI run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) passed on 2026-12-22 for commit `6e6cc06`.
 The run has 10 of the 17 device tests: the two in `TextContrastTest`, the three in `OnboardingScaffoldTest`, the Back journey, and the turn of the device were added after it and passed on a local emulator.
-It has 106 of the 156 JVM tests: the 38 in `core:designsystem` and the 12 of `ScreenPlanTest` were added after it and passed in the local fast gate on 2026-12-23.
+It has 106 of the 157 JVM tests: the 39 in `core:designsystem` and the 12 of `ScreenPlanTest` were added after it and passed in the local fast gate on 2026-12-23.
 
 | Suite | Count | Breakdown |
 |---|---:|---|
-| JVM tests | 156 | `core:domain` 47, `core:data` 23, `core:designsystem` 38, `feature:onboarding` 35, `composition` 6, `core:navigation` 4, `app` 3 |
+| JVM tests | 157 | `core:domain` 47, `core:data` 23, `core:designsystem` 39, `feature:onboarding` 35, `composition` 6, `core:navigation` 4, `app` 3 |
 | Device tests | 17 | `feature:onboarding` 13, `app` 3, `core:navigation` 1 |
 | Maestro flows | 6 | launch, happy path, area first, narrow hours, unsupported version, process death |
 | Hook checks | 27 | `scripts/test-hooks.mjs` |
-| Boundary rule classes | 5 | `scripts/check-boundaries.mjs --self-test` |
+| Boundary rule classes | 6 | `scripts/check-boundaries.mjs --self-test` |
 
 When a count changes, change it here, in the inventory above, and in the README results.
 

@@ -16,11 +16,15 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import io.routeready.designsystem.artwork.Icon
 import io.routeready.designsystem.theme.RouteReadyTheme
 import io.routeready.designsystem.theme.Size
 import io.routeready.designsystem.theme.Spacing
 import io.routeready.designsystem.theme.TextSize
+
+/** Keeps rows apart when their text is higher than the lowest height of a row. The design does not name it, because its rows never grow. */
+private val RowPadding = 4.dp
 
 /** One statement with an icon, used inside an [InfoCard]. */
 @Composable
@@ -29,7 +33,7 @@ fun FeatureRow(
     icon: Icon,
     modifier: Modifier = Modifier,
 ) = Row(
-    modifier = modifier.fillMaxWidth().heightIn(min = Size.featureRow),
+    modifier = modifier.fillMaxWidth().heightIn(min = Size.featureRow).padding(vertical = RowPadding),
     horizontalArrangement = Arrangement.spacedBy(Spacing.iconToLabel),
     verticalAlignment = Alignment.CenterVertically,
 ) {
@@ -63,7 +67,8 @@ fun SummaryRow(
                         val y = size.height - thickness / 2
                         drawLine(colors.divider, Offset(0f, y), Offset(size.width, y), thickness)
                     }
-                }.semantics(mergeDescendants = true) {},
+                }.padding(vertical = RowPadding)
+                .semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.spacedBy(Spacing.iconToLabelCompact),
         verticalAlignment = Alignment.CenterVertically,
     ) {

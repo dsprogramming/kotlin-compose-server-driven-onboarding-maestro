@@ -60,6 +60,7 @@ fun HighlightCard(
     value: @Composable () -> Unit,
 ) {
     val colors = RouteReadyTheme.colors
+    val showsIllustration = !TextSize.current.isAboveDefault
     Box(
         modifier =
             modifier
@@ -69,7 +70,7 @@ fun HighlightCard(
                 .background(colors.highlight),
         contentAlignment = Alignment.CenterStart,
     ) {
-        if (!TextSize.current.isAboveDefault) {
+        if (showsIllustration) {
             // The artwork stands on the lower edge of the card, so the empty strip under its wheels is cut off.
             IllustrationImage(
                 illustration = illustration,
@@ -81,7 +82,9 @@ fun HighlightCard(
                         .offset(y = illustration.size.height * EMPTY_STRIP),
             )
         }
-        Column(Modifier.padding(horizontal = Spacing.highlightCard, vertical = Spacing.cardRowsVertical)) {
+        // On a narrow phone the caption wraps beside the artwork, which the lowest height of the card has room for.
+        val end = if (showsIllustration) Spacing.betweenCards + illustration.size.width * (1 - EMPTY_SIDE) else Spacing.highlightCard
+        Column(Modifier.padding(start = Spacing.highlightCard, end = end).padding(vertical = Spacing.cardRowsVertical)) {
             Text(caption, color = colors.highlightSecondary, style = RouteReadyTheme.typography.cardCaption)
             CompositionLocalProvider(LocalContentColor provides colors.highlightText) {
                 ProvideTextStyle(RouteReadyTheme.typography.bigNumber, value)
@@ -92,6 +95,9 @@ fun HighlightCard(
 
 /** Share of the height of the parcel artwork that is empty below its wheels. */
 private const val EMPTY_STRIP = 0.09f
+
+/** Share of the width of the parcel artwork beside the parcel, less a little air between it and the words. */
+private const val EMPTY_SIDE = 0.15f
 
 /** Small print under a card. */
 @Composable

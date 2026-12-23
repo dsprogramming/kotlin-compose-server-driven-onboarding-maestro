@@ -1,6 +1,5 @@
 package io.routeready.designsystem.component
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -13,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
@@ -22,13 +22,20 @@ import io.routeready.designsystem.theme.RouteReadyTheme
 import io.routeready.designsystem.theme.Size
 import androidx.compose.material3.Icon as MaterialIcon
 
-/** The visible Back control: the circle of the design inside the 48 dp touch area of Android. */
+/**
+ * The visible Back control: the circle of the design inside the 48 dp touch area of Android.
+ *
+ * Over a scene the circle takes the color of the bubbles in the sky, because in dark the color of a card is almost the color of the sky.
+ * [isOverScene] is read only while drawing, so a new plan of the screen does not recompose the control.
+ */
 @Composable
 fun BackButton(
     contentDescription: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isOverScene: () -> Boolean = { false },
 ) {
+    val colors = RouteReadyTheme.colors
     val interactions = remember { MutableInteractionSource() }
     Box(
         modifier =
@@ -42,11 +49,11 @@ fun BackButton(
                 Modifier
                     .size(Size.minimumTouchTarget)
                     .clip(CircleShape)
-                    .background(RouteReadyTheme.colors.card)
+                    .drawBehind { drawRect(if (isOverScene()) colors.sceneBubble else colors.card) }
                     .indication(interactions, ripple()),
             contentAlignment = Alignment.Center,
         ) {
-            MaterialIcon(painterResource(Icon.BACK.drawable), contentDescription, tint = RouteReadyTheme.colors.textPrimary)
+            MaterialIcon(painterResource(Icon.BACK.drawable), contentDescription, tint = colors.textPrimary)
         }
     }
 }

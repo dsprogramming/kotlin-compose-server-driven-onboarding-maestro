@@ -98,8 +98,17 @@ data class ScreenLayout(
     val buttonsToSafeArea: Dp =
         if (arrangement == Arrangement.STACKED && isRoomy) 48.dp else Spacing.buttonsToSafeArea
 
-    /** Whether two buttons share a line. Half a line is too narrow for a title in larger text. */
-    val putsButtonsSideBySide: Boolean = arrangement == Arrangement.SHORT_COLUMN && !textSize.isAboveDefault
+    /**
+     * Whether two buttons share a line. Half a line of a short column is too narrow for a title in larger text.
+     *
+     * While the device [isPartlyFolded] the controls have only the part below the fold, where two lines of buttons would hide the content.
+     */
+    fun putsButtonsSideBySide(isPartlyFolded: Boolean): Boolean =
+        when (arrangement) {
+            Arrangement.SHORT_COLUMN -> !textSize.isAboveDefault
+            Arrangement.STACKED -> isPartlyFolded
+            Arrangement.COLUMN, Arrangement.SPLIT -> false
+        }
 
     /** Whether a title leaves room for a scene behind it. In larger text the words would run into its subject. */
     val reservesSceneBehindTitle: Boolean = arrangement == Arrangement.COLUMN && !textSize.isAboveDefault

@@ -108,6 +108,8 @@ class ScreenPlanTest {
 
         assertEquals(ShownPicture.BehindTitle, fitting.picture)
         assertEquals(ShownPicture.None, scrolling.picture)
+        assertTrue(fitting.picture.isUnderBack)
+        assertFalse(scrolling.picture.isUnderBack)
         assertEquals(fitting.contentTop, scrolling.contentTop)
         assertEquals(112.dp, picture.titleEnd(fitting.layout))
     }
@@ -132,6 +134,7 @@ class ScreenPlanTest {
             val tall = plan(picture, ScreenGeometry(DpSize(834.dp, 1210.dp)))
 
             assertEquals(ShownPicture.BesideControls, wide.picture)
+            assertTrue(wide.picture.isUnderBack && tall.picture.isUnderBack)
             assertTrue(tall.picture is ShownPicture.SceneAcrossTop, "$inColumn shows ${tall.picture}")
         }
     }

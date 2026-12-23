@@ -2,8 +2,11 @@ package io.routeready.feature.onboarding
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DarkMode
 import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
@@ -156,7 +159,11 @@ class OnboardingJourneyTest {
         clickPrimary()
         waitForScreen(OnboardingTestTags.SCREEN_EQUIPMENT_READINESS)
 
-        composeRule.onNodeWithContentDescription("Back").performClick()
+        // A screen reader reads Back before the title, although the scrolling part starts at the same height.
+        composeRule
+            .onNodeWithContentDescription("Back")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.TraversalIndex, -1f))
+            .performClick()
 
         waitForScreen(OnboardingTestTags.SCREEN_TRANSPORT_MODE)
         composeRule.onNodeWithTag(OnboardingTestTags.option(1)).assertIsSelected()

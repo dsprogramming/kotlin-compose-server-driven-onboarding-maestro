@@ -23,6 +23,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.DpSize
 import io.routeready.designsystem.artwork.IllustrationImage
 import io.routeready.designsystem.component.BackButton
@@ -81,8 +82,18 @@ internal fun OnboardingScaffold(
                             content = content,
                         )
                     },
-                    { ScreenButtons(layout.putsButtonsSideBySide, buttons) },
-                    { onBack?.let { BackButton("Back", onClick = it) } },
+                    { ScreenButtons(layout.putsButtonsSideBySide(isPartlyFolded = fold != null), buttons) },
+                    {
+                        onBack?.let {
+                            // The scrolling part starts beside Back, so without an index a screen reader would come to Back after the content.
+                            BackButton(
+                                contentDescription = "Back",
+                                onClick = it,
+                                modifier = Modifier.semantics { traversalIndex = -1f },
+                                isOverScene = { plan?.picture?.isUnderBack == true },
+                            )
+                        }
+                    },
                 ),
             measurePolicy =
                 remember(layout, picture, density, covered, fold) {
