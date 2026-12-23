@@ -166,3 +166,23 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [ ] ktlint, Android Lint, boundary checks, all JVM tests, the debug override check, and both builds pass locally.
 - [ ] The relevant fast gate is green in CI before Block 2 is called complete.
 - [ ] No API, UI, coordinator, Maestro, or Appium evidence is claimed in Block 2.
+
+## Block 3 — Navigation and coordinator
+
+- [ ] `:core:navigation` exposes a router seam with set-root, push, pop, pop-to-root, and top-index reporting.
+- [ ] `NavigationScreen` hides Navigation 3 types from the feature while remaining a `NavKey`.
+- [ ] `Navigation3Router` renders the stack through `NavDisplay`, delegates Back, and reports indices after each mutation.
+- [ ] The router seam is tested without Android, and the Navigation 3 adapter has a Compose instrumented test.
+- [ ] The coordinator owns the loading task, definition, flow, configuration, screen identities, and screen stack.
+- [ ] A completed load replaces loading with Welcome; a stale load after a second start cannot install its screen.
+- [ ] Stale screen callbacks, stale navigation requests, and repeated finish callbacks are inert.
+- [ ] A router top-index report rewinds the flow cursor and trims the screen stack while keeping answers.
+- [ ] Requested previous-step and first-step navigation converge on the router report path.
+- [ ] Finishing the summary replaces the stack with completion and calls `onFinish` once.
+- [ ] Plan another week starts one fresh plan from Welcome and discards every answer.
+- [ ] Stopping the coordinator cancels its load and disarms completion and screen callbacks.
+- [ ] All 16 coordinator/completion tests and 4 router-seam tests pass on the JVM.
+- [ ] The Navigation 3 adapter instrumented test compiles and runs through `scripts/instrumented.sh` on the emulator.
+- [ ] ktlint, Android Lint, boundary checks, all JVM tests, override check, and both builds pass locally.
+- [ ] The relevant fast gate and emulator job are green in CI before Block 3 is called complete.
+- [ ] No screen UI, view-model, Maestro, or Appium evidence is claimed in Block 3.

@@ -27,7 +27,7 @@ fi
 
 "$ADB" wait-for-device
 
-./gradlew --console=plain :app:connectedDebugAndroidTest
+./gradlew --console=plain connectedDebugAndroidTest
 status=$?
 
 if [ "$status" -ne 0 ]; then

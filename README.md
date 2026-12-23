@@ -10,7 +10,8 @@ Block 0a is complete and its fast gate passed in GitHub Actions.
 Block 0b is complete: its one-screen launch smoke passed on the API 36.1 emulator in GitHub Actions.
 Block 1 adds the pure domain layer and 47 JVM tests; its fast-gate result is pending.
 Block 2 adds the bundled data pipeline, compiled fallback, 23 data tests, and 6 debug-override tests; its CI result is pending.
-Product screens and navigation are not implemented yet, and screen or end-to-end coverage remains planned.
+Block 3 adds the navigation seam, Navigation 3 adapter, coordinator, and 20 JVM tests; the adapter instrumented test awaits CI.
+Product screens and real composition wiring are not implemented yet, and screen or end-to-end coverage remains planned.
 
 The repository foundation now contains:
 
@@ -23,6 +24,7 @@ The repository foundation now contains:
 - the API 36.1 x86_64 emulator job with a cached AVD and KVM;
 - the Block 1 domain layer with flow validation, session transitions, weekly-hours parsing, and exact `BigDecimal` capacity;
 - the Block 2 data layer with byte-identical iOS assets, lossless JSON mapping, atomic fallback, and a debug-only Base64 extras reader;
+- the Block 3 navigation seam, Navigation 3 adapter, coordinator, and completion lifecycle;
 - reconciled decisions, architecture, configuration, type ownership, testing, workflow, and delivery documents;
 - the GitHub Actions fast gate and emulator smoke job.
 
@@ -88,7 +90,7 @@ Android writes no native end-to-end journeys.
 The 15 shared journeys and the Android-only rows are recorded in [docs/TESTING.md](docs/TESTING.md), with shared-suite coverage explicitly marked as planned for roadmap milestone M2.
 B19 claims Accessibility Test Framework coverage plus the B15 font-scale and display-size tests; truncation inspection and TalkBack are manual checks.
 
-The gate has three manifest contract tests, 47 domain unit tests, 23 data tests, 6 debug-override tests, one instrumented launch smoke test, and the hook and boundary tests.
+The gate has three manifest contract tests, 47 domain tests, 23 data tests, 6 debug-override tests, 16 coordinator/completion tests, 4 router-seam tests, one instrumented launch smoke test, and the hook and boundary tests.
 Later UI, mapping, coordinator, and platform tests remain planned.
 
 ## Commands
@@ -136,7 +138,7 @@ The local `PORTING-BRIEF.md` is ignored and never committed.
 
 ## What is missing
 
-- Navigation, coordinator, screens, and real composition code.
+- Screens and real composition wiring.
 - Remaining unit tests and Compose/instrumented tests.
 - The pinned Maestro foundation from Block 5.
 - Accessibility and resilience work from Block 7.
