@@ -3,6 +3,12 @@
 All notable changes to RouteReady for Android are recorded here.
 The format follows Keep a Changelog, and versions follow the iOS-derived release names.
 
+## [Unreleased]
+
+### Added
+
+- Design 5.0 tokens with the Nunito font: colors in light and dark, text styles, distances, radii, and sizes.
+
 ## [0.0.2] - 2026-12-22
 
 ### Added

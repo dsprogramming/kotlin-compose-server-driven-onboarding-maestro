@@ -2,6 +2,7 @@
 
 This document records the current design so future changes do not silently replace earlier trade-offs.
 The behavioral specification is the iOS repository at tag `v0.0.2`, commit `928daea36764587d212706dd91d17451ac7dbf2e`.
+The appearance and the layout follow design 5.0 at iOS commit `ee457a22bb0d49bc995907800dbf8112efa4bbe0`, as D16 records.
 The planned `routeready-spec` 1.0.0 has identical content and replaces that reference when it is tagged.
 The web port and the platform roadmap are references, not product specifications.
 
@@ -20,7 +21,7 @@ The trigger for those artifacts is the existence of a tagged `routeready-spec` 1
 Use Kotlin, Jetpack Compose, Material 3, and a JDK 17 toolchain.
 Pin AGP 9.5.3, Gradle 9.9.4, Kotlin 2.5.0, Compose BOM 2026.12.00, compileSdk 37.2, targetSdk 37, and minSdk 26.
 The verified source and date for each version is in section 3.
-Material 3 owns the visual style; the layout hierarchy and spacing follow the iOS screen structure without imitating UIKit controls.
+Design 5.0 owns the visual style, as D16 and D17 record; Material 3 supplies the behavior of the controls without imitating UIKit.
 
 ### D3 - Module ownership
 
@@ -126,6 +127,26 @@ The emulator job downloads the `android-36.1;google_apis;x86_64` system image fr
 The locally installed API 36.1 and 37.0 AVDs are arm64 Google Play images and cannot serve as the Linux KVM image.
 API 37.0 becomes a second CI target after the Block 0b gate is green.
 
+### D16 - Design source
+
+Design 5.0 is a new appearance of the same flow.
+Its source is the iOS repository at commit `ee457a22bb0d49bc995907800dbf8112efa4bbe0`: `docs/design` for the rules and values, and `LocalPackages/DesignSystem` for the vector files.
+Only the appearance and the layout come from that commit; behavior, copy, validation, and test identifiers stay with `v0.0.2`.
+When a picture and a number disagree, the number wins.
+The order of work is the one in `docs/design/PORTING.md` of that commit, with one commit per step.
+
+### D17 - Design tokens and font
+
+The tokens live in the `theme` package of `:core:designsystem`, under the names the design gives them.
+Screens read them through `RouteReadyTheme`, and Material components read the same colors through the mapped Material roles.
+The appearance follows the system configuration only, because the night illustrations do too, so colors and pictures cannot disagree.
+Dynamic color stays off.
+The font is Nunito, the stand-in the design names for SF Pro Rounded, as one bundled variable font file with weights 400, 700, and 800.
+Bundling it needs no network and no Google Play services.
+The person approved the download, and the SIL Open Font License 1.1 ships beside the font in `core/designsystem/licenses/Nunito-OFL.txt`.
+A press keeps the native ripple instead of a lower opacity, because the design leaves touch, focus, and hover feedback to the platform.
+Until the screens move to the new components, the earlier theme and controls stay in the root package of the module.
+
 ## 2. Contradiction resolution register
 
 Every contradiction accepted during the kickoff review is resolved here, consistent with brief section 16.
@@ -152,6 +173,7 @@ Every contradiction accepted during the kickoff review is resolved here, consist
 - The prototype's hard-coded flow, ` :)` title, `allowBackup="true"`, missing test tags, manual `BackHandler`, and `remember`-owned state are not ported.
 - The approved `prototype/` move keeps the throwaway source outside Gradle until Block 0b deletes it.
 - The missing `routeready-spec` is a deferred trigger, not a Block 0a artifact.
+- "Later iOS commits are not the specification" now covers behavior, copy, and identifiers only; D16 names one later commit for the appearance.
 - The web port's B1 to B18 wording and its D21 axe exemption do not override the Android B1 to B19 contract.
 
 ## 3. Version verification
@@ -182,6 +204,7 @@ The Gradle build then verified the selected set together.
 | ktlint CLI | 1.8.0 | Maven Central metadata latest. |
 | ktlint Gradle plugin | 15.0.1 | Gradle Plugin Portal metadata latest. |
 | Android SDK / JDK / Node used locally | SDK 37.2, JDK 17.0.18, Node 24.24.0 | Local toolchain checks; `.nvmrc` pins Node and the JDK toolchain is 17. |
+| Nunito variable font | 3.602 | Checked on 2026-12-23: `ofl/nunito` in <https://github.com/google/fonts> at commit `8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5`, SHA-256 `bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207`. |
 | GitHub Actions pins | checkout v7, setup-node v6, upload-artifact v7 | GitHub API tag-to-commit lookups on 2026-12-21 matched the pinned commit SHAs. |
 | Emulator job actions | cache v6.1.0, android-emulator-runner v2.38.0 | GitHub API tag-to-commit lookups on 2026-12-21 gave `55cc8345863c7cc4c66a329aec7e433d2d1c52a9` and `a421e43855164a8197daf9d8d40fe71c6996bb0d`; the action declares the API-level, target, arch, cache, and script inputs used. |
 
@@ -205,6 +228,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
+| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens are implemented |
 
 ## 5. Deferred work and triggers
 
@@ -215,6 +239,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | TD3 | Localization | A second supported locale or copy-management workflow exists. |
 | TD4 | Analytics | Events, consent, and data-retention requirements are defined. |
 | TD6 | Production forecasting | Historical operational data and an accuracy target exist. |
+| TD7 | Compose Styles API for the design system components; it is experimental in Compose 1.13 | The API is stable and Material 3 components adopt it. |
 | Spec parity | `spec.lock`, `docs/behavior-coverage.json`, identifier parity check, fixture checksums | `routeready-spec` 1.0.0 is tagged. |
 | Shared Appium regression | Java 25, Appium java-client 11, JUnit 6-compatible platform, Allure in `routeready-mobile-e2e` | After the first Android release, roadmap milestone M2. |
 

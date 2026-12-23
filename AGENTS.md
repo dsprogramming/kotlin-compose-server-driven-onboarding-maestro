@@ -12,7 +12,10 @@ It is a six-step, configuration-driven onboarding flow for independent couriers,
 It has no backend, accounts, analytics, persistence, or network calls.
 
 - The behavioral specification is the iOS repository at tag `v0.0.2`, commit `928daea36764587d212706dd91d17451ac7dbf2e`.
-- Read iOS only with `git -C ../RouteReady show v0.0.2:<path>`; later iOS commits are not the specification.
+- Read iOS only with `git -C ../RouteReady show <tag or commit>:<path>`, and never change that repository or switch its branch.
+- Behavior, copy, validation, and test identifiers come only from `v0.0.2`; later iOS commits are not their specification.
+- Appearance and layout come from design 5.0 at iOS commit `ee457a22bb0d49bc995907800dbf8112efa4bbe0`, in `docs/design` and `LocalPackages/DesignSystem`.
+- When a design picture and a number disagree, the number wins.
 - The web port is a worked example, not the product specification.
 - The cross-platform roadmap supplies only the decisions that apply to Android.
 - The iOS, web, and roadmap folders are read-only references and are never modified from this repository.
@@ -98,7 +101,7 @@ It has no backend, accounts, analytics, persistence, or network calls.
 - `:feature:onboarding` owns screens, view models, and the coordinator.
 - `:core:domain` is pure Kotlin/JVM and owns product rules.
 - `:core:data` owns assets, lossless JSON, mapping, loading, fallback, and the override port.
-- `:core:designsystem` owns the Material 3 theme and shared presentation primitives.
+- `:core:designsystem` owns the design tokens, their Material 3 roles, and shared presentation primitives.
 - `:core:navigation` owns the navigation seam and back-stack contract.
 - `:core:testtags` is pure Kotlin/JVM and owns the identifier constants.
 - `build-logic` is an included build of convention plugins.

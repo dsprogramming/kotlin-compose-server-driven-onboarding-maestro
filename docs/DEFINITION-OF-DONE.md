@@ -270,3 +270,24 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [ ] The release check names the local gate, emulator checks, tag, release assets, attestation, and installation.
 - [ ] The first release is tagged after the gate passes, and its APK installs and completes the flow.
 - [ ] Every remaining gap is recorded plainly rather than described as complete.
+
+## Block 10 — Design 5.0
+
+The source is D16, and each step is one commit.
+
+- [x] `AGENTS.md` and D16 name the design commit and limit it to the appearance and the layout.
+- [x] Every color, text style, distance, radius, and size has the name and value of the design, and a JVM test compares them in light and dark.
+- [x] A JVM test keeps text at 4.5:1 and graphics at 3:1 in both appearances.
+- [ ] Every icon and illustration is a vector drawable, and a test finds each file in light and dark.
+- [ ] Every component has a preview of each state in light, dark, and large text.
+- [ ] Six scene subjects look right in a wide, a tall, and a low area.
+- [ ] The screen plan is a pure function, and JVM tests cover the four arrangements, the limits of every picture, and the fold.
+- [ ] The scaffold measures and places a screen in one layout pass, without writing a measured size to state.
+- [ ] A device test proves that a window that changes size keeps the step, the text, and the focus.
+- [ ] No screen states a raw color, size, or distance, and the boundary guard detects one that does.
+- [ ] The behavior tests keep their assertions, inputs, and identifiers; only the scroll helper changes.
+- [ ] A visible Back control sends the existing previous-step request, and a journey goes back and sees its answers.
+- [ ] The seven screens and the loading screen are compared with the design in every arrangement, in light, dark, and large text.
+- [ ] The app icon and the launch screen show in light and dark, before and after Android 12.
+- [ ] `docs/TESTING.md`, `docs/TYPE-GRAPH.md`, the README screenshots, and the changelog describe the new design.
+- [ ] The fast gate, the device tests, and the Maestro flows are green before Block 10 is complete.
