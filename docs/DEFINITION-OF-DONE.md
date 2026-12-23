@@ -288,9 +288,9 @@ The source is D16, and each step is one commit.
 - [x] The behavior tests keep their assertions, inputs, and identifiers; only the scroll helper changes.
 - [x] A visible Back control sends the existing previous-step request, and a journey goes back and sees its answers.
 - [x] The seven screens and the loading screen work and match the design on one phone, in light and dark; Block 11 checks the rest.
-- [ ] The app icon and the launch screen show in light and dark, before and after Android 12.
-- [ ] `docs/TESTING.md`, `docs/TYPE-GRAPH.md`, the README screenshots, and the changelog describe the new design.
-- [ ] The fast gate and the tests of the changed parts are green before Block 10 is complete.
+- [x] The app icon follows design 5.0, and since Android 12 the launch screen shows it in light and dark; older versions show a plain background.
+- [x] `docs/TESTING.md`, `docs/TYPE-GRAPH.md`, the README screenshots, and the changelog describe the new design.
+- [x] The fast gate and the tests of the changed parts are green before Block 10 is complete.
 
 ## Block 11 — Polish
 
@@ -303,6 +303,7 @@ This block starts when Block 10 works from the first screen to the last.
 - [ ] TalkBack reads every screen in a sensible order, and nothing announces a picture.
 - [ ] A right-to-left layout mirrors the scenes, the cards, and the Back control.
 - [ ] Resizing, turning, and changing the theme keep the step, the answers, and the text being typed.
+- [ ] The icon is checked in the launcher, round, square, and themed, and a start on Android 11 or older shows no white flash.
 - [ ] The circle of Back stands out from the dark sky behind the title.
 - [ ] All device tests and the six Maestro flows are green on the finished design.
 - [ ] Every difference from the pictures is either fixed or recorded with its reason.

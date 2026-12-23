@@ -14,6 +14,7 @@ The format follows Keep a Changelog, and versions follow the iOS-derived release
 - Design 5.0 screen plan: four arrangements for phones, folding phones, and tablets, decided by a pure function.
 - Design 5.0 screen scaffold, which keeps the typed text and its focus when the window changes size.
 - A visible Back control on every step after Welcome.
+- A new app icon with a themed version, and a launch screen since Android 12.
 
 ### Changed
 

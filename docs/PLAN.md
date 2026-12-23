@@ -196,6 +196,13 @@ The visible Back control sends the existing previous-step request, so it follows
 The words, the inputs, and the test identifiers did not change; the bullet and the separators between the choices gave way to icons.
 Fixed buttons are no longer part of the scrolling content, so the device tests scroll to a node only when something around it scrolls.
 
+### D24 - Icon and launch screen
+
+The launcher icon has three layers: the parcel of the design in the circle of 66 dp that every launcher shape shows, the `launchBackground` color, and one plain shape for themed icons.
+Since Android 12 the system draws the launch screen from two theme attributes, with the same parcel on the same color, so no library is needed.
+On older versions there is no launch screen: the window shows the plain background of the first screen while the application starts.
+The compatibility library that would show it there is TD8.
+
 ## 2. Contradiction resolution register
 
 Every contradiction accepted during the kickoff review is resolved here, consistent with brief section 16.
@@ -277,7 +284,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
-| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens, the artwork, the components, the scenes, the screen plan, the scaffold, and the screens are implemented |
+| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | Implemented; Block 11 checks the details |
 | 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Planned after Block 10 |
 
 ## 5. Deferred work and triggers
@@ -290,6 +297,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | TD4 | Analytics | Events, consent, and data-retention requirements are defined. |
 | TD6 | Production forecasting | Historical operational data and an accuracy target exist. |
 | TD7 | Compose Styles API for the design system components; it is experimental in Compose 1.13 | The API is stable and Material 3 components adopt it. |
+| TD8 | One launch screen on every version from Android 8, with `androidx.core:core-splashscreen`; 1.2.0 is the latest stable version on 2026-12-23, takes 42 KB, and brings `appcompat-resources` 1.7.0 | The launch on Android 8 to 11 matters enough for one more dependency. |
 | Spec parity | `spec.lock`, `docs/behavior-coverage.json`, identifier parity check, fixture checksums | `routeready-spec` 1.0.0 is tagged. |
 | Shared Appium regression | Java 25, Appium java-client 11, JUnit 6-compatible platform, Allure in `routeready-mobile-e2e` | After the first Android release, roadmap milestone M2. |
 

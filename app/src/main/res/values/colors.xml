@@ -1,3 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#007AFF</color>
+    <!-- Behind the icon, in the launcher and while the application starts. -->
+    <color name="launch_background">#0B6E69</color>
+    <color name="launcher_wheel">#12302E</color>
+    <!-- The screen background of the design, so nothing flashes before the first screen. -->
+    <color name="window_background">#E9F5F3</color>
 </resources>

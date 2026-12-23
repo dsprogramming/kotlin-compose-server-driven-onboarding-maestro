@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Behind the icon, in the launcher and while the application starts. -->
+    <color name="launch_background">#0D2422</color>
+    <color name="launcher_wheel">#2F6F67</color>
+    <!-- The screen background of the design, so nothing flashes before the first screen. -->
+    <color name="window_background">#0D2422</color>
+</resources>

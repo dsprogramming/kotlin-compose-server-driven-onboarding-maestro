@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One shape for themed icons: the launcher takes only its outline and adds its own colors. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.366"
+        android:scaleY="0.366"
+        android:translateX="15.94"
+        android:translateY="14.84">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M64,32H86V60Q86,70 96,70H112Q122,70 122,60V32H144A28,28 0,0 1,172 60V122A28,28 0,0 1,144 150H64A28,28 0,0 1,36 122V60A28,28 0,0 1,64 32zM69.5,90a8.5,8.5 0,1 1,17.0 0a8.5,8.5 0,1 1,-17.0 0zM121.5,90a8.5,8.5 0,1 1,17.0 0a8.5,8.5 0,1 1,-17.0 0zM88.6,103.2Q104,121.8 119.4,103.2A3.25,3.25 0,0 0,114.6 98.8Q104,110.2 93.4,98.8A3.25,3.25 0,0 0,88.6 103.2z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M92,32H116V60Q116,64 112,64H96Q92,64 92,60z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M49.6,154A22,22 0,1 0,90.4 154zM63,164a7,7 0,1 1,14 0a7,7 0,1 1,-14 0z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M117.6,154A22,22 0,1 0,158.4 154zM131,164a7,7 0,1 1,14 0a7,7 0,1 1,-14 0z" />
+    </group>
+</vector>
