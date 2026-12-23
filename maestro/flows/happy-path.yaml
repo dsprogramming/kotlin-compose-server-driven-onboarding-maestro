@@ -35,6 +35,11 @@ tags:
     id: onboarding.option.1
 - tapOn:
     id: onboarding.option.2
+# On a low screen the last item starts below the visible part.
+- scrollUntilVisible:
+    element:
+      id: onboarding.option.3
+    direction: DOWN
 - tapOn:
     id: onboarding.option.3
 - tapOn:

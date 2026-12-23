@@ -305,7 +305,7 @@ This block starts when Block 10 works from the first screen to the last.
 - [x] A right-to-left layout mirrors the scenes, the cards, and the Back control.
 - [x] Resizing, turning, and changing the theme keep the step, the answers, and the text being typed.
 - [x] The icon is checked round, square, and as the single color of a themed icon.
-- [ ] A start on Android 11 or older shows no white flash.
+- [x] A start on Android 11 or older shows no white flash; checked frame by frame on Android 8, in light and dark.
 - [x] The circle of Back stands out from the dark sky behind the title.
 - [x] All device tests and the six Maestro flows are green on the finished design.
 - [x] Every difference from the pictures is either fixed or recorded with its reason.

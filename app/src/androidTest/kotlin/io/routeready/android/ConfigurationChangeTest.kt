@@ -2,6 +2,8 @@ package io.routeready.android
 
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsOn
@@ -14,6 +16,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import org.junit.Assert.assertSame
 import org.junit.Rule
@@ -50,6 +53,7 @@ class ConfigurationChangeTest {
         waitForTag("onboarding.screen.weeklyHours")
         composeRule.onNode(hasSetTextAction()).performClick()
         composeRule.onNode(hasSetTextAction()).performTextInput("24")
+        composeRule.onNode(hasSetTextAction()).assertTextContains("24")
         val before = composeRule.activity
 
         composeRule.runOnUiThread { before.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
@@ -73,10 +77,10 @@ class ConfigurationChangeTest {
         composeRule.onNodeWithTag("onboarding.option.0").performClick()
         composeRule.onNodeWithTag("onboarding.primaryAction").performClick()
         waitForTag("onboarding.screen.equipmentReadiness")
-        composeRule.onNodeWithTag("onboarding.option.0").performClick()
-        composeRule.onNodeWithTag("onboarding.option.1").performClick()
-        composeRule.onNodeWithTag("onboarding.option.2").performClick()
-        composeRule.onNodeWithTag("onboarding.option.3").performClick()
+        // On a low screen the last item starts below the visible part.
+        for (item in 0..3) {
+            composeRule.onNodeWithTag("onboarding.option.$item").performScrollTo().performClick()
+        }
         composeRule.onNodeWithTag("onboarding.primaryAction").performClick()
         waitForTag("onboarding.screen.serviceArea")
     }
@@ -92,6 +96,12 @@ class ConfigurationChangeTest {
         composeRule.waitUntil(5_000) {
             composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag(tag).assertIsDisplayed()
+        composeRule.onNodeWithTag(tag).scrollToIfPossible().assertIsDisplayed()
+    }
+
+    /** A step keeps its scroll position, so on a low screen its title may be above the visible part; on a wide screen the title does not scroll. */
+    private fun SemanticsNodeInteraction.scrollToIfPossible(): SemanticsNodeInteraction {
+        val scrolls = generateSequence(fetchSemanticsNode().parent) { it.parent }.any { SemanticsActions.ScrollBy in it.config }
+        return if (scrolls) performScrollTo() else this
     }
 }

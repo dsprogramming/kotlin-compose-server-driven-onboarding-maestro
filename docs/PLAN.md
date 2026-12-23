@@ -296,7 +296,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
 | 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | Implemented |
-| 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Implemented, except a start on Android 11 or older, which has no device here |
+| 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Implemented |
 
 ## 5. Deferred work and triggers
 

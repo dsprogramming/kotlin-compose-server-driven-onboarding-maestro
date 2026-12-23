@@ -239,7 +239,7 @@ The full design is in [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
 
 Evidence: [CI run 51395898884](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51395898884) on 2026-12-23, commit `4464d18`.
 The run has every JVM test, device test, and Maestro flow in the table.
-On 2026-12-23 the device tests and the flows also passed on three local emulators: a phone and a folding device with Android 16, and a tablet with Android 17.
+On 2026-12-23 the device tests and the flows also passed on four local emulators: a phone with Android 8, the oldest supported version, a phone and a folding device with Android 16, and a tablet with Android 17.
 CI runs the fast gate and then the emulator job on every pull request and every push to `main`.
 Coverage percentage is not measured on purpose: the [behavior table](docs/TESTING.md#2-behavior-coverage) shows what is proven and what is not.
 
