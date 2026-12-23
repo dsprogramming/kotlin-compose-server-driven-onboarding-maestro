@@ -53,6 +53,22 @@ internal fun uiJourneyDefinition(): OnboardingDefinition =
         config = onboardingConfig(),
     )
 
+internal fun uiReorderedDefinition(): OnboardingDefinition =
+    OnboardingDefinition(
+        flow =
+            OnboardingFlowValidator().validate(
+                listOf(
+                    step("welcome", OnboardingStepKind.Welcome),
+                    step("area", OnboardingStepKind.ServiceArea(ServiceArea.entries)),
+                    step("transport", OnboardingStepKind.TransportMode(TransportMode.entries)),
+                    step("equipment", OnboardingStepKind.EquipmentReadiness),
+                    step("hours", OnboardingStepKind.WeeklyHours),
+                    step("summary", OnboardingStepKind.CapacitySummary),
+                ),
+            ),
+        config = onboardingConfig(),
+    )
+
 private fun step(
     id: String,
     kind: OnboardingStepKind,

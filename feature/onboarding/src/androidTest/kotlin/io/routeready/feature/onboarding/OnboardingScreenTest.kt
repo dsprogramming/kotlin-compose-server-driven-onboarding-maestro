@@ -35,7 +35,7 @@ class OnboardingScreenTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun `choice screens keep Continue disabled until an option is selected`() {
+    fun choiceScreensKeepContinueDisabledUntilAnOptionIsSelected() {
         val outputs = mutableListOf<TransportMode>()
         val model = ChoiceViewModel(TransportMode.entries, null) { outputs.add(it) }
         composeRule.setContent { TransportModeScreen(model) }
@@ -53,7 +53,7 @@ class OnboardingScreenTest {
     }
 
     @Test
-    fun `equipment Continue unlocks only after every requirement is confirmed`() {
+    fun equipmentContinueUnlocksOnlyAfterEveryRequirementIsConfirmed() {
         val configuration = equipmentConfiguration()
         val outputs = mutableListOf<EquipmentReadiness>()
         val model =
@@ -84,7 +84,7 @@ class OnboardingScreenTest {
     }
 
     @Test
-    fun `invalid weekly hours show domain copy and can be corrected`() {
+    fun invalidWeeklyHoursShowDomainCopyAndCanBeCorrected() {
         val outputs = mutableListOf<WeeklyHours>()
         val model =
             WeeklyHoursViewModel(
@@ -107,7 +107,7 @@ class OnboardingScreenTest {
     }
 
     @Test
-    fun `the summary shows the estimate and reaches both actions`() {
+    fun theSummaryShowsTheEstimateAndReachesBothActions() {
         val session =
             OnboardingSession(
                 transportMode = TransportMode.BICYCLE,

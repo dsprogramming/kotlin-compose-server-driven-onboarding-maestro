@@ -28,7 +28,7 @@ class OnboardingJourneyTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun `the bundled flow reaches completion and Plan another week starts over`() {
+    fun theBundledFlowReachesCompletionAndPlanAnotherWeekStartsOver() {
         val router = Navigation3Router()
         val factory = OnboardingStepFactory(OnboardingDependencies(Locale.US))
         val scope = CoroutineScope(Dispatchers.Main.immediate + SupervisorJob())
@@ -78,6 +78,44 @@ class OnboardingJourneyTest {
         clickPrimary()
 
         waitForScreen(OnboardingTestTags.SCREEN_WELCOME)
+        coordinator.stop()
+    }
+
+    @Test
+    fun aConfiguredFlowCanReorderTheMiddleSteps() {
+        val router = Navigation3Router()
+        val factory = OnboardingStepFactory(OnboardingDependencies(Locale.US))
+        val scope = CoroutineScope(Dispatchers.Main.immediate + SupervisorJob())
+        val coordinator =
+            OnboardingCoordinator(
+                router = router,
+                loadOnboarding = LoadOnboardingUseCase(StaticDefinitionProvider(uiReorderedDefinition())),
+                makeLoadingScreen = factory::makeLoadingScreen,
+                makeScreen = factory::makeScreen,
+                makeCompletionScreen = factory::makeCompletionScreen,
+                onFinish = {},
+                scope = scope,
+            )
+        composeRule.setContent { router.Host(Modifier.fillMaxSize()) }
+        composeRule.runOnIdle { coordinator.start() }
+
+        waitForScreen(OnboardingTestTags.SCREEN_WELCOME)
+        clickPrimary()
+        waitForScreen(OnboardingTestTags.SCREEN_SERVICE_AREA)
+        composeRule.onNodeWithTag(OnboardingTestTags.option(0)).performClick()
+        clickPrimary()
+        waitForScreen(OnboardingTestTags.SCREEN_TRANSPORT_MODE)
+        composeRule.onNodeWithTag(OnboardingTestTags.option(0)).performClick()
+        clickPrimary()
+        waitForScreen(OnboardingTestTags.SCREEN_EQUIPMENT_READINESS)
+        composeRule.onNodeWithTag(OnboardingTestTags.option(0)).performClick()
+        composeRule.onNodeWithTag(OnboardingTestTags.option(1)).performClick()
+        clickPrimary()
+        waitForScreen(OnboardingTestTags.SCREEN_WEEKLY_HOURS)
+        composeRule.onNode(hasSetTextAction()).performTextReplacement("20")
+        clickPrimary()
+        waitForScreen(OnboardingTestTags.SCREEN_CAPACITY_SUMMARY)
+        composeRule.onNodeWithTag(OnboardingTestTags.CAPACITY_ESTIMATE).assertTextEquals("40 stops")
         coordinator.stop()
     }
 

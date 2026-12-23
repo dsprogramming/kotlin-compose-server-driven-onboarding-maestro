@@ -61,7 +61,7 @@ jobs:
           done
 
       - name: Sync Gradle dependencies
-        run: ./gradlew --console=plain test lint ktlintCheck assembleDebug assembleRelease
+        run: ./gradlew --console=plain test lint ktlintCheck assembleDebug assembleDebugAndroidTest assembleRelease
 
       - name: Run the offline fast gate
         run: ./scripts/verify.sh
