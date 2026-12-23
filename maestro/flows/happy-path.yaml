@@ -24,6 +24,11 @@ tags:
     visible:
       id: onboarding.screen.equipmentReadiness
     timeout: 20000
+# Both screens share the option identifiers while one fades into the other.
+- extendedWaitUntil:
+    notVisible:
+      id: onboarding.screen.transportMode
+    timeout: 20000
 - tapOn:
     id: onboarding.option.0
 - tapOn:
@@ -37,6 +42,10 @@ tags:
 - extendedWaitUntil:
     visible:
       id: onboarding.screen.serviceArea
+    timeout: 20000
+- extendedWaitUntil:
+    notVisible:
+      id: onboarding.screen.equipmentReadiness
     timeout: 20000
 - tapOn:
     id: onboarding.option.0

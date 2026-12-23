@@ -49,6 +49,7 @@ The shared suite starts at roadmap milestone M2; its rows below are planned, not
 `scripts/verify.sh` is the fast gate.
 It does not need an emulator and it does not run Maestro.
 `scripts/instrumented.sh` and `scripts/smoke.sh` both need a running emulator and a built debug APK.
+With more than one device connected, set `ANDROID_SERIAL` to the one to use; `scripts/smoke.sh` passes it to Maestro, which ignores the variable itself.
 
 ### The module-scoping trap
 
@@ -150,7 +151,7 @@ CI uploads all emulator reports as the `emulator-smoke-reports` artifact.
 ## 2. Behavior coverage
 
 The table names the tests that exist in this repository today.
-They passed in [CI run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) on 2026-12-22, except `TextContrastTest`, which was added after that run and passed on a local emulator.
+They passed in [CI run 51395898884](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51395898884) on 2026-12-23.
 A dash means there is no test at that level, and a missing part is named in the last column.
 Maestro flows are the files in [`maestro/flows`](../maestro/flows).
 
@@ -266,9 +267,9 @@ The external suite is discussed in `routeready-mobile-e2e`; no Appium, TestNG, C
 
 ## 7. Current test evidence
 
-[CI run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) passed on 2026-12-22 for commit `6e6cc06`.
-The run has 10 of the 17 device tests: the two in `TextContrastTest`, the three in `OnboardingScaffoldTest`, the Back journey, and the turn of the device were added after it and passed on a local emulator.
-It has 106 of the 157 JVM tests: the 39 in `core:designsystem` and the 12 of `ScreenPlanTest` were added after it and passed in the local fast gate on 2026-12-23.
+[CI run 51395898884](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51395898884) passed on 2026-12-23 for commit `4464d18`.
+The run has every JVM test, device test, and Maestro flow in the table.
+On 2026-12-23 the device tests and the flows also passed on three local emulators: a phone and a folding device with Android 16, and a tablet with Android 17.
 
 | Suite | Count | Breakdown |
 |---|---:|---|

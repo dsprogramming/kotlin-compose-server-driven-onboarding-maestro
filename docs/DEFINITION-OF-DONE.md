@@ -298,7 +298,8 @@ This block starts when Block 10 works from the first screen to the last.
 
 - [x] The seven screens are compared with the design in every arrangement in light, on a phone and a tablet in dark, and on a phone in large text; the loading screen has one arrangement.
 - [x] The four arrangements are checked in the windows of a small phone, a phone on its side, a folding phone, and a tablet.
-- [ ] A partly folded device keeps every control clear of the fold; the layout is checked with a fold set by hand, and a folding device is still to be tried.
+- [x] A partly folded device keeps every control clear of the fold; checked on an emulator of a Pixel Fold, in both directions of the hinge.
+  From 150 percent text the design has one scrolling column without a picture, and that column does cross the fold.
 - [x] Every option and every button can be reached at 130 and 200 percent text.
 - [x] TalkBack moves through the screens in a sensible order and never stops at a picture; Service area shares its layout with Transport.
 - [x] A right-to-left layout mirrors the scenes, the cards, and the Back control.

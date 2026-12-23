@@ -234,12 +234,12 @@ The full design is in [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
 | JVM unit tests | 157 | Passed |
 | Compose and device tests | 17 | Passed on an emulator |
 | Maestro flows | 6 | Passed on the same emulator |
-| Boundary guard | 5 rule classes, each proven by a self-test | Passed |
+| Boundary guard | 6 rule classes, each proven by a self-test | Passed |
 | Claude Code hooks | 27 checks | Passed |
 
-Evidence: [CI run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) on 2026-12-22, commit `6e6cc06`.
-The run has 10 of the 17 device tests: the two in `TextContrastTest`, the three in `OnboardingScaffoldTest`, the Back journey, and the turn of the device were added after it and passed on a local emulator.
-It has 106 of the 157 JVM tests: the 39 in `core:designsystem` and the 12 of `ScreenPlanTest` were added after it and passed in the local fast gate on 2026-12-23.
+Evidence: [CI run 51395898884](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51395898884) on 2026-12-23, commit `4464d18`.
+The run has every JVM test, device test, and Maestro flow in the table.
+On 2026-12-23 the device tests and the flows also passed on three local emulators: a phone and a folding device with Android 16, and a tablet with Android 17.
 CI runs the fast gate and then the emulator job on every pull request and every push to `main`.
 Coverage percentage is not measured on purpose: the [behavior table](docs/TESTING.md#2-behavior-coverage) shows what is proven and what is not.
 

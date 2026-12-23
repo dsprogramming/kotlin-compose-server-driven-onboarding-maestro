@@ -211,6 +211,7 @@ A screen reader reads Back first, although the scrolling part starts at the same
 The rows of an information card keep 4 dp above and below their text, because in large text they ran into one another.
 On the capacity card the caption wraps beside the parcel, because on a phone 360 dp wide it touched the picture.
 Below a fold two buttons share a line, because in two lines they left 28 dp for the content.
+From 150 percent text the one column of the design crosses a fold, because the part below it is too low for such text; it scrolls, so everything can be reached.
 Changing the theme keeps the step, the answers, and the typed text, but not the focus of the field, because Android creates the activity again.
 
 ## 2. Contradiction resolution register
@@ -295,7 +296,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
 | 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | Implemented |
-| 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Implemented, except a partly folded device and a start on Android 11 or older, which have no device here |
+| 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Implemented, except a start on Android 11 or older, which has no device here |
 
 ## 5. Deferred work and triggers
 
@@ -327,7 +328,7 @@ IDs are not reused.
 ## 7. Notes for the next port of design 5.0
 
 These notes come from the Android port and include its polish, Block 11.
-A partly folded screen was checked with a fold set by hand, not on a folding device.
+A partly folded screen was checked on an emulator of a folding device, with the hinge across the window and along it.
 
 ### Where the design documents needed a decision
 
