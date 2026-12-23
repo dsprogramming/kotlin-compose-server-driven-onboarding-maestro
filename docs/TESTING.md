@@ -11,8 +11,8 @@ The terms used in discussion map to the following places:
 
 | Test type | Actual location in this repository | Count | Runner |
 |---|---|---:|---|
-| Unit tests (JVM) | `app/src/test/kotlin`, `core/data/src/test/kotlin`, `core/domain/src/test/kotlin`, `composition/src/test/kotlin`, `core/navigation/src/test/kotlin`, `feature/onboarding/src/test/kotlin` | 106 | `./scripts/verify.sh` or Gradle `test` |
-| Compose UI and Android instrumented tests | `app/src/androidTest/kotlin`, `core/navigation/src/androidTest/kotlin`, `feature/onboarding/src/androidTest/kotlin` | 12 | `./scripts/instrumented.sh` on an emulator |
+| Unit tests (JVM) | `app/src/test/kotlin`, `core/data/src/test/kotlin`, `core/designsystem/src/test/kotlin`, `core/domain/src/test/kotlin`, `composition/src/test/kotlin`, `core/navigation/src/test/kotlin`, `feature/onboarding/src/test/kotlin` | 157 | `./scripts/verify.sh` or Gradle `test` |
+| Compose UI and Android instrumented tests | `app/src/androidTest/kotlin`, `core/navigation/src/androidTest/kotlin`, `feature/onboarding/src/androidTest/kotlin` | 17 | `./scripts/instrumented.sh` on an emulator |
 | Maestro smoke flows | `maestro/flows/*.yaml` | 6 | `./scripts/smoke.sh` on an emulator |
 | Shared Appium regression | Not in this repository; it lives in `routeready-mobile-e2e` | 15 shared journeys planned | External suite, planned for milestone M2 |
 
@@ -49,6 +49,7 @@ The shared suite starts at roadmap milestone M2; its rows below are planned, not
 `scripts/verify.sh` is the fast gate.
 It does not need an emulator and it does not run Maestro.
 `scripts/instrumented.sh` and `scripts/smoke.sh` both need a running emulator and a built debug APK.
+With more than one device connected, set `ANDROID_SERIAL` to the one to use; `scripts/smoke.sh` passes it to Maestro, which ignores the variable itself.
 
 ### The module-scoping trap
 
@@ -118,12 +119,12 @@ Missing green gutter triangles are a consequence of those unresolved imports, no
 
 | Module | Classes | Tests | What they show |
 |---|---|---:|---|
-| `app` | `AppLaunchSmokeTest`, `ConfigurationChangeTest` | 2 | Real launch without the platform action bar; state survives Activity recreation. |
+| `app` | `AppLaunchSmokeTest`, `ConfigurationChangeTest` | 3 | Real launch without the platform action bar; state survives Activity recreation; a turn keeps the text and its focus. |
 | `core:navigation` | `Navigation3RouterTest` | 1 | Push, pop, top-index reporting, and system Back through Navigation 3. |
-| `feature:onboarding` | `OnboardingScreenTest`, `OnboardingJourneyTest`, `AccessibilityResilienceTest`, `TextContrastTest` | 9 | Gating, validation, summary, completion, reordered flow, dark mode, large text, text contrast, and accessibility checks. |
+| `feature:onboarding` | `OnboardingScreenTest`, `OnboardingJourneyTest`, `AccessibilityResilienceTest`, `TextContrastTest`, `OnboardingScaffoldTest` | 13 | Gating, validation, summary, completion, reordered flow, the visible Back control, dark mode, large text, text contrast, accessibility checks, and a scaffold that keeps text and focus in every window size. |
 
-That is twelve instrumented tests in this repository.
-The JVM suites contain 106 tests, and six Maestro flows cover the built debug APK.
+That is seventeen instrumented tests in this repository.
+The JVM suites contain 157 tests, and six Maestro flows cover the built debug APK.
 The counts include Android-only checks that are not expressed as iOS-style user journeys.
 See the behavior tables below for the mapping from behavior IDs to evidence.
 
@@ -150,7 +151,7 @@ CI uploads all emulator reports as the `emulator-smoke-reports` artifact.
 ## 2. Behavior coverage
 
 The table names the tests that exist in this repository today.
-They passed in [CI run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) on 2026-12-22, except `TextContrastTest`, which was added after that run and passed on a local emulator.
+They passed in [CI run 51395898884](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51395898884) on 2026-12-23.
 A dash means there is no test at that level, and a missing part is named in the last column.
 Maestro flows are the files in [`maestro/flows`](../maestro/flows).
 
@@ -166,7 +167,7 @@ Maestro flows are the files in [`maestro/flows`](../maestro/flows).
 | B8 | Changing transport clears equipment readiness. | `OnboardingFlowTest`: changing transport, choosing the same transport | — | A screen-level check |
 | B9 | Weekly hours accept a point or a comma and must be within configured bounds. | `WeeklyHoursParserTest`; `OnboardingViewModelTest`: weekly-hours feedback | `OnboardingScreenTest`: invalid hours, then valid hours; `config-narrow-hours.yaml` | — |
 | B10 | The estimate is hours x base stops per hour x transport x area, computed with `BigDecimal` and rounded down once. | `DeliveryCapacityTest`, including the `0.29 * 100` trap | `OnboardingScreenTest`: summary; `happy-path.yaml` (`48 stops`), `config-narrow-hours.yaml` (`16 stops`) | — |
-| B11 | Back, system or requested, rewinds to the visible step and keeps every answer; Start over moves to the top with answers kept. | `OnboardingFlowTest`: rewinding; `OnboardingCoordinatorTest`: previous step, first step, reported index | `Navigation3RouterTest`: system Back | A journey that goes Back and sees its answers |
+| B11 | Back, system or requested, rewinds to the visible step and keeps every answer; Start over moves to the top with answers kept. | `OnboardingFlowTest`: rewinding; `OnboardingCoordinatorTest`: previous step, first step, reported index | `Navigation3RouterTest`: system Back; `OnboardingJourneyTest`: visible Back and the kept answer | — |
 | B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate. | `OnboardingCoordinatorTest`, `OnboardingCompletionTest`: stale and repeated callbacks | — | — |
 | B13 | Finishing the summary replaces the whole stack with completion, which states the estimate, offers no way back, and reports completion once. | `OnboardingCompletionTest`: finishing the summary | `OnboardingJourneyTest`: bundled flow; `happy-path.yaml` | System Back on the completion screen |
 | B14 | Planning another week starts at Welcome with no answers, once per tap, and not after the coordinator stops. | `OnboardingFlowTest`: restarting; `OnboardingCompletionTest`: planning again, repeated tap, stopped coordinator | `OnboardingJourneyTest`: bundled flow; `happy-path.yaml` | — |
@@ -183,7 +184,7 @@ The accessibility checks passed even when dark-theme text was black on a dark ba
 
 | ID | Behavior | Evidence | Not covered here |
 |---|---|---|---|
-| A1 | A configuration change keeps the current step and every answer. | `ConfigurationChangeTest` | — |
+| A1 | A configuration change keeps the current step and every answer. | `ConfigurationChangeTest`: recreation, and a turn that keeps the text and its focus | — |
 | A2 | Process death restarts at Welcome with no answers. | `process-death.yaml` | — |
 | A3 | Predictive back previews the previous step, and cancelling leaves the flow unchanged. | — | The whole row; only a completed system Back is tested, in `Navigation3RouterTest` |
 | A4 | The manifest declares no `INTERNET` permission, sets `allowBackup="false"`, and exports only the launcher activity. | `ManifestContractTest`: one test per rule | — |
@@ -225,6 +226,9 @@ The Android debug reader accepts those fixtures from Base64 `routeready.flow` an
 - Port iOS package tests rule for rule: flow validation, mapping, fallback, lossless numbers, weekly-hours parsing, capacity, coordinator staleness, completion, restart, counted copy, and composition.
 - Include the floating-point trap: binary `0.29 * 100` is `28.999999999999996`, while the `BigDecimal` path yields `29`.
 - Keep fakes with the module that consumes them.
+- Compare every design token with the table of design 5.0, and check the contrast of each text and graphic pair in light and dark.
+- Match the vector files with their Kotlin names and design sizes, so a missing dark file fails a test.
+- Pin every limit of the screen layout and the screen plan with the least size that passes and the largest that does not.
 - Do not unit-test Compose rendering; that belongs to Compose UI tests.
 
 ## 4. Compose UI and instrumented tests
@@ -263,16 +267,17 @@ The external suite is discussed in `routeready-mobile-e2e`; no Appium, TestNG, C
 
 ## 7. Current test evidence
 
-[CI run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) passed on 2026-12-22 for commit `6e6cc06`.
-The run has 10 of the 12 device tests: the two in `TextContrastTest` were added after it and passed on a local emulator.
+[CI run 51395898884](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51395898884) passed on 2026-12-23 for commit `4464d18`.
+The run has every JVM test, device test, and Maestro flow in the table.
+On 2026-12-23 the device tests and the flows also passed on four local emulators: a phone with Android 8, the oldest supported version, a phone and a folding device with Android 16, and a tablet with Android 17.
 
 | Suite | Count | Breakdown |
 |---|---:|---|
-| JVM tests | 106 | `core:domain` 47, `core:data` 23, `feature:onboarding` 23, `composition` 6, `core:navigation` 4, `app` 3 |
-| Device tests | 12 | `feature:onboarding` 9, `app` 2, `core:navigation` 1 |
+| JVM tests | 157 | `core:domain` 47, `core:data` 23, `core:designsystem` 39, `feature:onboarding` 35, `composition` 6, `core:navigation` 4, `app` 3 |
+| Device tests | 17 | `feature:onboarding` 13, `app` 3, `core:navigation` 1 |
 | Maestro flows | 6 | launch, happy path, area first, narrow hours, unsupported version, process death |
 | Hook checks | 27 | `scripts/test-hooks.mjs` |
-| Boundary rule classes | 5 | `scripts/check-boundaries.mjs --self-test` |
+| Boundary rule classes | 6 | `scripts/check-boundaries.mjs --self-test` |
 
 When a count changes, change it here, in the inventory above, and in the README results.
 

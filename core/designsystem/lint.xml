@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- The limit of 200 x 200 is advice for icons; the design draws these illustrations up to the width of the screen. -->
+    <issue id="VectorRaster">
+        <ignore regexp="res/drawable(-night)?/illustration_" />
+    </issue>
+</lint>

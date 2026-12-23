@@ -2,6 +2,7 @@
 
 This document records the current design so future changes do not silently replace earlier trade-offs.
 The behavioral specification is the iOS repository at tag `v0.0.2`, commit `928daea36764587d212706dd91d17451ac7dbf2e`.
+The appearance and the layout follow design 5.0 at iOS commit `ee457a22bb0d49bc995907800dbf8112efa4bbe0`, as D16 records.
 The planned `routeready-spec` 1.0.0 has identical content and replaces that reference when it is tagged.
 The web port and the platform roadmap are references, not product specifications.
 
@@ -20,7 +21,7 @@ The trigger for those artifacts is the existence of a tagged `routeready-spec` 1
 Use Kotlin, Jetpack Compose, Material 3, and a JDK 17 toolchain.
 Pin AGP 9.5.3, Gradle 9.9.4, Kotlin 2.5.0, Compose BOM 2026.12.00, compileSdk 37.2, targetSdk 37, and minSdk 26.
 The verified source and date for each version is in section 3.
-Material 3 owns the visual style; the layout hierarchy and spacing follow the iOS screen structure without imitating UIKit controls.
+Design 5.0 owns the visual style, as D16 and D17 record; Material 3 supplies the behavior of the controls without imitating UIKit.
 
 ### D3 - Module ownership
 
@@ -126,6 +127,93 @@ The emulator job downloads the `android-36.1;google_apis;x86_64` system image fr
 The locally installed API 36.1 and 37.0 AVDs are arm64 Google Play images and cannot serve as the Linux KVM image.
 API 37.0 becomes a second CI target after the Block 0b gate is green.
 
+### D16 - Design source
+
+Design 5.0 is a new appearance of the same flow.
+Its source is the iOS repository at commit `ee457a22bb0d49bc995907800dbf8112efa4bbe0`: `docs/design` for the rules and values, and `LocalPackages/DesignSystem` for the vector files.
+Only the appearance and the layout come from that commit; behavior, copy, validation, and test identifiers stay with `v0.0.2`.
+When a picture and a number disagree, the number wins.
+The order of work is the one in `docs/design/PORTING.md` of that commit, with one commit per step.
+
+### D17 - Design tokens and font
+
+The tokens live in the `theme` package of `:core:designsystem`, under the names the design gives them.
+Screens read them through `RouteReadyTheme`, and Material components read the same colors through the mapped Material roles.
+The appearance follows the system configuration only, because the night illustrations do too, so colors and pictures cannot disagree.
+Dynamic color stays off.
+The font is Nunito, the stand-in the design names for SF Pro Rounded, as one bundled variable font file with weights 400, 700, and 800.
+Bundling it needs no network and no Google Play services.
+The person approved the download, and the SIL Open Font License 1.1 ships beside the font in `core/designsystem/licenses/Nunito-OFL.txt`.
+A press keeps the native ripple instead of a lower opacity, because the design leaves touch, focus, and hover feedback to the platform.
+
+### D18 - Artwork
+
+The 17 icons and 11 illustrations are vector drawables, converted from the SVG files of the design commit with `Svg2Vector` from `com.android.tools:sdk-common` 32.5.3, which Android Studio uses too.
+The dark artwork lives in `drawable-night`, so the system picks it together with the dark colors.
+Icons have one file, because the component that shows an icon tints it; the parcel has one file, because the design draws it once.
+The parcel declares the 124 x 124 of the design instead of the 200 x 200 of its SVG file.
+Lint advises at most 200 x 200 for vector icons, so `core/designsystem/lint.xml` lifts that limit for the illustrations only.
+Compose caches a loaded vector, so a test that compares light and dark pictures must use the system night mode and not switch `DarkMode` inside one composition.
+
+### D19 - Components
+
+The components live in the `component` package of `:core:designsystem` and wrap Material 3 or Compose foundation, so roles, focus, and touch feedback stay native.
+`SelectionCard` has two forms: `selected` announces a radio button for a single choice, and `checked` announces a checkbox for an item to confirm.
+The label, the placeholder, and the message of `FormField` belong to the field itself, so a tap on any of them focuses it.
+The Back control draws the 44 dp circle of the design inside the 48 dp touch area of Android.
+A short label shrinks as far as the design allows and then wraps, where the design would cut it off, so no word is lost.
+Text counts as large from a font scale of 1.5, the limit the design sets for Android.
+
+### D20 - Scenes
+
+A scene is drawn on one canvas from the vector parts, so it fills any area without a layout of its own.
+`SceneGeometry` calculates every position as a pure function, and JVM tests check it without a device.
+In a right-to-left layout the sun and the subject behind a title move to the other side, as the design follows the reading direction.
+
+### D21 - Screen plan
+
+`ScreenLayout` in `:core:designsystem` picks one of four arrangements from the size of the window and the text size, never from the device or the orientation.
+`ScreenPlan` in `:feature:onboarding` adds what a step shows and the measured heights, and decides the picture, the title, and the buttons in one place.
+Both are pure, so JVM tests pin every limit, and the same window with the same content always gives the same screen.
+A window is regular from 600 dp of width and 480 dp of height, so a phone on its side stays in one short column.
+The upper inset of a plan covers the Back control too, because on Android the screen draws it, while on iOS it belongs to the system bar.
+The iOS plan also has a state before the first measurement; Android measures and places a screen in one pass, so its plan always knows the heights.
+
+### D22 - Screen scaffold
+
+One layout pass measures the buttons and the content, makes the plan, and places every part, so no screen is drawn with an old plan and then corrected.
+The height of the content comes from its intrinsic height, so the content of a step must not contain `BoxWithConstraints` or a lazy list.
+The plan reaches the scrolling part through a state that only the layout reads; nothing recomposes because of it.
+The activity handles a change of size and orientation itself, so the composition, the text field, and its focus survive a turn, a resize, and a fold.
+In a low window the keyboard covers the buttons when less than 120 dp would stay for the content; iOS has no such case, because its phones do not turn.
+Use `androidx.window` 1.5.1 to read a partly folded screen; it is the latest stable version in Google Maven on 2026-12-23.
+Navigation 3 already brings this library in version 1.5.0, so only the newer patch was downloaded, with the approval of the person.
+
+### D23 - Screens in design 5.0
+
+Every screen names components and tokens only; BOUND-6 in `scripts/check-boundaries.mjs` reports a raw color, size, or distance in a feature module.
+The visible Back control sends the existing previous-step request, so it follows the same guards as every other navigation.
+The words, the inputs, and the test identifiers did not change; the bullet and the separators between the choices gave way to icons.
+Fixed buttons are no longer part of the scrolling content, so the device tests scroll to a node only when something around it scrolls.
+
+### D24 - Icon and launch screen
+
+The launcher icon has three layers: the parcel of the design in the circle of 66 dp that every launcher shape shows, the `launchBackground` color, and one plain shape for themed icons.
+Since Android 12 the system draws the launch screen from two theme attributes, with the same parcel on the same color, so no library is needed.
+On older versions there is no launch screen: the window shows the plain background of the first screen while the application starts.
+The compatibility library that would show it there is TD8.
+
+### D25 - Polish
+
+These are the differences from the design that the check of every screen in every window led to.
+Over a scene the circle of Back takes `sceneBubble`, the color of the circles in the sky, because `card` is almost the color of the dark sky; the circle now has 1.85:1 and the arrow 6.6:1.
+A screen reader reads Back first, although the scrolling part starts at the same height.
+The rows of an information card keep 4 dp above and below their text, because in large text they ran into one another.
+On the capacity card the caption wraps beside the parcel, because on a phone 360 dp wide it touched the picture.
+Below a fold two buttons share a line, because in two lines they left 28 dp for the content.
+From 150 percent text the one column of the design crosses a fold, because the part below it is too low for such text; it scrolls, so everything can be reached.
+Changing the theme keeps the step, the answers, and the typed text, but not the focus of the field, because Android creates the activity again.
+
 ## 2. Contradiction resolution register
 
 Every contradiction accepted during the kickoff review is resolved here, consistent with brief section 16.
@@ -152,6 +240,7 @@ Every contradiction accepted during the kickoff review is resolved here, consist
 - The prototype's hard-coded flow, ` :)` title, `allowBackup="true"`, missing test tags, manual `BackHandler`, and `remember`-owned state are not ported.
 - The approved `prototype/` move keeps the throwaway source outside Gradle until Block 0b deletes it.
 - The missing `routeready-spec` is a deferred trigger, not a Block 0a artifact.
+- "Later iOS commits are not the specification" now covers behavior, copy, and identifiers only; D16 names one later commit for the appearance.
 - The web port's B1 to B18 wording and its D21 axe exemption do not override the Android B1 to B19 contract.
 
 ## 3. Version verification
@@ -182,6 +271,7 @@ The Gradle build then verified the selected set together.
 | ktlint CLI | 1.8.0 | Maven Central metadata latest. |
 | ktlint Gradle plugin | 15.0.1 | Gradle Plugin Portal metadata latest. |
 | Android SDK / JDK / Node used locally | SDK 37.2, JDK 17.0.18, Node 24.24.0 | Local toolchain checks; `.nvmrc` pins Node and the JDK toolchain is 17. |
+| Nunito variable font | 3.602 | Checked on 2026-12-23: `ofl/nunito` in <https://github.com/google/fonts> at commit `8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5`, SHA-256 `bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207`. |
 | GitHub Actions pins | checkout v7, setup-node v6, upload-artifact v7 | GitHub API tag-to-commit lookups on 2026-12-21 matched the pinned commit SHAs. |
 | Emulator job actions | cache v6.1.0, android-emulator-runner v2.38.0 | GitHub API tag-to-commit lookups on 2026-12-21 gave `55cc8345863c7cc4c66a329aec7e433d2d1c52a9` and `a421e43855164a8197daf9d8d40fe71c6996bb0d`; the action declares the API-level, target, arch, cache, and script inputs used. |
 
@@ -205,6 +295,8 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
+| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | Implemented |
+| 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Implemented |
 
 ## 5. Deferred work and triggers
 
@@ -215,6 +307,8 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | TD3 | Localization | A second supported locale or copy-management workflow exists. |
 | TD4 | Analytics | Events, consent, and data-retention requirements are defined. |
 | TD6 | Production forecasting | Historical operational data and an accuracy target exist. |
+| TD7 | Compose Styles API for the design system components; it is experimental in Compose 1.13 | The API is stable and Material 3 components adopt it. |
+| TD8 | One launch screen on every version from Android 8, with `androidx.core:core-splashscreen`; 1.2.0 is the latest stable version on 2026-12-23, takes 42 KB, and brings `appcompat-resources` 1.7.0 | The launch on Android 8 to 11 matters enough for one more dependency. |
 | Spec parity | `spec.lock`, `docs/behavior-coverage.json`, identifier parity check, fixture checksums | `routeready-spec` 1.0.0 is tagged. |
 | Shared Appium regression | Java 25, Appium java-client 11, JUnit 6-compatible platform, Allure in `routeready-mobile-e2e` | After the first Android release, roadmap milestone M2. |
 
@@ -230,3 +324,61 @@ IDs are not reused.
 | P3 | Every configured equipment item must be confirmed before continuing. |
 | P4 | The service-area choice represents the expected majority of weekly work. |
 | P5 | The capacity estimate is informative and does not promise available orders or earnings. |
+
+## 7. Notes for the next port of design 5.0
+
+These notes come from the Android port and include its polish, Block 11.
+A partly folded screen was checked on an emulator of a folding device, with the hinge across the window and along it.
+
+### Where the design documents needed a decision
+
+The files are in `docs/design` of the iOS commit that D16 names.
+The rows of Back in dark, the rows, the caption, the reading order, and the fold come from the polish.
+
+| File and section | What was unclear, incomplete, or wrong | What Android does |
+|---|---|---|
+| `DESIGN-SYSTEM.md` 5 and 6, `PORTING.md` 3 | Back is not in the component tables, and no document says where its circle stands, because on iOS it belongs to the system bar | The position was read from the pictures: the circle of 44 starts 16 from the leading safe edge and 2 below the upper one |
+| `DESIGN-SYSTEM.md` 2 and 9 | In dark, the circle of Back in `card` on `sceneSky` has a contrast of 1.01:1, so over every scene only its arrow is visible | Over a scene the circle takes `sceneBubble`, see D25 |
+| `DESIGN-SYSTEM.md` 6 | The text of a button may shrink to 75%, but nothing says what happens when it still does not fit | See D19 |
+| `DESIGN-SYSTEM.md` 6, `FeatureRow` and `SummaryRow` | The rows have a lowest height but no distance between them, so in large text they read as one paragraph; the iOS picture of large text shows it too | 4 above and below the text, see D25 |
+| `DESIGN-SYSTEM.md` 6, `HighlightCard` | In a window 360 wide the caption touches the parcel, and the narrowest width of the design is 375 | The caption wraps beside the parcel, and the card keeps its height |
+| `DESIGN-SYSTEM.md` 9 | The order in which a screen reader reads a screen is not described | Back, title, description, content, buttons |
+| `ADAPTIVE-LAYOUT.md` 6 | Below a fold two stacked buttons leave almost no room for the content | The two buttons share a line there |
+| `DESIGN-SYSTEM.md` 7 | The table gives `parcel` as 124 × 124, while its SVG file is 200 × 200 | The number of the table wins, see D18 |
+| `ADAPTIVE-LAYOUT.md` 3 | The side margins do not say whether an inset on that side is added to them | As in the iOS `ScreenLayout.swift`: the inset counts as a part of the margin, and only the rest is added |
+| `ADAPTIVE-LAYOUT.md` 5, steps 3 and 6 | The buttons always stay above the keyboard, but in a low window that leaves no room for the field | See D22 |
+| `PORTING.md` 2, step 7, and 6 | The behavior tests are said to pass without a change, but the buttons leave the scrolling content, and a test that scrolls to a button then fails | One test helper scrolls only where something scrolls; inputs, assertions, and identifiers are unchanged |
+| `PORTING.md` 5 | The parcel has one file, and its dark wheels almost disappear on the dark `launchBackground`, at 1.15:1; nothing describes the shape of a single-color icon in layers | The dark icon takes the wheel color `#2F6F67` from `scene-parcel-dark.svg`; the single-color shape was drawn from the parcel |
+| `DESIGN-SYSTEM.md` 10 against `SCREENS.md` 2, Equipment | The first says four bicycle items scroll on a phone 390 wide, the second says they fit on "this phone"; its picture is 390 × 848, which is not the 390 × 844 of the design | Neither is written into the code: the plan decides from the measured heights |
+| `PORTING.md` 4 | The web section does not say what counts as text above the default size and as accessibility sizes, although the arrangement, the pictures, and the icon circles depend on both | Nothing, because section 3 gives the limits for Android; the web port has to choose its own |
+
+### Which decisions to repeat
+
+| Decision | Any port | Android only |
+|---|---|---|
+| D16 | All of it | — |
+| D17 | The names of the tokens, one source for the appearance of colors and pictures, Nunito with its license | Material roles, dynamic color, the ripple |
+| D18 | The size of the parcel | The conversion, `drawable-night`, the lint limit, the cache |
+| D19 | The two kinds of selection, the field that owns its label and message, the label that wraps | The touch area of 48 dp, the font scale of 1.5 |
+| D20 | All of it | — |
+| D21 | All of it; the upper inset covers Back wherever the screen draws Back itself | — |
+| D22 | One plan before anything is drawn, a field that keeps its text and focus, the keyboard in a low window | Intrinsic heights, the activity that handles a resize, `androidx.window` |
+| D23 | All of it; only the script that reports a raw value differs | — |
+| D24 | — | All of it |
+| D25 | The color of Back over a scene, the reading order, the distance between rows, the caption that wraps, the buttons below a fold where the platform reports one | The focus after a change of theme |
+
+### What cost the most time
+
+- **The scaffold** took the most work of the layout.
+  The first idea followed iOS: draw, measure, store the heights in a state, and draw again.
+  It was dropped before any code, because a picture would appear one frame late and move the content.
+  Decide first how the platform measures the text and the buttons before the first paint, and write the scaffold around that.
+- **Text that shrinks** made the measured height uncertain, and it had to be checked in the source of Compose.
+  Check early which height the platform reports for a shrinking label, because the whole plan depends on it.
+- **Back** stopped the scaffold until its place was read from the pictures.
+  Take the numbers from the first table instead.
+- **The device checks of the screens** took longer than writing the screens.
+  The tests of the plan, ported from the iOS `ScreenPlanTests`, passed on the first run and needed no device, so write them first.
+  Then draw all screens in light and dark in one temporary run, and run the whole flows once at the end.
+- **One new test failed by chance**, because the keyboard had scrolled the title away before the test looked for it.
+  In a test of typing and resizing, scroll to an element before checking that it is visible.

@@ -270,3 +270,42 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [ ] The release check names the local gate, emulator checks, tag, release assets, attestation, and installation.
 - [ ] The first release is tagged after the gate passes, and its APK installs and completes the flow.
 - [ ] Every remaining gap is recorded plainly rather than described as complete.
+
+## Block 10 — Design 5.0
+
+The source is D16, and each step is one commit.
+
+- [x] `AGENTS.md` and D16 name the design commit and limit it to the appearance and the layout.
+- [x] Every color, text style, distance, radius, and size has the name and value of the design, and a JVM test compares them in light and dark.
+- [x] A JVM test keeps text at 4.5:1 and graphics at 3:1 in both appearances.
+- [x] Every icon and illustration is a vector drawable, and a test finds each file in light and dark.
+- [x] Every component has a preview of each state in light, dark, and large text.
+- [x] Six scene subjects look right in a wide, a tall, and a low area.
+- [x] The screen plan is a pure function, and JVM tests cover the four arrangements, the limits of every picture, and the fold.
+- [x] The scaffold measures and places a screen in one layout pass, and a device test proves that no part moves after that.
+- [x] A device test proves that a window that changes size keeps the step, the text, and the focus.
+- [x] No screen states a raw color, size, or distance, and the boundary guard detects one that does.
+- [x] The behavior tests keep their assertions, inputs, and identifiers; only the scroll helper changes.
+- [x] A visible Back control sends the existing previous-step request, and a journey goes back and sees its answers.
+- [x] The seven screens and the loading screen work and match the design on one phone, in light and dark; Block 11 checks the rest.
+- [x] The app icon follows design 5.0, and since Android 12 the launch screen shows it in light and dark; older versions show a plain background.
+- [x] `docs/TESTING.md`, `docs/TYPE-GRAPH.md`, the README screenshots, and the changelog describe the new design.
+- [x] The fast gate and the tests of the changed parts are green before Block 10 is complete.
+
+## Block 11 — Polish
+
+This block starts when Block 10 works from the first screen to the last.
+
+- [x] The seven screens are compared with the design in every arrangement in light, on a phone and a tablet in dark, and on a phone in large text; the loading screen has one arrangement.
+- [x] The four arrangements are checked in the windows of a small phone, a phone on its side, a folding phone, and a tablet.
+- [x] A partly folded device keeps every control clear of the fold; checked on an emulator of a Pixel Fold, in both directions of the hinge.
+  From 150 percent text the design has one scrolling column without a picture, and that column does cross the fold.
+- [x] Every option and every button can be reached at 130 and 200 percent text.
+- [x] TalkBack moves through the screens in a sensible order and never stops at a picture; Service area shares its layout with Transport.
+- [x] A right-to-left layout mirrors the scenes, the cards, and the Back control.
+- [x] Resizing, turning, and changing the theme keep the step, the answers, and the text being typed.
+- [x] The icon is checked round, square, and as the single color of a themed icon.
+- [x] A start on Android 11 or older shows no white flash; checked frame by frame on Android 8, in light and dark.
+- [x] The circle of Back stands out from the dark sky behind the title.
+- [x] All device tests and the six Maestro flows are green on the finished design.
+- [x] Every difference from the pictures is either fixed or recorded with its reason.

@@ -10,7 +10,6 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import io.routeready.domain.CalculateDeliveryCapacityUseCase
 import io.routeready.domain.CapacityInput
@@ -53,7 +52,7 @@ class OnboardingScreenTest {
         composeRule
             .onNodeWithTag(OnboardingTestTags.PRIMARY_ACTION)
             .assertIsEnabled()
-            .performScrollTo()
+            .scrollToIfPossible()
             .performClick()
 
         assertEquals(listOf(TransportMode.SCOOTER), outputs)
@@ -79,11 +78,11 @@ class OnboardingScreenTest {
         composeRule
             .onNodeWithTag(OnboardingTestTags.PRIMARY_ACTION)
             .assertIsEnabled()
-            .performScrollTo()
+            .scrollToIfPossible()
             .performClick()
         composeRule
             .onNodeWithTag(OnboardingTestTags.SECONDARY_ACTION)
-            .performScrollTo()
+            .scrollToIfPossible()
             .performClick()
 
         assertEquals(1, outputs.size)
@@ -103,11 +102,11 @@ class OnboardingScreenTest {
 
         composeRule.onNodeWithTag(OnboardingTestTags.SCREEN_WEEKLY_HOURS).assertIsDisplayed()
         composeRule.onNode(hasSetTextAction()).performTextReplacement("2")
-        composeRule.onNodeWithTag(OnboardingTestTags.PRIMARY_ACTION).performScrollTo().performClick()
+        composeRule.onNodeWithTag(OnboardingTestTags.PRIMARY_ACTION).scrollToIfPossible().performClick()
         composeRule.onNodeWithText("Choose between 5 and 60 hours per week.").assertIsDisplayed()
 
         composeRule.onNode(hasSetTextAction()).performTextReplacement("20")
-        composeRule.onNodeWithTag(OnboardingTestTags.PRIMARY_ACTION).performScrollTo().performClick()
+        composeRule.onNodeWithTag(OnboardingTestTags.PRIMARY_ACTION).scrollToIfPossible().performClick()
 
         assertEquals(1, outputs.size)
         assertEquals("20", outputs.single().value.toPlainString())
@@ -143,8 +142,8 @@ class OnboardingScreenTest {
 
         composeRule.onNodeWithTag(OnboardingTestTags.SCREEN_CAPACITY_SUMMARY).assertIsDisplayed()
         composeRule.onNodeWithTag(OnboardingTestTags.CAPACITY_ESTIMATE).assertTextEquals("40 stops")
-        composeRule.onNodeWithTag(OnboardingTestTags.PRIMARY_ACTION).performScrollTo().performClick()
-        composeRule.onNodeWithTag(OnboardingTestTags.SECONDARY_ACTION).performScrollTo().performClick()
+        composeRule.onNodeWithTag(OnboardingTestTags.PRIMARY_ACTION).scrollToIfPossible().performClick()
+        composeRule.onNodeWithTag(OnboardingTestTags.SECONDARY_ACTION).scrollToIfPossible().performClick()
 
         assertTrue(finished)
         assertTrue(startedOver)

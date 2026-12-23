@@ -36,9 +36,20 @@ The types are introduced by the blocks named in `docs/PLAN.md`; this document re
 
 | Type | Responsibility |
 |---|---|
-| `RouteReadyTheme` | Material 3 light and dark color schemes and typography, and the default text color for screens that have no `Surface`. |
-| `Spacing` | Shared spacing tokens. |
-| Shared controls | `PrimaryAction`, `SecondaryAction`, choice and checklist primitives, and a labeled field. |
+| `theme.RouteReadyTheme` | Provides the design tokens of the current appearance and maps them to Material 3 roles. |
+| `theme.ColorTokens`, `theme.TypographyTokens` | The 24 colors in light and dark and the 16 text styles of design 5.0, set in Nunito. |
+| `theme.Spacing`, `theme.Radius`, `theme.Size`, `theme.Motion` | Distances, corner radii, control sizes, and durations of design 5.0. |
+| `artwork.Icon` | The 17 interface icons, tinted by the component that shows them. |
+| `artwork.Illustration`, `artwork.IllustrationImage` | The 11 illustrations with their design sizes, and the decorative image that shows one. |
+| `theme.TextSize` | Whether the text size is above the default or an accessibility size. |
+| `component.PrimaryButton`, `component.SecondaryButton`, `component.BackButton` | The actions of a screen. |
+| `component.SelectionCard` | One option of a single choice, or one item to confirm. |
+| `component.FormField` | A labelled input with a placeholder and a validation message. |
+| `component.InfoCard`, `component.HighlightCard`, `component.NoteText` | Surfaces for information, and the small print under them. |
+| `component.FeatureRow`, `component.SummaryRow`, `component.IconTile`, `component.IconCircle` | The content of an `InfoCard`. |
+| `component.SceneView`, `component.SceneBehindTitle`, `component.SceneSubject` | A decorative picture that fills any area, its low version behind a title, and what stands on its road. |
+| `layout.ScreenGeometry`, `layout.EdgeInsets` | The window, the insets of each edge, and the fold. |
+| `layout.ScreenLayout`, `layout.ContentColumn`, `layout.Arrangement`, `layout.TitleSize`, `layout.SceneMetrics` | One of four arrangements for a window, with its sizes and margins. |
 
 ## `:core:testtags`
 
@@ -53,8 +64,8 @@ The types are introduced by the blocks named in `docs/PLAN.md`; this document re
 |---|---|
 | View models | `ChoiceViewModel`, `EquipmentReadinessViewModel`, and `WeeklyHoursViewModel` own screen state and completion callbacks. |
 | Views | Welcome, transport, equipment, service area, weekly hours, summary, loading, and completion screens own presentation copy and tags. |
-| Shared layout | One scaffold owns scrollable content, footer reachability, and the screen test tag. |
-| Presentation | Title mappings for options and equipment, counted nouns, and weekly-hours error copy. |
+| Shared layout | `ScreenPicture`, `ScreenDensity`, and `ScreenHeights` go into `ScreenPlan`; `OnboardingScaffold` in the `scaffold` package measures and draws it, and owns the title, the scrolling content, the buttons, Back, and the screen test tag. |
+| Presentation | Titles and icons of options and equipment, counted nouns, and weekly-hours error copy. |
 | Coordination | `OnboardingCoordinator` owns flow state, screen identities, navigation requests, completion, and Plan another week. |
 
 ## `:composition`

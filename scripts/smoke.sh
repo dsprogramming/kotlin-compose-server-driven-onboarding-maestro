@@ -61,7 +61,8 @@ export JAVA_TOOL_OPTIONS="-Duser.home=$MAESTRO_USER_HOME${JAVA_TOOL_OPTIONS:+ $J
 CONFIG_OVERRIDE="$(base64 <"$ROOT/core/data/src/test/resources/fixtures/config-narrow-hours.json" | tr -d '\r\n')"
 AREA_FIRST_FLOW="$(base64 <"$ROOT/core/data/src/test/resources/fixtures/flow-area-first.json" | tr -d '\r\n')"
 UNSUPPORTED_FLOW="$(base64 <"$ROOT/core/data/src/test/resources/fixtures/flow-unsupported-version.json" | tr -d '\r\n')"
-"$MAESTRO" test \
+# Maestro ignores ANDROID_SERIAL, so without a name it may drive another connected device.
+"$MAESTRO" --device "$("$ADB" get-serialno)" test \
 	--platform android \
 	--no-ansi \
 	--format JUNIT \

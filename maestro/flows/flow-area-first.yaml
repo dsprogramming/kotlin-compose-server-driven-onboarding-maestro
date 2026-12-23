@@ -26,6 +26,11 @@ tags:
     visible:
       id: onboarding.screen.transportMode
     timeout: 20000
+# Both screens share the option identifiers while one fades into the other.
+- extendedWaitUntil:
+    notVisible:
+      id: onboarding.screen.serviceArea
+    timeout: 20000
 - tapOn:
     id: onboarding.option.0
 - tapOn:
@@ -34,12 +39,21 @@ tags:
     visible:
       id: onboarding.screen.equipmentReadiness
     timeout: 20000
+- extendedWaitUntil:
+    notVisible:
+      id: onboarding.screen.transportMode
+    timeout: 20000
 - tapOn:
     id: onboarding.option.0
 - tapOn:
     id: onboarding.option.1
 - tapOn:
     id: onboarding.option.2
+# On a low screen the last item starts below the visible part.
+- scrollUntilVisible:
+    element:
+      id: onboarding.option.3
+    direction: DOWN
 - tapOn:
     id: onboarding.option.3
 - tapOn:
