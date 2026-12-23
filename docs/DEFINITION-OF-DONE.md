@@ -124,3 +124,23 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [x] README, PLAN, TESTING, DELIVERY, ARCHITECTURE, and type ownership reflect Block 0b honestly.
 - [x] No Maestro result, product behavior, or Appium evidence is claimed in Block 0b.
 - [x] No agent commits, pushes, or merges; the person receives the ready commands.
+
+## Block 1 — Domain
+
+- [ ] `:core:domain` remains pure Kotlin/JVM with no Android, Compose, I/O, or project dependency.
+- [ ] Transport, service-area, equipment, session-key, step-ID, step-kind, step-output, and warning types are ported from iOS `v0.0.2`.
+- [ ] `OnboardingFlowValidator` rejects empty, wrong-count, duplicate-ID, duplicate-kind, wrong-first, wrong-last, and unsatisfied-requirement flows with typed errors.
+- [ ] The validator accepts reordered middle steps and enforces the summary's complete prerequisite set.
+- [ ] `OnboardingFlow` applies outputs, advances only within the stack, rewinds with clamping while keeping answers, and restarts with an empty session.
+- [ ] Applying a different transport clears equipment readiness; applying the same transport keeps it.
+- [ ] Equipment requirements cover every transport, with non-empty unique items, and readiness must equal the configured requirement set.
+- [ ] Weekly-hour bounds require a positive ordered range, and values require inclusive configured bounds.
+- [ ] `WeeklyHoursParser` trims, accepts a point or comma and the locale separator, rejects empty, partial, repeated-separator, and non-numeric input, and throws typed errors.
+- [ ] Capacity configuration requires a positive base, all transport and area keys, and positive multipliers.
+- [ ] Capacity uses `BigDecimal`, multiplies without intermediate rounding, rounds down exactly once, and includes the 0.29 x 100 floating-point trap.
+- [ ] `CapacityInput` is built only when transport, area, and weekly hours exist; `LoadOnboardingUseCase` and its provider port are present.
+- [ ] Every iOS Domain test rule is ported to JUnit Jupiter and passes on the JVM.
+- [ ] The behavior table in `docs/TESTING.md` names the current Block 1 unit evidence without overstating later mapping or UI coverage.
+- [ ] `scripts/check-boundaries.mjs`, `scripts/verify.sh`, ktlint, Android Lint, JVM tests, and both builds are green locally.
+- [ ] The relevant fast gate is green in CI before Block 1 is called complete.
+- [ ] No Maestro, Appium, data, UI, or product screen evidence is claimed in Block 1.

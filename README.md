@@ -8,7 +8,8 @@ The web port is the worked example of how the porting process is recorded.
 
 Block 0a is complete and its fast gate passed in GitHub Actions.
 Block 0b is complete: its one-screen launch smoke passed on the API 36.1 emulator in GitHub Actions.
-Product behavior is not implemented yet, and no product-behavior test is counted as current.
+Block 1 adds the pure domain layer and 47 JVM tests; its fast-gate result is pending.
+Product screens and data loading are not implemented yet, and screen or end-to-end coverage remains planned.
 
 The repository foundation now contains:
 
@@ -19,6 +20,7 @@ The repository foundation now contains:
 - the manifest hardening contract test;
 - one-screen Compose smoke root and one JUnit 4 instrumented launch test;
 - the API 36.1 x86_64 emulator job with a cached AVD and KVM;
+- the Block 1 domain layer with flow validation, session transitions, weekly-hours parsing, and exact `BigDecimal` capacity;
 - reconciled decisions, architecture, configuration, type ownership, testing, workflow, and delivery documents;
 - the GitHub Actions fast gate and emulator smoke job.
 
@@ -84,8 +86,8 @@ Android writes no native end-to-end journeys.
 The 15 shared journeys and the Android-only rows are recorded in [docs/TESTING.md](docs/TESTING.md), with shared-suite coverage explicitly marked as planned for roadmap milestone M2.
 B19 claims Accessibility Test Framework coverage plus the B15 font-scale and display-size tests; truncation inspection and TalkBack are manual checks.
 
-The gate has three manifest contract tests, one instrumented launch smoke test, and the hook and boundary tests.
-No product-behavior tests exist yet.
+The gate has three manifest contract tests, 47 domain unit tests, one instrumented launch smoke test, and the hook and boundary tests.
+Later UI, mapping, coordinator, and platform tests remain planned.
 
 ## Commands
 
@@ -132,8 +134,8 @@ The local `PORTING-BRIEF.md` is ignored and never committed.
 
 ## What is missing
 
-- Product domain, data, navigation, screens, and composition code.
-- Ported unit tests and Compose/instrumented tests.
+- Data, navigation, coordinator, screens, and real composition code.
+- Remaining unit tests and Compose/instrumented tests.
 - The pinned Maestro foundation from Block 5.
 - Accessibility and resilience work from Block 7.
 - Release workflow, provenance attestation, threat model, changelog, and review backlog from Blocks 8 and 9.
