@@ -11,7 +11,7 @@ The terms used in discussion map to the following places:
 
 | Test type | Actual location in this repository | Count | Runner |
 |---|---|---:|---|
-| Unit tests (JVM) | `app/src/test/kotlin`, `core/data/src/test/kotlin`, `core/designsystem/src/test/kotlin`, `core/domain/src/test/kotlin`, `composition/src/test/kotlin`, `core/navigation/src/test/kotlin`, `feature/onboarding/src/test/kotlin` | 116 | `./scripts/verify.sh` or Gradle `test` |
+| Unit tests (JVM) | `app/src/test/kotlin`, `core/data/src/test/kotlin`, `core/designsystem/src/test/kotlin`, `core/domain/src/test/kotlin`, `composition/src/test/kotlin`, `core/navigation/src/test/kotlin`, `feature/onboarding/src/test/kotlin` | 122 | `./scripts/verify.sh` or Gradle `test` |
 | Compose UI and Android instrumented tests | `app/src/androidTest/kotlin`, `core/navigation/src/androidTest/kotlin`, `feature/onboarding/src/androidTest/kotlin` | 12 | `./scripts/instrumented.sh` on an emulator |
 | Maestro smoke flows | `maestro/flows/*.yaml` | 6 | `./scripts/smoke.sh` on an emulator |
 | Shared Appium regression | Not in this repository; it lives in `routeready-mobile-e2e` | 15 shared journeys planned | External suite, planned for milestone M2 |
@@ -123,7 +123,7 @@ Missing green gutter triangles are a consequence of those unresolved imports, no
 | `feature:onboarding` | `OnboardingScreenTest`, `OnboardingJourneyTest`, `AccessibilityResilienceTest`, `TextContrastTest` | 9 | Gating, validation, summary, completion, reordered flow, dark mode, large text, text contrast, and accessibility checks. |
 
 That is twelve instrumented tests in this repository.
-The JVM suites contain 116 tests, and six Maestro flows cover the built debug APK.
+The JVM suites contain 122 tests, and six Maestro flows cover the built debug APK.
 The counts include Android-only checks that are not expressed as iOS-style user journeys.
 See the behavior tables below for the mapping from behavior IDs to evidence.
 
@@ -226,6 +226,7 @@ The Android debug reader accepts those fixtures from Base64 `routeready.flow` an
 - Include the floating-point trap: binary `0.29 * 100` is `28.999999999999996`, while the `BigDecimal` path yields `29`.
 - Keep fakes with the module that consumes them.
 - Compare every design token with the table of design 5.0, and check the contrast of each text and graphic pair in light and dark.
+- Match the vector files with their Kotlin names and design sizes, so a missing dark file fails a test.
 - Do not unit-test Compose rendering; that belongs to Compose UI tests.
 
 ## 4. Compose UI and instrumented tests
@@ -266,11 +267,11 @@ The external suite is discussed in `routeready-mobile-e2e`; no Appium, TestNG, C
 
 [CI run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) passed on 2026-12-22 for commit `6e6cc06`.
 The run has 10 of the 12 device tests: the two in `TextContrastTest` were added after it and passed on a local emulator.
-It has 106 of the 116 JVM tests: the ten in `core:designsystem` were added after it and passed in the local fast gate on 2026-12-23.
+It has 106 of the 122 JVM tests: the 16 in `core:designsystem` were added after it and passed in the local fast gate on 2026-12-23.
 
 | Suite | Count | Breakdown |
 |---|---:|---|
-| JVM tests | 116 | `core:domain` 47, `core:data` 23, `feature:onboarding` 23, `core:designsystem` 10, `composition` 6, `core:navigation` 4, `app` 3 |
+| JVM tests | 122 | `core:domain` 47, `core:data` 23, `feature:onboarding` 23, `core:designsystem` 16, `composition` 6, `core:navigation` 4, `app` 3 |
 | Device tests | 12 | `feature:onboarding` 9, `app` 2, `core:navigation` 1 |
 | Maestro flows | 6 | launch, happy path, area first, narrow hours, unsupported version, process death |
 | Hook checks | 27 | `scripts/test-hooks.mjs` |

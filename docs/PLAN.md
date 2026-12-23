@@ -147,6 +147,15 @@ The person approved the download, and the SIL Open Font License 1.1 ships beside
 A press keeps the native ripple instead of a lower opacity, because the design leaves touch, focus, and hover feedback to the platform.
 Until the screens move to the new components, the earlier theme and controls stay in the root package of the module.
 
+### D18 - Artwork
+
+The 17 icons and 11 illustrations are vector drawables, converted from the SVG files of the design commit with `Svg2Vector` from `com.android.tools:sdk-common` 32.5.3, which Android Studio uses too.
+The dark artwork lives in `drawable-night`, so the system picks it together with the dark colors.
+Icons have one file, because the component that shows an icon tints it; the parcel has one file, because the design draws it once.
+The parcel declares the 124 x 124 of the design instead of the 200 x 200 of its SVG file.
+Lint advises at most 200 x 200 for vector icons, so `core/designsystem/lint.xml` lifts that limit for the illustrations only.
+Compose caches a loaded vector, so a test that compares light and dark pictures must use the system night mode and not switch `DarkMode` inside one composition.
+
 ## 2. Contradiction resolution register
 
 Every contradiction accepted during the kickoff review is resolved here, consistent with brief section 16.
@@ -228,7 +237,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
-| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens are implemented |
+| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens and the artwork are implemented |
 
 ## 5. Deferred work and triggers
 

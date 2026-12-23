@@ -8,6 +8,7 @@ The format follows Keep a Changelog, and versions follow the iOS-derived release
 ### Added
 
 - Design 5.0 tokens with the Nunito font: colors in light and dark, text styles, distances, radii, and sizes.
+- Design 5.0 artwork: 17 icons and 11 illustrations as vector drawables, with dark versions.
 
 ## [0.0.2] - 2026-12-22
 

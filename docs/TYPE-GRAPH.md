@@ -39,6 +39,8 @@ The types are introduced by the blocks named in `docs/PLAN.md`; this document re
 | `theme.RouteReadyTheme` | Provides the design tokens of the current appearance and maps them to Material 3 roles. |
 | `theme.ColorTokens`, `theme.TypographyTokens` | The 24 colors in light and dark and the 16 text styles of design 5.0, set in Nunito. |
 | `theme.Spacing`, `theme.Radius`, `theme.Size`, `theme.Motion` | Distances, corner radii, control sizes, and durations of design 5.0. |
+| `artwork.Icon` | The 17 interface icons, tinted by the component that shows them. |
+| `artwork.Illustration`, `artwork.IllustrationImage` | The 11 illustrations with their design sizes, and the decorative image that shows one. |
 | `RouteReadyTheme`, `Spacing` in the root package | The earlier Material theme and spacing, which the screens use until they move to design 5.0. |
 | Shared controls | `PrimaryAction`, `SecondaryAction`, choice and checklist primitives, and a labeled field. |
 

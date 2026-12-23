@@ -101,7 +101,7 @@ It has no backend, accounts, analytics, persistence, or network calls.
 - `:feature:onboarding` owns screens, view models, and the coordinator.
 - `:core:domain` is pure Kotlin/JVM and owns product rules.
 - `:core:data` owns assets, lossless JSON, mapping, loading, fallback, and the override port.
-- `:core:designsystem` owns the design tokens, their Material 3 roles, and shared presentation primitives.
+- `:core:designsystem` owns the design tokens, their Material 3 roles, the artwork, and shared presentation primitives.
 - `:core:navigation` owns the navigation seam and back-stack contract.
 - `:core:testtags` is pure Kotlin/JVM and owns the identifier constants.
 - `build-logic` is an included build of convention plugins.
