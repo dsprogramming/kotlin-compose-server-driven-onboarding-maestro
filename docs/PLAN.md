@@ -186,8 +186,8 @@ The height of the content comes from its intrinsic height, so the content of a s
 The plan reaches the scrolling part through a state that only the layout reads; nothing recomposes because of it.
 The activity handles a change of size and orientation itself, so the composition, the text field, and its focus survive a turn, a resize, and a fold.
 In a low window the keyboard covers the buttons when less than 120 dp would stay for the content; iOS has no such case, because its phones do not turn.
-Use `androidx.window` 1.5.0 to read a partly folded screen.
-Navigation 3 already brings this version, so the application does not grow, and no file was downloaded for it on 2026-12-23.
+Use `androidx.window` 1.5.1 to read a partly folded screen; it is the latest stable version in Google Maven on 2026-12-23.
+Navigation 3 already brings this library in version 1.5.0, so only the newer patch was downloaded, with the approval of the person.
 
 ### D23 - Screens in design 5.0
 

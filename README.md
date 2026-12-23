@@ -171,7 +171,7 @@ Details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | Language | Kotlin 2.5.0, JDK 17 |
 | UI | Jetpack Compose (BOM 2026.12.00), Material 3 |
 | Navigation | Navigation 3 1.2.2 behind an own interface |
-| Folding devices | Jetpack WindowManager 1.5.0 |
+| Folding devices | Jetpack WindowManager 1.5.1 |
 | Configuration | kotlinx.serialization 1.13.0, numbers read as `BigDecimal` |
 | Dependency injection | Manual, in `:composition` |
 | Android | `minSdk` 26, `targetSdk` 37, `compileSdk` 37.2 |
