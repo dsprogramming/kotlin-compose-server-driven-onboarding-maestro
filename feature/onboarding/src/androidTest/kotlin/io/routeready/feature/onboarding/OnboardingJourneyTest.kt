@@ -2,9 +2,12 @@ package io.routeready.feature.onboarding
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.DarkMode
+import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -19,6 +22,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import java.util.Locale
@@ -26,6 +30,11 @@ import java.util.Locale
 class OnboardingJourneyTest {
     @get:Rule
     val composeRule = createComposeRule()
+
+    @Before
+    fun enableAccessibilityChecks() {
+        composeRule.enableAccessibilityChecks()
+    }
 
     @Test
     fun theBundledFlowReachesCompletionAndPlanAnotherWeekStartsOver() {
@@ -44,7 +53,9 @@ class OnboardingJourneyTest {
                 scope = scope,
             )
         composeRule.setContent {
-            router.Host(Modifier.fillMaxSize())
+            DeviceConfigurationOverride(DeviceConfigurationOverride.DarkMode(true)) {
+                router.Host(Modifier.fillMaxSize())
+            }
         }
 
         composeRule.runOnIdle { coordinator.start() }

@@ -1,0 +1,34 @@
+appId: io.routeready.android
+name: Process death returns to Welcome
+tags:
+  - smoke
+  - resilience
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.welcome
+    timeout: 20000
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.transportMode
+    timeout: 20000
+- tapOn:
+    id: onboarding.option.0
+- tapOn:
+    id: onboarding.primaryAction
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.equipmentReadiness
+    timeout: 20000
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: onboarding.screen.welcome
+    timeout: 20000
+- assertVisible:
+    id: onboarding.screen.welcome
