@@ -20,6 +20,7 @@ The format follows Keep a Changelog, and versions follow the iOS-derived release
 
 - The seven screens and the loading screen use design 5.0 in light and dark.
 - Screen readers read the Back control first, and rows stay apart in large text.
+- The fast gate, the device tests, and the Maestro flows run through the scripts of the Mobile Team Handbook.
 
 ## [0.0.2] - 2026-12-22
 
