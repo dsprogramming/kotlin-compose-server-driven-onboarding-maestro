@@ -37,6 +37,29 @@ jobs:
           node --version
           ./gradlew --version
 
+      - name: Cache Gradle dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties', 'gradle/libs.versions.toml', '**/build.gradle.kts', 'build-logic/**') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Warm the Gradle build
+        run: |
+          for attempt in 1 2 3; do
+            if ./gradlew --console=plain help; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Gradle dependency resolution failed on attempt ${attempt}; retrying in 15 seconds." >&2
+            sleep 15
+          done
+
       - name: Sync Gradle dependencies
         run: ./gradlew --console=plain test lint ktlintCheck assembleDebug assembleRelease
 
@@ -71,6 +94,16 @@ jobs:
           test -n "${JAVA_HOME_17_X64:-}"
           echo "JAVA_HOME=${JAVA_HOME_17_X64}" >> "$GITHUB_ENV"
           echo "${JAVA_HOME_17_X64}/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties', 'gradle/libs.versions.toml', '**/build.gradle.kts', 'build-logic/**') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
 
       - name: Enable KVM
         run: |

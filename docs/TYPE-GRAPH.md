@@ -61,9 +61,11 @@ The types are introduced by the blocks named in `docs/PLAN.md`; this document re
 
 | Type | Responsibility |
 |---|---|
-| `AppComposition` | Creates the concrete resource loader, use cases, screen factory, and coordinator. |
+| `OnboardingComposition` | Creates the concrete resource loader and loading use case. |
 | Fixture reader | The debug source-set implementation decodes `routeready.flow` and `routeready.config`; release has no such reader. |
-| `RouteReadyRoot` | Temporary one-screen Block 0b launch smoke surface, replaced by the real composition in Block 4. |
+| `OnboardingRuntime` | Creates the router, screen factory, and coordinator and starts the loaded flow. |
+| `OnboardingHostViewModel` | Thin lifecycle owner of the runtime; it survives configuration change and stops the runtime on clear. |
+| `RouteReadyRoot` | Sets the root semantics for resource IDs and renders the current navigation stack. |
 
 ## `:app`
 

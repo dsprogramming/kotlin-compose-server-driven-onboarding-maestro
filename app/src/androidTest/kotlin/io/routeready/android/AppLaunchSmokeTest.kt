@@ -2,6 +2,7 @@ package io.routeready.android
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import org.junit.Rule
 import org.junit.Test
@@ -11,7 +12,13 @@ class AppLaunchSmokeTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun appLaunchesToSmokeScreen() {
-        composeRule.onNodeWithText("RouteReady").assertIsDisplayed()
+    fun appLaunchesToWelcomeScreen() {
+        composeRule.waitUntil(5_000) {
+            composeRule
+                .onAllNodesWithText("Plan your delivery week")
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        composeRule.onNodeWithText("Plan your delivery week").assertIsDisplayed()
     }
 }
