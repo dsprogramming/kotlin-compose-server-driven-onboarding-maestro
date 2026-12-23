@@ -1,8 +1,11 @@
 package io.routeready.feature.onboarding
 
+import io.routeready.designsystem.artwork.Icon
+import io.routeready.designsystem.component.SceneSubject
 import io.routeready.domain.EquipmentItem
 import io.routeready.domain.ServiceArea
 import io.routeready.domain.TransportMode
+import io.routeready.domain.WeeklyHours
 import io.routeready.domain.WeeklyHoursError
 import java.math.BigDecimal
 
@@ -31,6 +34,42 @@ val EquipmentItem.title: String
             EquipmentItem.REFLECTIVE_GEAR -> "Reflective gear"
             EquipmentItem.VEHICLE_DOCUMENTS -> "Vehicle documents"
         }
+
+internal val TransportMode.icon: Icon
+    get() =
+        when (this) {
+            TransportMode.BICYCLE -> Icon.BICYCLE
+            TransportMode.SCOOTER -> Icon.SCOOTER
+            TransportMode.CAR -> Icon.CAR
+        }
+
+/** The design draws only the car, so another choice shows its icon beside the parcel. */
+internal val TransportMode.scene: SceneSubject
+    get() =
+        when (this) {
+            TransportMode.CAR -> SceneSubject.Car
+            TransportMode.BICYCLE, TransportMode.SCOOTER -> SceneSubject.Parcel(listOf(icon))
+        }
+
+internal val ServiceArea.icon: Icon
+    get() =
+        when (this) {
+            ServiceArea.CITY_CENTER -> Icon.CITY
+            ServiceArea.RESIDENTIAL -> Icon.HOUSE
+            ServiceArea.MIXED -> Icon.MIX
+        }
+
+internal val EquipmentItem.icon: Icon
+    get() =
+        when (this) {
+            EquipmentItem.INSULATED_DELIVERY_BAG -> Icon.BAG
+            EquipmentItem.PHONE_MOUNT -> Icon.PHONE
+            EquipmentItem.PROTECTIVE_HELMET -> Icon.HELMET
+            EquipmentItem.REFLECTIVE_GEAR -> Icon.VEST
+            EquipmentItem.VEHICLE_DOCUMENTS -> Icon.DOCUMENT
+        }
+
+internal val WeeklyHours.summary: String get() = "${value.plainText()} hours / week"
 
 fun BigDecimal.plainText(): String = stripTrailingZeros().toPlainString()
 

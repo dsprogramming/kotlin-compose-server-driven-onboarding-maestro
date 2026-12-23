@@ -12,11 +12,10 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.routeready.designsystem.artwork.Illustration
+import io.routeready.designsystem.component.BackButtonPlace
 import io.routeready.designsystem.layout.EdgeInsets
 import io.routeready.designsystem.layout.ScreenGeometry
 import io.routeready.designsystem.layout.ScreenLayout
-import io.routeready.designsystem.theme.Size
-import io.routeready.designsystem.theme.Spacing
 
 /** What the bars, the cameras, and the keyboard cover, read during layout so a moving keyboard never recomposes a screen. */
 internal class CoveredEdges(
@@ -49,7 +48,7 @@ internal class ScreenMeasurePolicy(
         val geometry =
             ScreenGeometry(
                 window = DpSize(width.toDp(), height.toDp()),
-                insets = covered.now.edges(this, top = if (back == null) 0.dp else BACK_BOTTOM),
+                insets = covered.now.edges(this, top = if (back == null) 0.dp else BackButtonPlace.bottom),
                 foldTop = foldTop,
             )
         val column = layout.contentColumn(geometry)
@@ -86,7 +85,7 @@ internal class ScreenMeasurePolicy(
             header?.placeRelative(titleStart, (geometry.insets.top + plan.titleTop).roundToPx())
             scrolling.placeRelative(width - contentWidth, contentTop)
             buttons.placeRelative(column.start.roundToPx(), rows.buttonsTop(scrolling.height))
-            back?.placeRelative((geometry.insets.start + BACK_START).roundToPx(), covered.now.getTop(this@measure))
+            back?.placeRelative((geometry.insets.start + BackButtonPlace.start).roundToPx(), covered.now.getTop(this@measure))
         }
     }
 
@@ -111,7 +110,7 @@ internal class ScreenMeasurePolicy(
             val free = { content: Int -> (space - content).coerceAtLeast(0) / 2 }
             return Rows(space.coerceAtLeast(0), { top + free(it) }, { top + free(it) + it + gap })
         }
-        if (space >= SMALLEST_CONTENT.roundToPx()) return Rows(space, { top }, { bottom - below - buttonsHeight })
+        if (space >= ScreenLayout.smallestContentHeight.roundToPx()) return Rows(space, { top }, { bottom - below - buttonsHeight })
         // A keyboard in a low window leaves no room for both, so it covers the buttons and the field stays in sight.
         val resting = geometry.window.height.roundToPx() - covered.withoutKeyboard.getBottom(this)
         val buttonsTop = resting - below - buttonsHeight
@@ -194,15 +193,4 @@ internal class ScreenMeasurePolicy(
                 bottom = getBottom(this).toDp(),
             )
         }
-
-    private companion object {
-        /** The touch area of Back is 48, so its circle of 44 starts 2 further, at 16 from the edge. */
-        val BACK_START = Spacing.cardLeading - 2.dp
-
-        /** The lower edge of the circle, which is what the design measures the title from. */
-        val BACK_BOTTOM = Size.minimumTouchTarget + 2.dp
-
-        /** One field with its label and a message; with less than this the buttons give way to the keyboard. */
-        val SMALLEST_CONTENT = 120.dp
-    }
 }

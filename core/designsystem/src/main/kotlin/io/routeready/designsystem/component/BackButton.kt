@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.routeready.designsystem.artwork.Icon
 import io.routeready.designsystem.theme.RouteReadyTheme
@@ -51,6 +52,15 @@ fun BackButton(
 }
 
 private val BackButtonTouchArea = 48.dp
+
+/** Where a screen puts the control. The touch area reaches 2 beyond the circle, which is what the design measures. */
+object BackButtonPlace {
+    /** From the leading safe edge to the touch area; the circle starts at 16. */
+    val start: Dp = 14.dp
+
+    /** From the upper safe edge to the lower edge of the circle. */
+    val bottom: Dp = Size.minimumTouchTarget + 2.dp
+}
 
 @ComponentPreviews
 @Composable

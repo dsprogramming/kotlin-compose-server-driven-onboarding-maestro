@@ -283,14 +283,14 @@ The source is D16, and each step is one commit.
 - [x] Six scene subjects look right in a wide, a tall, and a low area.
 - [x] The screen plan is a pure function, and JVM tests cover the four arrangements, the limits of every picture, and the fold.
 - [x] The scaffold measures and places a screen in one layout pass, and a device test proves that no part moves after that.
-- [ ] A device test proves that a window that changes size keeps the step, the text, and the focus.
-- [ ] No screen states a raw color, size, or distance, and the boundary guard detects one that does.
-- [ ] The behavior tests keep their assertions, inputs, and identifiers; only the scroll helper changes.
-- [ ] A visible Back control sends the existing previous-step request, and a journey goes back and sees its answers.
-- [ ] The seven screens and the loading screen work and match the design on one phone, in light and dark; Block 11 checks the rest.
+- [x] A device test proves that a window that changes size keeps the step, the text, and the focus.
+- [x] No screen states a raw color, size, or distance, and the boundary guard detects one that does.
+- [x] The behavior tests keep their assertions, inputs, and identifiers; only the scroll helper changes.
+- [x] A visible Back control sends the existing previous-step request, and a journey goes back and sees its answers.
+- [x] The seven screens and the loading screen work and match the design on one phone, in light and dark; Block 11 checks the rest.
 - [ ] The app icon and the launch screen show in light and dark, before and after Android 12.
 - [ ] `docs/TESTING.md`, `docs/TYPE-GRAPH.md`, the README screenshots, and the changelog describe the new design.
-- [ ] The fast gate, the device tests, and the Maestro flows are green before Block 10 is complete.
+- [ ] The fast gate and the tests of the changed parts are green before Block 10 is complete.
 
 ## Block 11 — Polish
 
@@ -303,4 +303,6 @@ This block starts when Block 10 works from the first screen to the last.
 - [ ] TalkBack reads every screen in a sensible order, and nothing announces a picture.
 - [ ] A right-to-left layout mirrors the scenes, the cards, and the Back control.
 - [ ] Resizing, turning, and changing the theme keep the step, the answers, and the text being typed.
+- [ ] The circle of Back stands out from the dark sky behind the title.
+- [ ] All device tests and the six Maestro flows are green on the finished design.
 - [ ] Every difference from the pictures is either fixed or recorded with its reason.

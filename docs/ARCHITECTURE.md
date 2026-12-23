@@ -131,4 +131,4 @@ The release source-set reader always returns nothing, and a release-APK check pr
 12. Test identifiers come from `:core:testtags`, and the root exposes them as resource IDs.
 13. This repository contains no native end-to-end journey layer.
 
-`scripts/check-boundaries.mjs` checks these boundaries with BOUND-1 to BOUND-5 and has a self-test.
+`scripts/check-boundaries.mjs` checks these boundaries with BOUND-1 to BOUND-6 and has a self-test.

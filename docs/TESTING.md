@@ -12,7 +12,7 @@ The terms used in discussion map to the following places:
 | Test type | Actual location in this repository | Count | Runner |
 |---|---|---:|---|
 | Unit tests (JVM) | `app/src/test/kotlin`, `core/data/src/test/kotlin`, `core/designsystem/src/test/kotlin`, `core/domain/src/test/kotlin`, `composition/src/test/kotlin`, `core/navigation/src/test/kotlin`, `feature/onboarding/src/test/kotlin` | 156 | `./scripts/verify.sh` or Gradle `test` |
-| Compose UI and Android instrumented tests | `app/src/androidTest/kotlin`, `core/navigation/src/androidTest/kotlin`, `feature/onboarding/src/androidTest/kotlin` | 15 | `./scripts/instrumented.sh` on an emulator |
+| Compose UI and Android instrumented tests | `app/src/androidTest/kotlin`, `core/navigation/src/androidTest/kotlin`, `feature/onboarding/src/androidTest/kotlin` | 17 | `./scripts/instrumented.sh` on an emulator |
 | Maestro smoke flows | `maestro/flows/*.yaml` | 6 | `./scripts/smoke.sh` on an emulator |
 | Shared Appium regression | Not in this repository; it lives in `routeready-mobile-e2e` | 15 shared journeys planned | External suite, planned for milestone M2 |
 
@@ -118,11 +118,11 @@ Missing green gutter triangles are a consequence of those unresolved imports, no
 
 | Module | Classes | Tests | What they show |
 |---|---|---:|---|
-| `app` | `AppLaunchSmokeTest`, `ConfigurationChangeTest` | 2 | Real launch without the platform action bar; state survives Activity recreation. |
+| `app` | `AppLaunchSmokeTest`, `ConfigurationChangeTest` | 3 | Real launch without the platform action bar; state survives Activity recreation; a turn keeps the text and its focus. |
 | `core:navigation` | `Navigation3RouterTest` | 1 | Push, pop, top-index reporting, and system Back through Navigation 3. |
-| `feature:onboarding` | `OnboardingScreenTest`, `OnboardingJourneyTest`, `AccessibilityResilienceTest`, `TextContrastTest`, `OnboardingScaffoldTest` | 12 | Gating, validation, summary, completion, reordered flow, dark mode, large text, text contrast, accessibility checks, and a scaffold that keeps text and focus in every window size. |
+| `feature:onboarding` | `OnboardingScreenTest`, `OnboardingJourneyTest`, `AccessibilityResilienceTest`, `TextContrastTest`, `OnboardingScaffoldTest` | 13 | Gating, validation, summary, completion, reordered flow, the visible Back control, dark mode, large text, text contrast, accessibility checks, and a scaffold that keeps text and focus in every window size. |
 
-That is fifteen instrumented tests in this repository.
+That is seventeen instrumented tests in this repository.
 The JVM suites contain 156 tests, and six Maestro flows cover the built debug APK.
 The counts include Android-only checks that are not expressed as iOS-style user journeys.
 See the behavior tables below for the mapping from behavior IDs to evidence.
@@ -166,7 +166,7 @@ Maestro flows are the files in [`maestro/flows`](../maestro/flows).
 | B8 | Changing transport clears equipment readiness. | `OnboardingFlowTest`: changing transport, choosing the same transport | — | A screen-level check |
 | B9 | Weekly hours accept a point or a comma and must be within configured bounds. | `WeeklyHoursParserTest`; `OnboardingViewModelTest`: weekly-hours feedback | `OnboardingScreenTest`: invalid hours, then valid hours; `config-narrow-hours.yaml` | — |
 | B10 | The estimate is hours x base stops per hour x transport x area, computed with `BigDecimal` and rounded down once. | `DeliveryCapacityTest`, including the `0.29 * 100` trap | `OnboardingScreenTest`: summary; `happy-path.yaml` (`48 stops`), `config-narrow-hours.yaml` (`16 stops`) | — |
-| B11 | Back, system or requested, rewinds to the visible step and keeps every answer; Start over moves to the top with answers kept. | `OnboardingFlowTest`: rewinding; `OnboardingCoordinatorTest`: previous step, first step, reported index | `Navigation3RouterTest`: system Back | A journey that goes Back and sees its answers |
+| B11 | Back, system or requested, rewinds to the visible step and keeps every answer; Start over moves to the top with answers kept. | `OnboardingFlowTest`: rewinding; `OnboardingCoordinatorTest`: previous step, first step, reported index | `Navigation3RouterTest`: system Back; `OnboardingJourneyTest`: visible Back and the kept answer | — |
 | B12 | A repeated callback, or one from a screen the courier has left, cannot advance or navigate. | `OnboardingCoordinatorTest`, `OnboardingCompletionTest`: stale and repeated callbacks | — | — |
 | B13 | Finishing the summary replaces the whole stack with completion, which states the estimate, offers no way back, and reports completion once. | `OnboardingCompletionTest`: finishing the summary | `OnboardingJourneyTest`: bundled flow; `happy-path.yaml` | System Back on the completion screen |
 | B14 | Planning another week starts at Welcome with no answers, once per tap, and not after the coordinator stops. | `OnboardingFlowTest`: restarting; `OnboardingCompletionTest`: planning again, repeated tap, stopped coordinator | `OnboardingJourneyTest`: bundled flow; `happy-path.yaml` | — |
@@ -183,7 +183,7 @@ The accessibility checks passed even when dark-theme text was black on a dark ba
 
 | ID | Behavior | Evidence | Not covered here |
 |---|---|---|---|
-| A1 | A configuration change keeps the current step and every answer. | `ConfigurationChangeTest` | — |
+| A1 | A configuration change keeps the current step and every answer. | `ConfigurationChangeTest`: recreation, and a turn that keeps the text and its focus | — |
 | A2 | Process death restarts at Welcome with no answers. | `process-death.yaml` | — |
 | A3 | Predictive back previews the previous step, and cancelling leaves the flow unchanged. | — | The whole row; only a completed system Back is tested, in `Navigation3RouterTest` |
 | A4 | The manifest declares no `INTERNET` permission, sets `allowBackup="false"`, and exports only the launcher activity. | `ManifestContractTest`: one test per rule | — |
@@ -267,13 +267,13 @@ The external suite is discussed in `routeready-mobile-e2e`; no Appium, TestNG, C
 ## 7. Current test evidence
 
 [CI run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) passed on 2026-12-22 for commit `6e6cc06`.
-The run has 10 of the 15 device tests: the two in `TextContrastTest` and the three in `OnboardingScaffoldTest` were added after it and passed on a local emulator.
+The run has 10 of the 17 device tests: the two in `TextContrastTest`, the three in `OnboardingScaffoldTest`, the Back journey, and the turn of the device were added after it and passed on a local emulator.
 It has 106 of the 156 JVM tests: the 38 in `core:designsystem` and the 12 of `ScreenPlanTest` were added after it and passed in the local fast gate on 2026-12-23.
 
 | Suite | Count | Breakdown |
 |---|---:|---|
 | JVM tests | 156 | `core:domain` 47, `core:data` 23, `core:designsystem` 38, `feature:onboarding` 35, `composition` 6, `core:navigation` 4, `app` 3 |
-| Device tests | 15 | `feature:onboarding` 12, `app` 2, `core:navigation` 1 |
+| Device tests | 17 | `feature:onboarding` 13, `app` 3, `core:navigation` 1 |
 | Maestro flows | 6 | launch, happy path, area first, narrow hours, unsupported version, process death |
 | Hook checks | 27 | `scripts/test-hooks.mjs` |
 | Boundary rule classes | 5 | `scripts/check-boundaries.mjs --self-test` |

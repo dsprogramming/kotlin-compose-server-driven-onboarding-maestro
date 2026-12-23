@@ -13,6 +13,11 @@ The format follows Keep a Changelog, and versions follow the iOS-derived release
 - Design 5.0 scenes: a town, a road, and six subjects that fill any area.
 - Design 5.0 screen plan: four arrangements for phones, folding phones, and tablets, decided by a pure function.
 - Design 5.0 screen scaffold, which keeps the typed text and its focus when the window changes size.
+- A visible Back control on every step after Welcome.
+
+### Changed
+
+- The seven screens and the loading screen use design 5.0 in light and dark.
 
 ## [0.0.2] - 2026-12-22
 

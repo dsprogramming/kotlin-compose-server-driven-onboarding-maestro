@@ -145,7 +145,6 @@ The font is Nunito, the stand-in the design names for SF Pro Rounded, as one bun
 Bundling it needs no network and no Google Play services.
 The person approved the download, and the SIL Open Font License 1.1 ships beside the font in `core/designsystem/licenses/Nunito-OFL.txt`.
 A press keeps the native ripple instead of a lower opacity, because the design leaves touch, focus, and hover feedback to the platform.
-Until the screens move to the new components, the earlier theme and controls stay in the root package of the module.
 
 ### D18 - Artwork
 
@@ -189,6 +188,13 @@ The activity handles a change of size and orientation itself, so the composition
 In a low window the keyboard covers the buttons when less than 120 dp would stay for the content; iOS has no such case, because its phones do not turn.
 Use `androidx.window` 1.5.0 to read a partly folded screen.
 Navigation 3 already brings this version, so the application does not grow, and no file was downloaded for it on 2026-12-23.
+
+### D23 - Screens in design 5.0
+
+Every screen names components and tokens only; BOUND-6 in `scripts/check-boundaries.mjs` reports a raw color, size, or distance in a feature module.
+The visible Back control sends the existing previous-step request, so it follows the same guards as every other navigation.
+The words, the inputs, and the test identifiers did not change; the bullet and the separators between the choices gave way to icons.
+Fixed buttons are no longer part of the scrolling content, so the device tests scroll to a node only when something around it scrolls.
 
 ## 2. Contradiction resolution register
 
@@ -271,7 +277,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
-| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens, the artwork, the components, the scenes, the screen plan, and the scaffold are implemented |
+| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens, the artwork, the components, the scenes, the screen plan, the scaffold, and the screens are implemented |
 | 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Planned after Block 10 |
 
 ## 5. Deferred work and triggers

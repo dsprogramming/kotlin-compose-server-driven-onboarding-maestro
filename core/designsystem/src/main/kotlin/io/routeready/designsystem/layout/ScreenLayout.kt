@@ -161,13 +161,16 @@ data class ScreenLayout(
 
     private fun Dp.beyond(inset: Dp): Dp = (this - inset).coerceAtLeast(0.dp)
 
-    private companion object {
-        val REGULAR_WIDTH = 600.dp
-        val REGULAR_HEIGHT = 480.dp
-        val SHORT_WINDOW = 700.dp
-        val ROOMY_SIDE = 700.dp
-        const val SMALLEST_PICTURE = 0.22f
-        const val LARGEST_PICTURE = 0.39f
+    companion object {
+        /** One field with its label and a message; with less than this the buttons give way to the keyboard. */
+        val smallestContentHeight: Dp = 120.dp
+
+        private val REGULAR_WIDTH = 600.dp
+        private val REGULAR_HEIGHT = 480.dp
+        private val SHORT_WINDOW = 700.dp
+        private val ROOMY_SIDE = 700.dp
+        private const val SMALLEST_PICTURE = 0.22f
+        private const val LARGEST_PICTURE = 0.39f
     }
 }
 

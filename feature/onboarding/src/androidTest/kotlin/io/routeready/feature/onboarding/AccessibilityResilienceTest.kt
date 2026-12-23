@@ -7,7 +7,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.then
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -69,7 +68,7 @@ class AccessibilityResilienceTest {
         }
 
         composeRule.onNodeWithTag(OnboardingTestTags.SCREEN_CAPACITY_SUMMARY).assertIsDisplayed()
-        composeRule.onNodeWithTag(OnboardingTestTags.PRIMARY_ACTION).performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag(OnboardingTestTags.SECONDARY_ACTION).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag(OnboardingTestTags.PRIMARY_ACTION).scrollToIfPossible().assertIsDisplayed()
+        composeRule.onNodeWithTag(OnboardingTestTags.SECONDARY_ACTION).scrollToIfPossible().assertIsDisplayed()
     }
 }

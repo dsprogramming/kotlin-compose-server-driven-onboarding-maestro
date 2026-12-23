@@ -16,7 +16,6 @@ import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.performScrollTo
 import io.routeready.domain.CalculateDeliveryCapacityUseCase
 import io.routeready.domain.CapacityInput
 import io.routeready.domain.EquipmentItem
@@ -66,7 +65,7 @@ class TextContrastTest {
             assertTrue("$name shows no text", count > 0)
             repeat(count) { node ->
                 val text = texts[node]
-                if (name != LOADING) text.performScrollTo()
+                if (name != LOADING) text.scrollToIfPossible()
                 val image = text.captureToImage()
                 val ratio = contrastOf(image)
                 if (ratio < MINIMUM_CONTRAST) {

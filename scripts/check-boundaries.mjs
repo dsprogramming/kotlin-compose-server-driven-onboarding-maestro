@@ -7,7 +7,8 @@
  * - BOUND-2: a pure JVM module imports Android, Compose, I/O, or another module;
  * - BOUND-3: a raw configuration identifier appears outside :core:data;
  * - BOUND-4: a view model references navigation, a coordinator, a flow, a session, or a repository;
- * - BOUND-5: the :app module declares Compose UI instead of remaining lifecycle-only.
+ * - BOUND-5: the :app module declares Compose UI instead of remaining lifecycle-only;
+ * - BOUND-6: a feature states its own color, size, or distance instead of using a design token.
  *
  * Run `node scripts/check-boundaries.mjs --self-test` to prove that every rule is detected.
  */
@@ -116,6 +117,9 @@ const WIRE_IDENTIFIERS = new Set([
 const VIEW_MODEL_FORBIDDEN = new RegExp(
   String.raw`\b(?:Navigation\w*Router|\w*Coordinator|OnboardingFlow|OnboardingSession|\w*Repository|OnboardingDefinitionProviding|LoadOnboardingUseCase)\b`,
 );
+
+/** A number in dp or sp other than zero, and a color that is not a token. */
+const RAW_STYLE = /(?<![\w.])(?!0\.(?:dp|sp)\b)\d[\d.]*f?\.(?:dp|sp)\b|\bColor\s*\(|\bColor\.(?!Transparent\b|Unspecified\b)[A-Z]\w*/g;
 
 function displayPath(root, file) {
   return relative(root, file).split(sep).join('/');
@@ -229,6 +233,12 @@ function collectFindings(root) {
         }
       }
 
+      if (module.id.startsWith(':feature:')) {
+        for (const match of code.matchAll(RAW_STYLE)) {
+          report('BOUND-6', match.index, `"${match[0].trim()}" is a raw style value; name it in :core:designsystem.`);
+        }
+      }
+
       if (module.id === ':app' && /@Composable\b/.test(code)) {
         report('BOUND-5', code.search(/@Composable\b/), ':app must remain lifecycle-only; Compose UI belongs in :composition and lower modules.');
       }
@@ -285,6 +295,7 @@ function selfTest() {
         'import io.routeready.designsystem.theme',
         'import io.routeready.navigation.Router',
         'import io.routeready.testtags.id',
+        'val none = 0.dp',
         'fun screen() = Unit',
         '',
       ].join('\n'),
@@ -341,6 +352,8 @@ function selfTest() {
         'fun bad() = Unit',
         '',
       ].join('\n'),
+      'feature/onboarding/src/main/kotlin/RawSize.kt': 'package io.routeready.feature.onboarding\nval margin = 24.dp\n',
+      'feature/onboarding/src/main/kotlin/RawColor.kt': 'package io.routeready.feature.onboarding\nval ink = Color(0xFF000000)\n',
       'composition/src/main/kotlin/App.kt': 'package io.routeready.composition\nfun app() = Unit\n',
       'app/src/main/kotlin/MainActivity.kt': [
         'package io.routeready.android',
@@ -351,9 +364,14 @@ function selfTest() {
     });
     const brokenFindings = collectFindings(broken);
     const codes = new Set(brokenFindings.map((finding) => finding.code));
-    for (const expected of ['BOUND-1', 'BOUND-2', 'BOUND-3', 'BOUND-4', 'BOUND-5']) {
+    for (const expected of ['BOUND-1', 'BOUND-2', 'BOUND-3', 'BOUND-4', 'BOUND-5', 'BOUND-6']) {
       if (!codes.has(expected)) {
         failures.push(`rule ${expected} was not detected in the deliberately broken tree`);
+      }
+    }
+    for (const file of ['RawSize.kt', 'RawColor.kt']) {
+      if (!brokenFindings.some((finding) => finding.code === 'BOUND-6' && finding.file.endsWith(file))) {
+        failures.push(`BOUND-6 was not detected in ${file}`);
       }
     }
   } finally {
@@ -367,7 +385,7 @@ function selfTest() {
     }
     return 1;
   }
-  console.log('Boundary self-test passed: five rule classes detected, clean tree clear.');
+  console.log('Boundary self-test passed: six rule classes detected, clean tree clear.');
   return 0;
 }
 

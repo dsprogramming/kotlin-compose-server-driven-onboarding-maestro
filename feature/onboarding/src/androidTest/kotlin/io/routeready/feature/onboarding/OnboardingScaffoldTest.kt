@@ -83,7 +83,8 @@ class OnboardingScaffoldTest {
             composeRule.runOnIdle { size = window }
 
             composeRule.onNode(hasSetTextAction()).assertTextContains("24").assertIsFocused()
-            composeRule.onNodeWithTag("title").assertIsDisplayed()
+            // The keyboard may leave room for the field alone, and then the title is a scroll away.
+            composeRule.onNodeWithTag("title").scrollToIfPossible().assertIsDisplayed()
         }
     }
 

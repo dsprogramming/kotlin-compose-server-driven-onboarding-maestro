@@ -29,8 +29,9 @@ class OnboardingStepFactory(
         config: OnboardingConfig,
         onFinish: (StepOutput) -> Unit,
         onNavigate: (OnboardingNavigationRequest) -> Unit,
-    ): NavigationScreen =
-        when (val kind = step.kind) {
+    ): NavigationScreen {
+        val onBack = { onNavigate(OnboardingNavigationRequest.PREVIOUS_STEP) }
+        return when (val kind = step.kind) {
             OnboardingStepKind.Welcome -> {
                 NavigationScreen { WelcomeScreen { onFinish(StepOutput.Acknowledged) } }
             }
@@ -40,7 +41,7 @@ class OnboardingStepFactory(
                     ChoiceViewModel(kind.options, session.transportMode) {
                         onFinish(StepOutput.TransportMode(it))
                     }
-                NavigationScreen { TransportModeScreen(model) }
+                NavigationScreen { TransportModeScreen(model, onBack) }
             }
 
             OnboardingStepKind.EquipmentReadiness -> {
@@ -51,9 +52,7 @@ class OnboardingStepFactory(
                         prefilled = session.equipmentReadiness,
                         configuration = config.equipment,
                     ) { onFinish(StepOutput.EquipmentReadiness(it)) }
-                NavigationScreen {
-                    EquipmentReadinessScreen(model) { onNavigate(OnboardingNavigationRequest.PREVIOUS_STEP) }
-                }
+                NavigationScreen { EquipmentReadinessScreen(model, onBack = onBack, onChangeTransport = onBack) }
             }
 
             is OnboardingStepKind.ServiceArea -> {
@@ -61,7 +60,7 @@ class OnboardingStepFactory(
                     ChoiceViewModel(kind.options, session.serviceArea) {
                         onFinish(StepOutput.ServiceArea(it))
                     }
-                NavigationScreen { ServiceAreaScreen(model) }
+                NavigationScreen { ServiceAreaScreen(model, onBack) }
             }
 
             OnboardingStepKind.WeeklyHours -> {
@@ -71,7 +70,7 @@ class OnboardingStepFactory(
                         bounds = config.weeklyHoursBounds,
                         parser = dependencies.hoursParser,
                     ) { onFinish(StepOutput.WeeklyHours(it)) }
-                NavigationScreen { WeeklyHoursScreen(model) }
+                NavigationScreen { WeeklyHoursScreen(model, onBack) }
             }
 
             OnboardingStepKind.CapacitySummary -> {
@@ -85,10 +84,12 @@ class OnboardingStepFactory(
                         estimate = estimate,
                         onFinish = { onFinish(StepOutput.Acknowledged) },
                         onStartOver = { onNavigate(OnboardingNavigationRequest.FIRST_STEP) },
+                        onBack = onBack,
                     )
                 }
             }
         }
+    }
 
     fun makeCompletionScreen(
         session: OnboardingSession,
