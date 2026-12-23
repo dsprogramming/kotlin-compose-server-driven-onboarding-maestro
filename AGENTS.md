@@ -184,6 +184,15 @@ The scripts are the shared gate for every agent.
 After the first successful dependency sync, `scripts/verify.sh` runs Gradle with `--offline`.
 Run the narrowest relevant check while editing and the full fast gate before calling a block done.
 
+## Handbook scripts
+
+- `scripts/handbook` comes from the Mobile Team Handbook: do not edit it here, and take a newer version with `scripts/handbook/hb update`.
+- `scripts/verify.sh`, `scripts/instrumented.sh`, and `scripts/smoke.sh` start the handbook scripts, and their settings are in `android-tools.config`.
+- Before a new branch run `scripts/handbook/hb chain`: the branch starts from the tip, and its pull request targets the tip.
+- Inside a chain write `Related: #N`, not `Closes #N`.
+- Only a person merges the chain, with `scripts/handbook/hb merge`.
+- To explain a failed CI run, use `scripts/handbook/hb ci --report`.
+
 ## AI workspace
 
 - `CLAUDE.md` imports this file and lists the Claude Code commands, agents, skills, hooks, permissions, and sandbox.
