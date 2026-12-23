@@ -313,3 +313,55 @@ IDs are not reused.
 | P3 | Every configured equipment item must be confirmed before continuing. |
 | P4 | The service-area choice represents the expected majority of weekly work. |
 | P5 | The capacity estimate is informative and does not promise available orders or earnings. |
+
+## 7. Notes for the next port of design 5.0
+
+These notes come from the Android port and are written before its polish, Block 11, so tablets, folding devices, and large text on the real screens are not checked yet.
+
+### Where the design documents needed a decision
+
+The files are in `docs/design` of the iOS commit that D16 names.
+The last two rows were noticed only while writing these notes.
+
+| File and section | What was unclear, incomplete, or wrong | What Android does |
+|---|---|---|
+| `DESIGN-SYSTEM.md` 5 and 6, `PORTING.md` 3 | Back is not in the component tables, and no document says where its circle stands, because on iOS it belongs to the system bar | The position was read from the pictures: the circle of 44 starts 16 from the leading safe edge and 2 below the upper one |
+| `DESIGN-SYSTEM.md` 2 and 9 | In dark, the circle of Back in `card` on `sceneSky` has a contrast of 1.01:1, so on Transport and Equipment only its arrow is visible, at 12.3:1 | The value is kept; Block 11 decides |
+| `DESIGN-SYSTEM.md` 6 | The text of a button may shrink to 75%, but nothing says what happens when it still does not fit | See D19 |
+| `DESIGN-SYSTEM.md` 7 | The table gives `parcel` as 124 × 124, while its SVG file is 200 × 200 | The number of the table wins, see D18 |
+| `ADAPTIVE-LAYOUT.md` 3 | The side margins do not say whether an inset on that side is added to them | As in the iOS `ScreenLayout.swift`: the inset counts as a part of the margin, and only the rest is added |
+| `ADAPTIVE-LAYOUT.md` 5, steps 3 and 6 | The buttons always stay above the keyboard, but in a low window that leaves no room for the field | See D22 |
+| `PORTING.md` 2, step 7, and 6 | The behavior tests are said to pass without a change, but the buttons leave the scrolling content, and a test that scrolls to a button then fails | One test helper scrolls only where something scrolls; inputs, assertions, and identifiers are unchanged |
+| `PORTING.md` 5 | The parcel has one file, and its dark wheels almost disappear on the dark `launchBackground`, at 1.15:1; nothing describes the shape of a single-color icon in layers | The dark icon takes the wheel color `#2F6F67` from `scene-parcel-dark.svg`; the single-color shape was drawn from the parcel |
+| `DESIGN-SYSTEM.md` 10 against `SCREENS.md` 2, Equipment | The first says four bicycle items scroll on a phone 390 wide, the second says they fit on "this phone"; its picture is 390 × 848, which is not the 390 × 844 of the design | Neither is written into the code: the plan decides from the measured heights |
+| `PORTING.md` 4 | The web section does not say what counts as text above the default size and as accessibility sizes, although the arrangement, the pictures, and the icon circles depend on both | Nothing, because section 3 gives the limits for Android; the web port has to choose its own |
+
+### Which decisions to repeat
+
+| Decision | Any port | Android only |
+|---|---|---|
+| D16 | All of it | — |
+| D17 | The names of the tokens, one source for the appearance of colors and pictures, Nunito with its license | Material roles, dynamic color, the ripple |
+| D18 | The size of the parcel | The conversion, `drawable-night`, the lint limit, the cache |
+| D19 | The two kinds of selection, the field that owns its label and message, the label that wraps | The touch area of 48 dp, the font scale of 1.5 |
+| D20 | All of it | — |
+| D21 | All of it; the upper inset covers Back wherever the screen draws Back itself | — |
+| D22 | One plan before anything is drawn, a field that keeps its text and focus, the keyboard in a low window | Intrinsic heights, the activity that handles a resize, `androidx.window` |
+| D23 | All of it; only the script that reports a raw value differs | — |
+| D24 | — | All of it |
+
+### What cost the most time
+
+- **The scaffold** took the most work of the layout.
+  The first idea followed iOS: draw, measure, store the heights in a state, and draw again.
+  It was dropped before any code, because a picture would appear one frame late and move the content.
+  Decide first how the platform measures the text and the buttons before the first paint, and write the scaffold around that.
+- **Text that shrinks** made the measured height uncertain, and it had to be checked in the source of Compose.
+  Check early which height the platform reports for a shrinking label, because the whole plan depends on it.
+- **Back** stopped the scaffold until its place was read from the pictures.
+  Take the numbers from the first table instead.
+- **The device checks of the screens** took longer than writing the screens.
+  The tests of the plan, ported from the iOS `ScreenPlanTests`, passed on the first run and needed no device, so write them first.
+  Then draw all screens in light and dark in one temporary run, and run the whole flows once at the end.
+- **One new test failed by chance**, because the keyboard had scrolled the title away before the test looked for it.
+  In a test of typing and resizing, scroll to an element before checking that it is visible.
