@@ -180,6 +180,16 @@ A window is regular from 600 dp of width and 480 dp of height, so a phone on its
 The upper inset of a plan covers the Back control too, because on Android the screen draws it, while on iOS it belongs to the system bar.
 The iOS plan also has a state before the first measurement; Android measures and places a screen in one pass, so its plan always knows the heights.
 
+### D22 - Screen scaffold
+
+One layout pass measures the buttons and the content, makes the plan, and places every part, so no screen is drawn with an old plan and then corrected.
+The height of the content comes from its intrinsic height, so the content of a step must not contain `BoxWithConstraints` or a lazy list.
+The plan reaches the scrolling part through a state that only the layout reads; nothing recomposes because of it.
+The activity handles a change of size and orientation itself, so the composition, the text field, and its focus survive a turn, a resize, and a fold.
+In a low window the keyboard covers the buttons when less than 120 dp would stay for the content; iOS has no such case, because its phones do not turn.
+Use `androidx.window` 1.5.0 to read a partly folded screen.
+Navigation 3 already brings this version, so the application does not grow, and no file was downloaded for it on 2026-12-23.
+
 ## 2. Contradiction resolution register
 
 Every contradiction accepted during the kickoff review is resolved here, consistent with brief section 16.
@@ -261,7 +271,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
-| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens, the artwork, the components, the scenes, and the screen plan are implemented |
+| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens, the artwork, the components, the scenes, the screen plan, and the scaffold are implemented |
 | 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Planned after Block 10 |
 
 ## 5. Deferred work and triggers

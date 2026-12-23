@@ -124,6 +124,22 @@ class ScreenLayoutTest {
     }
 
     @Test
+    fun `the content column stands in the middle of its space`() {
+        fun column(
+            width: Int,
+            height: Int,
+            insets: EdgeInsets = EdgeInsets(),
+        ) = DpSize(width.dp, height.dp).let { ScreenLayout(it, TextSize.DEFAULT).contentColumn(ScreenGeometry(it, insets)) }
+
+        assertEquals(ContentColumn(start = 24.dp, width = 342.dp), column(390, 844))
+        assertEquals(ContentColumn(start = 157.dp, width = 520.dp), column(834, 1210))
+        // The trailing half is 605 wide, and 533 of it are left between the margins.
+        assertEquals(ContentColumn(start = 687.5.dp, width = 440.dp), column(1210, 834))
+        assertEquals(ContentColumn(start = 24.dp, width = 358.dp), column(466, 678, EdgeInsets(end = 84.dp)))
+        assertEquals(0.dp, column(40, 844).width)
+    }
+
+    @Test
     fun `a bar on one side replaces the margin of that side alone`() {
         val insets = EdgeInsets(end = 84.dp)
         val column = ScreenLayout(DpSize(466.dp, 678.dp), TextSize.DEFAULT)

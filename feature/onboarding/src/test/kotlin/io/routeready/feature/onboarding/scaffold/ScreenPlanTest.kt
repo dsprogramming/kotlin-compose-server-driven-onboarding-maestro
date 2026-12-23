@@ -109,8 +109,7 @@ class ScreenPlanTest {
         assertEquals(ShownPicture.BehindTitle, fitting.picture)
         assertEquals(ShownPicture.None, scrolling.picture)
         assertEquals(fitting.contentTop, scrolling.contentTop)
-        assertEquals(112.dp, fitting.titleEnd)
-        assertEquals(fitting.titleEnd, scrolling.titleEnd)
+        assertEquals(112.dp, picture.titleEnd(fitting.layout))
     }
 
     @Test
@@ -120,7 +119,7 @@ class ScreenPlanTest {
         val plan = phonePlan(picture, free = 300, titleTop = 24.dp, textSize = TextSize.LARGER)
 
         assertEquals(ShownPicture.None, plan.picture)
-        assertEquals(0.dp, plan.titleEnd)
+        assertEquals(0.dp, picture.titleEnd(plan.layout))
     }
 
     @Test
@@ -166,12 +165,12 @@ class ScreenPlanTest {
     fun `only a short phone gives a smaller title to a screen with an illustration above it`() {
         val picture = cases.first().picture
 
-        assertEquals(TitleSize.SMALL, plan(picture, ScreenGeometry(DpSize(375.dp, 667.dp))).titleSize)
-        assertEquals(TitleSize.REGULAR, plan(picture, ScreenGeometry(DpSize(390.dp, 844.dp))).titleSize)
-        assertEquals(
-            TitleSize.REGULAR,
-            plan(ScreenPicture(SceneSubject.Town), ScreenGeometry(DpSize(375.dp, 667.dp))).titleSize,
-        )
+        val shortPhone = ScreenLayout(DpSize(375.dp, 667.dp), TextSize.DEFAULT)
+        val phone = ScreenLayout(DpSize(390.dp, 844.dp), TextSize.DEFAULT)
+
+        assertEquals(TitleSize.SMALL, picture.titleSize(shortPhone))
+        assertEquals(TitleSize.REGULAR, picture.titleSize(phone))
+        assertEquals(TitleSize.REGULAR, ScreenPicture(SceneSubject.Town).titleSize(shortPhone))
     }
 
     @Test

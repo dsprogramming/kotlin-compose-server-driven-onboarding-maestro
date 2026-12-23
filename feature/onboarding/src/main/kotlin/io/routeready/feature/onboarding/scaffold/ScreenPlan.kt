@@ -9,7 +9,6 @@ import io.routeready.designsystem.layout.Arrangement
 import io.routeready.designsystem.layout.SceneMetrics
 import io.routeready.designsystem.layout.ScreenGeometry
 import io.routeready.designsystem.layout.ScreenLayout
-import io.routeready.designsystem.layout.TitleSize
 import io.routeready.designsystem.theme.Spacing
 
 /** The picture that shows, which is never more than one. */
@@ -70,9 +69,6 @@ internal data class ScreenPlan(
     val picture: ShownPicture,
     /** Between the Back control, the top of the safe area, or the picture above, and the title. */
     val titleTop: Dp,
-    val titleSize: TitleSize,
-    /** The width the title leaves free for the subject of a scene behind it. */
-    val titleEnd: Dp,
     /** Whether the buttons stay at the bottom while the content scrolls above them. */
     val pinsButtons: Boolean,
     /** Above the first thing in the scrolling content. Beside a picture the title is not part of it. */
@@ -102,8 +98,6 @@ internal data class ScreenPlan(
                 geometry = geometry,
                 picture = shown,
                 titleTop = titleTop,
-                titleSize = titleSize(layout, picture),
-                titleEnd = titleEnd(layout, picture),
                 pinsButtons =
                     layout.pinsButtons(contentTop + heights.content, heights.buttons, geometry.safeHeight),
                 contentTop = contentTop,
@@ -122,26 +116,6 @@ internal data class ScreenPlan(
                 ShownPicture.None, ShownPicture.BesideControls, ShownPicture.BehindTitle, is ShownPicture.AboveButtons,
                 -> density.titleTop
             }
-
-        /** An illustration above the title of a short phone leaves less room for the words. */
-        private fun titleSize(
-            layout: ScreenLayout,
-            picture: ScreenPicture,
-        ): TitleSize {
-            val isUnderIllustration = (picture.inColumn as? ColumnPicture.Drawn)?.placement == Placement.ABOVE_TITLE
-            val isShortPhone =
-                layout.arrangement == Arrangement.SHORT_COLUMN && layout.titleSize == TitleSize.REGULAR
-            return if (isUnderIllustration && isShortPhone) TitleSize.SMALL else layout.titleSize
-        }
-
-        /** Does not depend on whether the scene fits, because the title would otherwise wrap differently and change the answer. */
-        private fun titleEnd(
-            layout: ScreenLayout,
-            picture: ScreenPicture,
-        ): Dp {
-            val reservesScene = picture.inColumn == ColumnPicture.SceneBehindTitle && layout.reservesSceneBehindTitle
-            return if (reservesScene) SceneMetrics.besideTitle else 0.dp
-        }
     }
 }
 
@@ -165,7 +139,7 @@ private class FreeSpace(
             Arrangement.COLUMN, Arrangement.SHORT_COLUMN -> {
                 when (val inColumn = picture.inColumn) {
                     ColumnPicture.None -> ShownPicture.None
-                    ColumnPicture.SceneBehindTitle -> behindTitle()
+                    ColumnPicture.SceneBehindTitle -> behindTitle(picture)
                     is ColumnPicture.Drawn -> drawn(inColumn.illustration, inColumn.placement)
                 }
             }
@@ -184,8 +158,8 @@ private class FreeSpace(
         }
     }
 
-    private fun behindTitle(): ShownPicture =
-        if (layout.reservesSceneBehindTitle && free(density.titleTop) >= 0.dp) {
+    private fun behindTitle(picture: ScreenPicture): ShownPicture =
+        if (picture.standsBehindTitle(layout) && free(density.titleTop) >= 0.dp) {
             ShownPicture.BehindTitle
         } else {
             ShownPicture.None

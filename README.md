@@ -18,7 +18,7 @@ Same rules, same copy, same test identifiers, same configuration files.
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)](gradle/libs.versions.toml)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](#stack)
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20%28API%2026%29-34A853?logo=android&logoColor=white)](#stack)
-[![Tests](https://img.shields.io/badge/tests-155%20JVM%20%C2%B7%2012%20device%20%C2%B7%206%20Maestro-2EA44F)](#results)
+[![Tests](https://img.shields.io/badge/tests-156%20JVM%20%C2%B7%2015%20device%20%C2%B7%206%20Maestro-2EA44F)](#results)
 [![iOS specification](https://img.shields.io/badge/iOS%20spec-v0.0.2-blue?logo=apple)](https://github.com/dsprogramming/swiftui-uikit-server-driven-onboarding-claude-code/tree/v0.0.2)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-agent%20config%20in%20Git-D97757)](#ai-assisted-engineering)
 
@@ -171,6 +171,7 @@ Details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | Language | Kotlin 2.5.0, JDK 17 |
 | UI | Jetpack Compose (BOM 2026.12.00), Material 3 |
 | Navigation | Navigation 3 1.2.2 behind an own interface |
+| Folding devices | Jetpack WindowManager 1.5.0 |
 | Configuration | kotlinx.serialization 1.13.0, numbers read as `BigDecimal` |
 | Dependency injection | Manual, in `:composition` |
 | Android | `minSdk` 26, `targetSdk` 37, `compileSdk` 37.2 |
@@ -230,15 +231,15 @@ The full design is in [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
 
 | Check | Size | Result |
 |---|---|---|
-| JVM unit tests | 155 | Passed |
-| Compose and device tests | 12 | Passed on an emulator |
+| JVM unit tests | 156 | Passed |
+| Compose and device tests | 15 | Passed on an emulator |
 | Maestro flows | 6 | Passed on the same emulator |
 | Boundary guard | 5 rule classes, each proven by a self-test | Passed |
 | Claude Code hooks | 27 checks | Passed |
 
 Evidence: [CI run 51112751045](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro/actions/runs/51112751045) on 2026-12-22, commit `6e6cc06`.
-The run has 10 of the 12 device tests: the two in `TextContrastTest` were added after it and passed on a local emulator.
-It has 106 of the 155 JVM tests: the 37 in `core:designsystem` and the 12 of `ScreenPlanTest` were added after it and passed in the local fast gate on 2026-12-23.
+The run has 10 of the 15 device tests: the two in `TextContrastTest` and the three in `OnboardingScaffoldTest` were added after it and passed on a local emulator.
+It has 106 of the 156 JVM tests: the 38 in `core:designsystem` and the 12 of `ScreenPlanTest` were added after it and passed in the local fast gate on 2026-12-23.
 CI runs the fast gate and then the emulator job on every pull request and every push to `main`.
 Coverage percentage is not measured on purpose: the [behavior table](docs/TESTING.md#2-behavior-coverage) shows what is proven and what is not.
 

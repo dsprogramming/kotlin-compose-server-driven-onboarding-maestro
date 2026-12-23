@@ -27,6 +27,13 @@ enum class Arrangement {
     STACKED,
 }
 
+/** Where the text and the controls stand, measured from the leading edge of the window. */
+@Immutable
+data class ContentColumn(
+    val start: Dp,
+    val width: Dp,
+)
+
 /** The size of a title, as a name that a test can compare. */
 enum class TitleSize {
     SMALL,
@@ -109,6 +116,15 @@ data class ScreenLayout(
         } else {
             EdgeInsets(start = Spacing.screenEdge.beyond(insets.start), end = Spacing.screenEdge.beyond(insets.end))
         }
+
+    /** The column of the content and the buttons, centered in the window or in its trailing half. */
+    fun contentColumn(geometry: ScreenGeometry): ContentColumn {
+        val margins = contentMargins(geometry.insets)
+        val start = margins.start + if (arrangement == Arrangement.SPLIT) window.width / 2 else geometry.insets.start
+        val available = (window.width - geometry.insets.end - margins.end - start).coerceAtLeast(0.dp)
+        val width = min(contentWidth, available)
+        return ContentColumn(start + (available - width) / 2, width)
+    }
 
     /** What to add on both sides of the title on the leading half. */
     fun titleMargins(insets: EdgeInsets): EdgeInsets =

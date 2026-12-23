@@ -49,7 +49,7 @@ The types are introduced by the blocks named in `docs/PLAN.md`; this document re
 | `component.FeatureRow`, `component.SummaryRow`, `component.IconTile`, `component.IconCircle` | The content of an `InfoCard`. |
 | `component.SceneView`, `component.SceneBehindTitle`, `component.SceneSubject` | A decorative picture that fills any area, its low version behind a title, and what stands on its road. |
 | `layout.ScreenGeometry`, `layout.EdgeInsets` | The window, the insets of each edge, and the fold. |
-| `layout.ScreenLayout`, `layout.Arrangement`, `layout.TitleSize`, `layout.SceneMetrics` | One of four arrangements for a window, with its sizes and margins. |
+| `layout.ScreenLayout`, `layout.ContentColumn`, `layout.Arrangement`, `layout.TitleSize`, `layout.SceneMetrics` | One of four arrangements for a window, with its sizes and margins. |
 | `RouteReadyTheme`, `Spacing` in the root package | The earlier Material theme and spacing, which the screens use until they move to design 5.0. |
 | Shared controls | `PrimaryAction`, `SecondaryAction`, choice and checklist primitives, and a labeled field. |
 
@@ -67,6 +67,7 @@ The types are introduced by the blocks named in `docs/PLAN.md`; this document re
 | View models | `ChoiceViewModel`, `EquipmentReadinessViewModel`, and `WeeklyHoursViewModel` own screen state and completion callbacks. |
 | Views | Welcome, transport, equipment, service area, weekly hours, summary, loading, and completion screens own presentation copy and tags. |
 | Shared layout | One scaffold owns scrollable content, footer reachability, and the screen test tag. |
+| Design 5.0 layout | `ScreenPicture`, `ScreenDensity`, and `ScreenHeights` go into `ScreenPlan`; `OnboardingScaffold` in the `scaffold` package measures and draws it. The screens still use the scaffold above. |
 | Presentation | Title mappings for options and equipment, counted nouns, and weekly-hours error copy. |
 | Coordination | `OnboardingCoordinator` owns flow state, screen identities, navigation requests, completion, and Plan another week. |
 

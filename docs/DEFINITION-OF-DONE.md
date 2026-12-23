@@ -282,7 +282,7 @@ The source is D16, and each step is one commit.
 - [x] Every component has a preview of each state in light, dark, and large text.
 - [x] Six scene subjects look right in a wide, a tall, and a low area.
 - [x] The screen plan is a pure function, and JVM tests cover the four arrangements, the limits of every picture, and the fold.
-- [ ] The scaffold measures and places a screen in one layout pass, without writing a measured size to state.
+- [x] The scaffold measures and places a screen in one layout pass, and a device test proves that no part moves after that.
 - [ ] A device test proves that a window that changes size keeps the step, the text, and the focus.
 - [ ] No screen states a raw color, size, or distance, and the boundary guard detects one that does.
 - [ ] The behavior tests keep their assertions, inputs, and identifiers; only the scroll helper changes.
