@@ -15,6 +15,7 @@ Block 4 adds the real loading and six-step Compose flow, completion, view models
 Block 5 adds the pinned Maestro CLI, three smoke flows, the smoke runner, and CI JUnit output; CI awaits.
 Block 6 is in progress with coverage for configuration reorder, unsupported-flow fallback, and configuration change.
 Block 7 is in progress with accessibility checks, dark-mode, large-text, and process-death coverage.
+Block 8 adds the tag-gated release workflow, APK artifacts, provenance attestation, Dependabot, and threat model.
 The app now boots into the real onboarding flow; predictive-back and shared end-to-end evidence remain planned.
 
 The repository foundation now contains:
