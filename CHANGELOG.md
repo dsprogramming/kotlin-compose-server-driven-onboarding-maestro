@@ -10,6 +10,7 @@ The format follows Keep a Changelog, and versions follow the iOS-derived release
 - Design 5.0 tokens with the Nunito font: colors in light and dark, text styles, distances, radii, and sizes.
 - Design 5.0 artwork: 17 icons and 11 illustrations as vector drawables, with dark versions.
 - Design 5.0 components with previews in light, dark, and large text: buttons, selection cards, the input, and information cards.
+- Design 5.0 scenes: a town, a road, and six subjects that fill any area.
 
 ## [0.0.2] - 2026-12-22
 

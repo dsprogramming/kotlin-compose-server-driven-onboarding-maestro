@@ -47,6 +47,7 @@ The types are introduced by the blocks named in `docs/PLAN.md`; this document re
 | `component.FormField` | A labelled input with a placeholder and a validation message. |
 | `component.InfoCard`, `component.HighlightCard`, `component.NoteText` | Surfaces for information, and the small print under them. |
 | `component.FeatureRow`, `component.SummaryRow`, `component.IconTile`, `component.IconCircle` | The content of an `InfoCard`. |
+| `component.SceneView`, `component.SceneBehindTitle`, `component.SceneSubject` | A decorative picture that fills any area, its low version behind a title, and what stands on its road. |
 | `RouteReadyTheme`, `Spacing` in the root package | The earlier Material theme and spacing, which the screens use until they move to design 5.0. |
 | Shared controls | `PrimaryAction`, `SecondaryAction`, choice and checklist primitives, and a labeled field. |
 

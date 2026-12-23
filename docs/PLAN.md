@@ -165,6 +165,12 @@ The Back control draws the 44 dp circle of the design inside the 48 dp touch are
 A short label shrinks as far as the design allows and then wraps, where the design would cut it off, so no word is lost.
 Text counts as large from a font scale of 1.5, the limit the design sets for Android.
 
+### D20 - Scenes
+
+A scene is drawn on one canvas from the vector parts, so it fills any area without a layout of its own.
+`SceneGeometry` calculates every position as a pure function, and JVM tests check it without a device.
+In a right-to-left layout the sun and the subject behind a title move to the other side, as the design follows the reading direction.
+
 ## 2. Contradiction resolution register
 
 Every contradiction accepted during the kickoff review is resolved here, consistent with brief section 16.
@@ -246,7 +252,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
 | 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
-| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens, the artwork, and the components are implemented |
+| 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | In progress; the tokens, the artwork, the components, and the scenes are implemented |
 
 ## 5. Deferred work and triggers
 
