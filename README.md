@@ -266,7 +266,7 @@ Coverage percentage is not measured on purpose: the [behavior table](docs/TESTIN
 
 | Gap | Effect and next step |
 |---|---|
-| No release yet | There is no version tag or APK to download; [RELEASE-CHECK.md](docs/RELEASE-CHECK.md) lists what remains |
+| The release APK is signed with the debug key | It is a demo to install and try, not a store build; [DELIVERY.md](docs/DELIVERY.md#release) describes the release |
 | Predictive back is not tested | System Back is tested; the preview and cancel gestures are not |
 | Large text is tested on the summary only | The other screens share its scrolling layout but have no test of their own at 200 percent |
 | TalkBack and clipped labels are manual checks | Automated checks cannot hear speech or reliably see a cut-off label |

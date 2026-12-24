@@ -1,5 +1,5 @@
 ---
-description: Check release readiness and print person-run tag commands without executing them (usage — /release-check 0.0.2).
+description: Check release readiness and print person-run tag commands without executing them (usage — /release-check 0.0.3).
 ---
 
 Check release readiness for version $ARGUMENTS.

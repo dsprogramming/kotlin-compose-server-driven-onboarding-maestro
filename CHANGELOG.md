@@ -5,6 +5,11 @@ The format follows Keep a Changelog, and versions follow the iOS-derived release
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-12-24
+
+The first published release of the Android app: version 0.0.2 was never tagged, so this one also contains everything listed there.
+The behavior follows the iOS 0.0.2 specification, and the appearance follows design 5.0.
+
 ### Added
 
 - Design 5.0 tokens with the Nunito font: colors in light and dark, text styles, distances, radii, and sizes.

@@ -106,7 +106,8 @@ Use GitHub Actions.
 The Block 0a fast gate runs `scripts/verify.sh` on push to `main`, pull requests, and manual dispatch.
 Block 0b adds an emulator smoke job on API 36.1 x86_64 after the fast gate, with a cached AVD.
 The emulator job is not working until a real run is green.
-The first Android release is `v0.0.2`, described as "against the iOS 0.0.2 specification".
+The first Android release is `v0.0.3`: the behavior of the iOS 0.0.2 specification with the appearance of design 5.0.
+Version 0.0.2 has its own changelog section but was never tagged.
 The public repository is `kotlin-compose-server-driven-onboarding-maestro`.
 One branch and one pull request per block are preferred; every GitHub command is printed for the person to run.
 
@@ -294,7 +295,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | 6 | Remaining unit and Compose coverage, Android-only rows, Maestro fixture flow | Implemented; green in CI |
 | 7 | Accessibility and resilience: font scale, display size, ATF, dark theme, landscape, tablet, predictive back | Partly done: predictive back, tablet, landscape, and large text on every screen have no test |
 | 8 | Release workflow, debug APK asset, provenance attestation, Dependabot, threat model | Implemented; the release job runs with the first version tag |
-| 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release remains |
+| 9 | Documentation pass, README showcase, CHANGELOG, review backlog, release check | Documentation done; the first release is `v0.0.3` |
 | 10 | Design 5.0: tokens, artwork, components, scene, adaptive layout, screens, icon and launch screen | Implemented |
 | 11 | Polish of design 5.0: every screen in every window size, theme, and text size, compared with the pictures of the design | Implemented |
 
