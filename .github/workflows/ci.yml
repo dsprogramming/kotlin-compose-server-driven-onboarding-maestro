@@ -216,6 +216,8 @@ jobs:
             debug-assets/*.apk
 
       - name: Verify APK provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh attestation verify release-assets/*.apk --repo "$GITHUB_REPOSITORY"
           gh attestation verify debug-assets/*.apk --repo "$GITHUB_REPOSITORY"
