@@ -380,5 +380,6 @@ The rows of Back in dark, the rows, the caption, the reading order, and the fold
 - **The device checks of the screens** took longer than writing the screens.
   The tests of the plan, ported from the iOS `ScreenPlanTests`, passed on the first run and needed no device, so write them first.
   Then draw all screens in light and dark in one temporary run, and run the whole flows once at the end.
-- **One new test failed by chance**, because the keyboard had scrolled the title away before the test looked for it.
-  In a test of typing and resizing, scroll to an element before checking that it is visible.
+- **One new test failed by chance**, and later once more on `main`, because the keyboard had scrolled the title away before the test looked for it.
+  Scrolling to the title first was not enough: on a slow machine the keyboard comes between the scroll and the check.
+  Keep the keyboard out of a test that is not about it, as `OnboardingScaffoldTest` does, and with a real keyboard check the field, which always stays visible.

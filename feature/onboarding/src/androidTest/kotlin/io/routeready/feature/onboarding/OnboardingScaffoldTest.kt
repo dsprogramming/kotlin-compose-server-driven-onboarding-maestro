@@ -7,9 +7,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ForcedSize
@@ -38,6 +40,7 @@ import io.routeready.feature.onboarding.scaffold.ColumnPicture
 import io.routeready.feature.onboarding.scaffold.OnboardingScaffold
 import io.routeready.feature.onboarding.scaffold.Placement
 import io.routeready.feature.onboarding.scaffold.ScreenPicture
+import kotlinx.coroutines.awaitCancellation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -57,7 +60,7 @@ class OnboardingScaffoldTest {
     fun resizingKeepsTheTextAndItsFocus() {
         var size by mutableStateOf(phone)
         composeRule.setContent {
-            DeviceConfigurationOverride(DeviceConfigurationOverride.ForcedSize(size)) {
+            WithoutKeyboard(DeviceConfigurationOverride.ForcedSize(size)) {
                 // Kept in the composition alone, so it is lost if a new arrangement builds the content again.
                 OnboardingScaffold(
                     screenTag = "title",
@@ -83,9 +86,23 @@ class OnboardingScaffoldTest {
             composeRule.runOnIdle { size = window }
 
             composeRule.onNode(hasSetTextAction()).assertTextContains("24").assertIsFocused()
-            // The keyboard may leave room for the field alone, and then the title is a scroll away.
-            composeRule.onNodeWithTag("title").scrollToIfPossible().assertIsDisplayed()
+            composeRule.onNodeWithTag("title").assertIsDisplayed()
         }
+    }
+
+    /**
+     * Keeps the on-screen keyboard away, while the field still takes focus and text.
+     *
+     * The keyboard comes at its own time, on a slow machine between two lines of a test, and then the screen scrolls the title away to keep the field visible.
+     * Waiting for Compose to be idle does not wait for the keyboard.
+     */
+    @OptIn(ExperimentalComposeUiApi::class)
+    @Composable
+    private fun WithoutKeyboard(
+        window: DeviceConfigurationOverride,
+        content: @Composable () -> Unit,
+    ) = InterceptPlatformTextInput(interceptor = { _, _ -> awaitCancellation() }) {
+        DeviceConfigurationOverride(window, content)
     }
 
     @Test
