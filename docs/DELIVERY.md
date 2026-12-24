@@ -67,7 +67,7 @@ The other modules' JVM reports are not uploaded, so read a failed domain or data
 
 ## Release
 
-A pushed version tag, such as `v0.0.2`, starts the `release` job after both other jobs pass.
+A pushed version tag, such as `v0.0.3`, starts the `release` job after both other jobs pass.
 The release job downloads both APKs, attests their build provenance, verifies the attestation, and publishes both assets in a GitHub release.
 Release notes come from the matching `CHANGELOG.md` section through `scripts/release-notes.sh`.
 The release APK uses the debug signing key and is a demo artifact, not a production-signed distribution.
