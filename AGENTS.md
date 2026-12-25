@@ -19,9 +19,9 @@ It has no backend, accounts, analytics, persistence, or network calls.
 - The web port is a worked example, not the product specification.
 - The cross-platform roadmap supplies only the decisions that apply to Android.
 - The iOS, web, and roadmap folders are read-only references and are never modified from this repository.
-- `routeready-spec` 1.0.0 is planned to contain the identical specification.
+- `server-driven-app-contracts` 1.0.0 is planned to contain the identical specification.
 - Until that repository is tagged, implement iOS `v0.0.2` directly and defer `spec.lock`, `docs/behavior-coverage.json`, the identifier parity check, and fixture checksums.
-- When `routeready-spec` 1.0.0 exists, add those artifacts and verify the Kotlin identifier constants and vendored fixtures against it.
+- When `server-driven-app-contracts` 1.0.0 exists, add those artifacts and verify the Kotlin identifier constants and vendored fixtures against it.
 
 ## Language and documentation
 
@@ -38,7 +38,7 @@ It has no backend, accounts, analytics, persistence, or network calls.
 - Do not read `.env`, `*.jks`, `*.keystore`, `*.p8`, `*.p12`, `*.pem`, `*.key`, or private key directories.
 - If a secret is discovered, stop, tell the person, and treat it as compromised and rotated.
 - Test data is synthetic and lives in the repository.
-- Fixtures come from the iOS `v0.0.2` specification and, once available, from `routeready-spec`.
+- Fixtures come from the iOS `v0.0.2` specification and, once available, from `server-driven-app-contracts`.
 
 ## Sandbox and network
 

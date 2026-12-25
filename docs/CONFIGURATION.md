@@ -5,7 +5,7 @@
 The app loads two bundled JSON documents at contract version 1.
 They are the iOS `flow.json` and `config.json` resources, copied byte for byte.
 The version field inside each document is the schema version, separate from a product or specification version.
-`routeready-spec` 1.0.0 will become the shared source with checksums when it exists.
+`server-driven-app-contracts` 1.0.0 will become the shared source with checksums when it exists.
 
 ## Flow resource
 
@@ -45,7 +45,7 @@ The decoded text replaces only the bytes and goes through the same loading, vali
 The release source-set reader always returns nothing.
 A release-APK check proves the debug reader is absent.
 The three shared fixtures are `flow-area-first.json`, `flow-unsupported-version.json`, and `config-narrow-hours.json`.
-They are copied byte for byte from the iOS specification and later vendored from `routeready-spec` with checksum verification.
+They are copied byte for byte from the iOS specification and later vendored from `server-driven-app-contracts` with checksum verification.
 
 The external shared Appium suite passes these extras with its Android platform layer.
 No content provider, pushed file, query parameter, or production test branch is part of the design.

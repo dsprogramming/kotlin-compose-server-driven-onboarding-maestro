@@ -93,4 +93,4 @@ It receives the assembled entry point from `:composition` and contains no featur
 - An `:appium-tests` module.
 - A native end-to-end journey layer or a shared test-support module.
 - Roborazzi or a screenshot baseline stack.
-- `spec.lock`, `docs/behavior-coverage.json`, and parity artifacts until `routeready-spec` 1.0.0 is tagged.
+- `spec.lock`, `docs/behavior-coverage.json`, and parity artifacts until `server-driven-app-contracts` 1.0.0 is tagged.
