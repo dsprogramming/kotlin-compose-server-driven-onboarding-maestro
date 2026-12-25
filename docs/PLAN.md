@@ -3,7 +3,7 @@
 This document records the current design so future changes do not silently replace earlier trade-offs.
 The behavioral specification is the iOS repository at tag `v0.0.2`, commit `928daea36764587d212706dd91d17451ac7dbf2e`.
 The appearance and the layout follow design 5.0 at iOS commit `ee457a22bb0d49bc995907800dbf8112efa4bbe0`, as D16 records.
-The planned `routeready-spec` 1.0.0 has identical content and replaces that reference when it is tagged.
+The planned `server-driven-app-contracts` 1.0.0 has identical content and replaces that reference when it is tagged.
 The web port and the platform roadmap are references, not product specifications.
 
 ## 1. Decisions
@@ -13,8 +13,8 @@ The web port and the platform roadmap are references, not product specifications
 Implement RouteReady iOS `v0.0.2` behavior B1 to B19 in Kotlin and Jetpack Compose.
 Copy, rules, the configuration contract, the estimate, and test identifiers match the specification.
 Android-specific behavior is recorded below and in the testing table, not described as product invention.
-Until `routeready-spec` 1.0.0 is tagged, implement the iOS tag directly and defer the spec lock, machine behavior coverage, identifier parity check, and fixture checksums.
-The trigger for those artifacts is the existence of a tagged `routeready-spec` 1.0.0.
+Until `server-driven-app-contracts` 1.0.0 is tagged, implement the iOS tag directly and defer the spec lock, machine behavior coverage, identifier parity check, and fixture checksums.
+The trigger for those artifacts is the existence of a tagged `server-driven-app-contracts` 1.0.0.
 
 ### D2 - Toolchain and presentation
 
@@ -90,7 +90,7 @@ Appium, TestNG, Cucumber, and Allure are not dependencies of this repository.
 The debug source-set reader in `:composition` accepts standard Base64-encoded JSON in the `routeready.flow` and `routeready.config` launch intent extras.
 The decoded text goes through the real decode, map, validate, and atomic fallback pipeline.
 The release source-set reader returns nothing.
-The three iOS fixtures are copied byte for byte when data work starts, and are later vendored from `routeready-spec` with checksum verification.
+The three iOS fixtures are copied byte for byte when data work starts, and are later vendored from `server-driven-app-contracts` with checksum verification.
 The rejected alternative is a debug content provider or pushed file unless intent extras are proven insufficient.
 
 ### D12 - Accessibility and honest coverage
@@ -240,7 +240,7 @@ Every contradiction accepted during the kickoff review is resolved here, consist
 - The `gradle/gradle-daemon-jvm.properties` file requesting JDK 25 is removed; the daemon and Gradle toolchain use JDK 17.
 - The prototype's hard-coded flow, ` :)` title, `allowBackup="true"`, missing test tags, manual `BackHandler`, and `remember`-owned state are not ported.
 - The approved `prototype/` move keeps the throwaway source outside Gradle until Block 0b deletes it.
-- The missing `routeready-spec` is a deferred trigger, not a Block 0a artifact.
+- The missing `server-driven-app-contracts` is a deferred trigger, not a Block 0a artifact.
 - "Later iOS commits are not the specification" now covers behavior, copy, and identifiers only; D16 names one later commit for the appearance.
 - The web port's B1 to B18 wording and its D21 axe exemption do not override the Android B1 to B19 contract.
 
@@ -310,7 +310,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | TD6 | Production forecasting | Historical operational data and an accuracy target exist. |
 | TD7 | Compose Styles API for the design system components; it is experimental in Compose 1.13 | The API is stable and Material 3 components adopt it. |
 | TD8 | One launch screen on every version from Android 8, with `androidx.core:core-splashscreen`; 1.2.0 is the latest stable version on 2026-12-23, takes 42 KB, and brings `appcompat-resources` 1.7.0 | The launch on Android 8 to 11 matters enough for one more dependency. |
-| Spec parity | `spec.lock`, `docs/behavior-coverage.json`, identifier parity check, fixture checksums | `routeready-spec` 1.0.0 is tagged. |
+| Spec parity | `spec.lock`, `docs/behavior-coverage.json`, identifier parity check, fixture checksums | `server-driven-app-contracts` 1.0.0 is tagged. |
 | Shared Appium regression | Java 25, Appium java-client 11, JUnit 6-compatible platform, Allure in `routeready-mobile-e2e` | After the first Android release, roadmap milestone M2. |
 
 TD5, end-to-end UI automation, was implemented on iOS and is represented here by external shared Appium coverage plus local Maestro smoke.

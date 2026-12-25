@@ -91,7 +91,7 @@ Block 0a is defined here first; later block checklists are added before those bl
 - [x] Truncation inspection and TalkBack spoken output are recorded as manual checks.
 - [x] `docs/PLAN.md` records the chosen specification wording, manual composition, navigation choice and source, ktlint, version numbering, repository name, and emulator image.
 - [x] `docs/PLAN.md` resolves every accepted contradiction between the brief, section 16, drafts, prototype, roadmap, and iOS `v0.0.2`.
-- [x] `docs/PLAN.md` records the deferral of `spec.lock`, `docs/behavior-coverage.json`, the identifier parity check, and fixture checksums with the `routeready-spec` 1.0.0 trigger.
+- [x] `docs/PLAN.md` records the deferral of `spec.lock`, `docs/behavior-coverage.json`, the identifier parity check, and fixture checksums with the `server-driven-app-contracts` 1.0.0 trigger.
 - [x] The six skills are `architecture-rules`, `gradle-modules`, `kotlin-testing-style`, `compose-ui-testing`, `maestro-testing`, and `ci-delivery`.
 - [x] The reporting agents are `architecture-guard`, `decision-auditor`, and `parity-auditor`; the writing agents are `unit-test-writer`, `compose-test-writer`, and `maestro-test-writer`.
 - [x] The eight commands are present under `.claude/commands/`.

@@ -25,7 +25,7 @@ These documents explain how RouteReady for Android works, why it is built this w
 | [REVIEW-TODO.md](REVIEW-TODO.md) | Open review items before production use. |
 
 The specification is RouteReady iOS at tag `v0.0.2`.
-The planned `routeready-spec` 1.0.0 will replace that reference when it exists.
+The planned `server-driven-app-contracts` 1.0.0 will replace that reference when it exists.
 The web port and platform roadmap are references and never modified from this repository.
 
 Claims about behavior are limited to the tests and CI results named in [TESTING.md](TESTING.md).
