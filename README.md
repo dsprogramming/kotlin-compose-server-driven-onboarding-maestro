@@ -200,6 +200,8 @@ A Maestro flow finds elements by the shared identifiers and checks the exact num
 
 Two flows replace the configuration to prove that a different step order and narrower limits reach the screen; a third proves that an unsupported file falls back to the built-in plan.
 
+One [Appium suite in six languages](https://github.com/dsprogramming/appium-multiplatform-e2e) runs the same 16 user journeys on this app and on iOS; it lives in its own repository and tests the released debug APK.
+
 [docs/TESTING.md](docs/TESTING.md) is written for a first-time reader: which command to use, how to run one test in Android Studio, where the reports are and what common errors mean.
 
 ## AI-assisted engineering
@@ -270,7 +272,6 @@ Coverage percentage is not measured on purpose: the [behavior table](docs/TESTIN
 | Predictive back is not tested | System Back is tested; the preview and cancel gestures are not |
 | Large text is tested on the summary only | The other screens share its scrolling layout but have no test of their own at 200 percent |
 | TalkBack and clipped labels are manual checks | Automated checks cannot hear speech or reliably see a cut-off label |
-| No shared Appium regression suite | It is planned as a separate repository for iOS and Android after the first release |
 | English only | Localization is [deferred](docs/PLAN.md#5-deferred-work-and-triggers) until a second language is needed |
 
 ## Author
