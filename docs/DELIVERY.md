@@ -76,7 +76,7 @@ Dependabot checks `github-actions` and `gradle` weekly.
 All action references remain pinned by full commit SHA.
 
 A second emulator target, API 37.0, is planned.
-Appium and Allure belong to the planned shared suite, `routeready-mobile-e2e`, and are not installed here.
+Appium belongs to the shared suite, [`appium-multiplatform-e2e`](https://github.com/dsprogramming/appium-multiplatform-e2e), and is not installed here.
 
 ## Local operation
 

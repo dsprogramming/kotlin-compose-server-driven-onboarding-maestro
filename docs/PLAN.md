@@ -3,7 +3,7 @@
 This document records the current design so future changes do not silently replace earlier trade-offs.
 The behavioral specification is the iOS repository at tag `v0.0.2`, commit `928daea36764587d212706dd91d17451ac7dbf2e`.
 The appearance and the layout follow design 5.0 at iOS commit `ee457a22bb0d49bc995907800dbf8112efa4bbe0`, as D16 records.
-The planned `server-driven-app-contracts` 1.0.0 has identical content and replaces that reference when it is tagged.
+[`server-driven-app-contracts`](https://github.com/dsprogramming/server-driven-app-contracts) has version 2 of the flow and replaces that reference when this app moves to it.
 The web port and the platform roadmap are references, not product specifications.
 
 ## 1. Decisions
@@ -13,8 +13,8 @@ The web port and the platform roadmap are references, not product specifications
 Implement RouteReady iOS `v0.0.2` behavior B1 to B19 in Kotlin and Jetpack Compose.
 Copy, rules, the configuration contract, the estimate, and test identifiers match the specification.
 Android-specific behavior is recorded below and in the testing table, not described as product invention.
-Until `server-driven-app-contracts` 1.0.0 is tagged, implement the iOS tag directly and defer the spec lock, machine behavior coverage, identifier parity check, and fixture checksums.
-The trigger for those artifacts is the existence of a tagged `server-driven-app-contracts` 1.0.0.
+Until this app moves to version 2 of the flow in `server-driven-app-contracts`, implement the iOS tag directly and defer the spec lock, machine behavior coverage, identifier parity check, and fixture checksums.
+The trigger for those artifacts is that move; until 2026-12-27 it was a tagged contract `1.0.0` with the content of iOS `v0.0.2`, but the repository started with version 2 instead.
 
 ### D2 - Toolchain and presentation
 
@@ -58,7 +58,7 @@ Android Lint runs with warnings as errors and retains the Android-specific check
 Use JUnit 6.1.3 (the current stable JUnit Jupiter line) on the JVM for unit tests.
 Use AndroidX Test and Compose UI Test with JUnit 4 on an emulator for screen-level and platform behavior.
 Use Maestro only for a few smoke flows on the built debug APK, beginning in Block 5.
-The full black-box Appium regression suite is Java 25 in the separate `routeready-mobile-e2e` repository and begins after the first Android release at roadmap milestone M2.
+The full black-box Appium regression suite is in the separate [`appium-multiplatform-e2e`](https://github.com/dsprogramming/appium-multiplatform-e2e) repository, in six languages, and tests the released debug APK.
 Android writes no native end-to-end journeys.
 The shared suite consumes the same identifier strings and intent-extras fixture contract; it has no Gradle dependency on this repository.
 
@@ -90,7 +90,7 @@ Appium, TestNG, Cucumber, and Allure are not dependencies of this repository.
 The debug source-set reader in `:composition` accepts standard Base64-encoded JSON in the `routeready.flow` and `routeready.config` launch intent extras.
 The decoded text goes through the real decode, map, validate, and atomic fallback pipeline.
 The release source-set reader returns nothing.
-The three iOS fixtures are copied byte for byte when data work starts, and are later vendored from `server-driven-app-contracts` with checksum verification.
+The three iOS fixtures are copied byte for byte when data work starts, and are vendored from `server-driven-app-contracts` with checksum verification after the move to version 2 of the flow.
 The rejected alternative is a debug content provider or pushed file unless intent extras are proven insufficient.
 
 ### D12 - Accessibility and honest coverage
@@ -98,7 +98,7 @@ The rejected alternative is a debug content provider or pushed file unless inten
 B19 claims Accessibility Test Framework checks plus the B15 font-scale and display-size tests.
 It does not claim the same audit machinery or taxonomy as iOS XCUITest.
 Truncation inspection and TalkBack spoken output remain manual checks.
-The 15 shared-suite journeys are marked as planned for roadmap milestone M2 and never as current evidence.
+The journeys of the shared suite test a release from another repository, so they are never named as evidence here.
 
 ### D13 - CI and delivery
 
@@ -233,7 +233,7 @@ Every contradiction accepted during the kickoff review is resolved here, consist
 - The local Appium skill and test-writer agent are replaced by the Maestro equivalents and the shared-suite contract in `docs/TESTING.md`.
 - Section 11's Appium workspace references are superseded by section 16.2 and this decision record.
 - The brief's old "16 Appium journeys" wording is resolved as 15 shared-suite journeys plus the native B19 audit.
-- Allure reporting, TestNG, Cucumber, and shared-suite logs belong to `routeready-mobile-e2e`; this repository publishes native JUnit XML and the debug APK.
+- The logs and reports of the shared suite belong to its own repository; this repository publishes native JUnit XML and the debug APK.
 - The draft's "network other than loading bundled configuration" wording is removed; there is no runtime network call.
 - The B19 ATF claim is limited to ATF plus the B15 native tests; truncation and TalkBack are manual.
 - `compileSdk 37` and draft `compileSdk 37.2` become the explicit `compileSdk 37.2`, `targetSdk 37`, `minSdk 26` setting.
@@ -310,8 +310,7 @@ The lockstep compatibility was proved by a successful local `scripts/verify.sh` 
 | TD6 | Production forecasting | Historical operational data and an accuracy target exist. |
 | TD7 | Compose Styles API for the design system components; it is experimental in Compose 1.13 | The API is stable and Material 3 components adopt it. |
 | TD8 | One launch screen on every version from Android 8, with `androidx.core:core-splashscreen`; 1.2.0 is the latest stable version on 2026-12-23, takes 42 KB, and brings `appcompat-resources` 1.7.0 | The launch on Android 8 to 11 matters enough for one more dependency. |
-| Spec parity | `spec.lock`, `docs/behavior-coverage.json`, identifier parity check, fixture checksums | `server-driven-app-contracts` 1.0.0 is tagged. |
-| Shared Appium regression | Java 25, Appium java-client 11, JUnit 6-compatible platform, Allure in `routeready-mobile-e2e` | After the first Android release, roadmap milestone M2. |
+| Spec parity | `spec.lock`, `docs/behavior-coverage.json`, identifier parity check, fixture checksums | This app moves to version 2 of the flow in `server-driven-app-contracts`. |
 
 TD5, end-to-end UI automation, was implemented on iOS and is represented here by external shared Appium coverage plus local Maestro smoke.
 IDs are not reused.

@@ -30,5 +30,5 @@ Do not add a mocking, assertion, or BDD library without approval; use fakes and 
 
 No test sleeps.
 A rejected value test is followed by an accepted value.
-Shared Appium coverage is external and planned for milestone M2; do not name it as current evidence.
+Shared Appium coverage is external and tests a release; do not name it as evidence of this repository.
 Update the matching row in `docs/TESTING.md` in the same change.

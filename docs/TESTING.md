@@ -14,12 +14,12 @@ The terms used in discussion map to the following places:
 | Unit tests (JVM) | `app/src/test/kotlin`, `core/data/src/test/kotlin`, `core/designsystem/src/test/kotlin`, `core/domain/src/test/kotlin`, `composition/src/test/kotlin`, `core/navigation/src/test/kotlin`, `feature/onboarding/src/test/kotlin` | 157 | `./scripts/verify.sh` or Gradle `test` |
 | Compose UI and Android instrumented tests | `app/src/androidTest/kotlin`, `core/navigation/src/androidTest/kotlin`, `feature/onboarding/src/androidTest/kotlin` | 17 | `./scripts/instrumented.sh` on an emulator |
 | Maestro smoke flows | `maestro/flows/*.yaml` | 6 | `./scripts/smoke.sh` on an emulator |
-| Shared Appium regression | Not in this repository; it lives in `routeready-mobile-e2e` | 15 shared journeys planned | External suite, planned for milestone M2 |
+| Shared Appium regression | Not in this repository; it lives in [`appium-multiplatform-e2e`](https://github.com/dsprogramming/appium-multiplatform-e2e) | 16 shared journeys | External suite, on the released debug APK |
 
 “Automated tests” is an umbrella term for all of the rows above.
 “Native Android automation” means the AndroidX Test and Compose UI Test layer under each module's `src/androidTest/kotlin` source set.
 Android-only behavior rows A1 to A5 are requirements, not a separate test directory; their evidence comes from the same JVM, instrumented, and Maestro layers.
-The shared Appium suite is a separate repository because it runs the same journeys against iOS and Android after the first release.
+The shared Appium suite is a separate repository because it runs the same journeys against releases of iOS, Android and the web.
 There is no `tests/e2e` directory and no Appium dependency in this Gradle build.
 
 ## 1. Test layers
@@ -29,12 +29,12 @@ There is no `tests/e2e` directory and no Appium dependency in this Gradle build.
 | Unit | JUnit Jupiter 6.1.3 on the JVM | Each module's `src/test/kotlin` | Every product rule at the lowest useful boundary. |
 | Compose UI and instrumented | AndroidX Test, Compose UI Test, JUnit 4 | Each module's `src/androidTest/kotlin` | Screen behavior, back-stack adapter, B15, B19, configuration change. |
 | Maestro smoke | Pinned Maestro CLI | `maestro/flows/` | Launch, identifier contract, happy path, configuration fixtures, and process death. |
-| Shared Appium regression | Java 25, Appium java-client 11, JUnit, Allure | Separate `routeready-mobile-e2e` repository | The 15 shared journeys against released artifacts after the first Android release. |
+| Shared Appium regression | Appium, in Java, Kotlin, Python, TypeScript, Ruby and C# | Separate `appium-multiplatform-e2e` repository | The 16 shared journeys against released artifacts, today `v0.0.3`. |
 
 Android writes no native end-to-end journeys.
 Screen-level tests stop at the screen.
 Full journeys belong to Maestro smoke and the external shared Appium suite.
-The shared suite starts at roadmap milestone M2; its rows below are planned, not current.
+The shared suite tests a release and not the newest code, so its journeys are listed below but are not evidence of this repository.
 
 ## Running the tests
 
@@ -191,28 +191,19 @@ The accessibility checks passed even when dark-theme text was black on a dark ba
 | A5 | A dark-theme walkthrough reaches completion. | `OnboardingJourneyTest`: bundled flow; `TextContrastTest` for readability | — |
 
 The system Back from the completion screen leaves the app and relaunch starts at Welcome with empty answers.
-That is the Android adaptation of B13, and its test is planned in the shared suite at M2.
+That is the Android adaptation of B13, and the shared suite checks that a completed plan cannot be reopened.
 
-### Planned shared-suite journeys at M2
+### Shared-suite journeys
 
-These names are the Android shared-suite targets, not files in this repository.
-They are listed once here to fix the parity scope and are not counted as current tests.
+The names are in the Appium suite, not in this repository, and they are not counted as current tests.
 
-- `testBuildsAPlanFromWelcomeToSummary`
-- `testFinishingSetupShowsTheCompletedPlan`
-- `testPlanningAnotherWeekStartsWithNoAnswers`
-- `testAChoiceStepWithholdsContinueUntilSomethingIsSelected`
-- `testServiceAreaWithholdsContinueUntilSomethingIsSelected`
-- `testEquipmentWithholdsContinueUntilEveryItemIsConfirmed`
-- `testChangingTransportClearsEquipmentReadiness`
-- `testWeeklyHoursBelowTheMinimumKeepTheCourierOnTheStep`
-- `testWeeklyHoursAboveTheMaximumAreRejectedAndFractionsAccepted`
-- `testSystemBackKeepsAnEarlierAnswerAvailable`
-- `testStartingOverKeepsEarlierAnswersForReview`
-- `testAConfigurationCanReorderTheMiddleSteps`
-- `testAnUnsupportedFlowDiscardsTheWholeConfiguration`
-- `testConfiguredHourBoundsApplyToTheWeeklyHoursStep`
-- `testEveryStepStaysUsableAtAccessibilityTextSizes`
+| Journeys | What they prove |
+|---|---|
+| Complete plan | A courier reaches a completed plan, cannot go back into it, and can plan another week from scratch |
+| Step rules | Each step withholds Continue until its answer is complete and within the limits |
+| Kept answers | Going back, starting over, and turning the device keep the answers |
+| Configuration | A replaced configuration reorders steps, changes limits and lists, and is discarded whole when it is broken |
+| Large text | Every step stays usable with large text |
 
 The B19 accessibility audit stays native and is not a shared-suite journey.
 The three fixtures are `flow-area-first.json`, `flow-unsupported-version.json`, and `config-narrow-hours.json`.
@@ -253,7 +244,7 @@ The CI emulator job runs all six flows after the device tests.
 
 ## 6. Shared Appium contract
 
-The external suite lives in `routeready-mobile-e2e` and starts at milestone M2.
+The external suite lives in [`appium-multiplatform-e2e`](https://github.com/dsprogramming/appium-multiplatform-e2e) and tests the debug APK of a release.
 This repository owns only the contract it consumes:
 
 - the root Compose semantics sets `testTagsAsResourceId = true`;
@@ -263,7 +254,7 @@ This repository owns only the contract it consumes:
 - debug APKs are published as CI artifacts and release assets;
 - the release APK contains no debug reader.
 
-The external suite is discussed in `routeready-mobile-e2e`; no Appium, TestNG, Cucumber, or Allure dependency enters this Gradle build.
+The external suite is documented in its own repository; no Appium, TestNG, Cucumber, or Allure dependency enters this Gradle build.
 
 ## 7. Current test evidence
 

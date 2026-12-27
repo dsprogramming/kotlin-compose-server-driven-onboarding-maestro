@@ -9,7 +9,7 @@ Check parity with RouteReady iOS at tag `v0.0.2`.
 3. Compare every B1 to B19 row and the Android-only rows.
 4. Check the deliberate adaptations: B15, B17, B18, B19, completion Back, and state.
 5. Check the shared identifier, configuration, copy, and fixture contracts.
-6. Confirm that M2 shared-suite rows are marked planned and are not claimed as local or external evidence yet.
+6. Confirm that journeys of the external shared suite are not claimed as evidence of this repository.
 7. Report each gap with its smallest correction.
 
 Use the parity-auditor agent for a fresh review when available.
