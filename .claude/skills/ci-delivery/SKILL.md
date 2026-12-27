@@ -32,4 +32,4 @@ Resolve and record any new pin from its official release before adding it.
 
 Do not claim an emulator job is working until a real GitHub Actions run is green.
 Never commit, push, tag, dispatch, or make a GitHub change from an agent session; print the exact command for the person.
-The shared Appium Allure report belongs in `routeready-mobile-e2e`, not this repository.
+The reports of the shared Appium suite belong in `appium-multiplatform-e2e`, not this repository.

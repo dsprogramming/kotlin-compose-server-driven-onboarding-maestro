@@ -19,9 +19,9 @@ It has no backend, accounts, analytics, persistence, or network calls.
 - The web port is a worked example, not the product specification.
 - The cross-platform roadmap supplies only the decisions that apply to Android.
 - The iOS, web, and roadmap folders are read-only references and are never modified from this repository.
-- `server-driven-app-contracts` 1.0.0 is planned to contain the identical specification.
-- Until that repository is tagged, implement iOS `v0.0.2` directly and defer `spec.lock`, `docs/behavior-coverage.json`, the identifier parity check, and fixture checksums.
-- When `server-driven-app-contracts` 1.0.0 exists, add those artifacts and verify the Kotlin identifier constants and vendored fixtures against it.
+- `server-driven-app-contracts` has version 2 of the flow; this app still reads version 1, which only iOS `v0.0.2` describes.
+- Until this app moves to version 2, implement iOS `v0.0.2` directly and defer `spec.lock`, `docs/behavior-coverage.json`, the identifier parity check, and fixture checksums.
+- With the move to version 2, add those artifacts and verify the Kotlin identifier constants and vendored fixtures against a tag of `server-driven-app-contracts`.
 
 ## Language and documentation
 
@@ -38,7 +38,7 @@ It has no backend, accounts, analytics, persistence, or network calls.
 - Do not read `.env`, `*.jks`, `*.keystore`, `*.p8`, `*.p12`, `*.pem`, `*.key`, or private key directories.
 - If a secret is discovered, stop, tell the person, and treat it as compromised and rotated.
 - Test data is synthetic and lives in the repository.
-- Fixtures come from the iOS `v0.0.2` specification and, once available, from `server-driven-app-contracts`.
+- Fixtures come from the iOS `v0.0.2` specification and, after the move to version 2 of the flow, from `server-driven-app-contracts`.
 
 ## Sandbox and network
 
@@ -141,9 +141,9 @@ Gradle makes the module graph compiler-visible.
 - AndroidX Test and Compose UI Test on an emulator cover screen behavior, the back-stack adapter (B17), font scale and display size (B15), Accessibility Test Framework checks (B19), and configuration change.
 - Maestro runs a few YAML flows on the built debug APK in every pull request: launch, the identifier contract, the happy path to completion, and one configuration fixture.
 - Android writes no native end-to-end journeys.
-- The full black-box Appium regression suite lives in the separate `routeready-mobile-e2e` repository, in Java 25 with Appium java-client 11, JUnit 5, and Allure.
-- It starts after the first Android release, at roadmap milestone M2.
-- The 15 shared-suite journeys in the behavior table are marked as planned for M2 and never as current evidence.
+- The full black-box Appium regression suite lives in the separate `appium-multiplatform-e2e` repository, in Java, Kotlin, Python, TypeScript, Ruby and C#.
+- It runs the same 16 journeys on the released debug APK, today `v0.0.3`, not on the newest code.
+- The behavior table therefore never names them as evidence of this repository.
 - B19 claims Accessibility Test Framework coverage plus the B15 font-scale and display-size tests.
 - Truncation inspection and TalkBack spoken output remain explicit manual checks, not automated evidence.
 - No test uses fixed sleeps, and a rejected value is followed by an accepted one.
@@ -241,5 +241,5 @@ Run the narrowest relevant check while editing and the full fast gate before cal
 1. Run `scripts/verify.sh`, then `scripts/instrumented.sh` and `scripts/smoke.sh` on an emulator.
 2. Compare every count and status in `README.md` and `docs/TESTING.md` with the actual run output.
 3. Pick behaviors from the B1 to B19 table and confirm that each named current test proves it.
-4. Confirm that shared-suite rows marked M2 have no claimed local or external evidence yet.
+4. Confirm that no shared-suite journey is claimed as evidence of this repository.
 5. Check decisions in `docs/PLAN.md` against the module graph, code, tests, and workflows.

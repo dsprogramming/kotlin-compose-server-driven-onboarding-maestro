@@ -22,7 +22,7 @@ The product has no backend, persistence, analytics, or runtime network call.
 | Gradle support | `build-logic` included build | build scripts |
 
 There is no `:appium-tests` module.
-The shared Appium suite lives in `routeready-mobile-e2e` and consumes the identifier contract without a Gradle dependency on this repository.
+The shared Appium suite lives in [`appium-multiplatform-e2e`](https://github.com/dsprogramming/appium-multiplatform-e2e) and consumes the identifier contract without a Gradle dependency on this repository.
 
 ## Responsibilities
 
@@ -112,7 +112,7 @@ The release source-set reader always returns nothing, and a release-APK check pr
 - AndroidX Test and Compose UI Test on an emulator cover screen behavior, the back-stack adapter, B15, B19, and configuration change.
 - Maestro runs six YAML smoke flows on the debug APK.
 - Android writes no native end-to-end journeys.
-- The external shared Appium suite covers the 15 shared journeys later at milestone M2.
+- The external shared Appium suite runs 16 shared journeys on the released debug APK.
 - B19 claims ATF plus the B15 tests; truncation inspection and TalkBack are manual.
 
 ## Engineering constitution
