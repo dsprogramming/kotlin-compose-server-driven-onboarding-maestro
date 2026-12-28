@@ -37,7 +37,9 @@ If the runner image removes that variable, the job fails clearly instead of runn
 
 ## Emulator smoke job
 
-The `emulator-smoke` job needs the fast gate and runs on `ubuntu-latest` with a 60-minute timeout.
+The `emulator-smoke` job needs the fast gate and runs on `ubuntu-latest` with a 25-minute timeout.
+A successful run took at most 10 minutes in December 2026, so a run that hangs is stopped early.
+Gradle has 4 GB of memory in `gradle.properties`: with 2 GB a build of the device tests once ran out of memory and hung until the timeout.
 It selects JDK 17 and Node, enables KVM, and builds the debug and `androidTest` APKs from the approved Gradle repositories.
 `actions/cache` v6.1.0 caches the AVD files; the first run creates and snapshots the AVD, and later runs reuse it.
 `ReactiveCircus/android-emulator-runner` v2.38.0 starts API 36.1 with the `google_apis` target and `x86_64` architecture.
